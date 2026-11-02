@@ -87,4 +87,4 @@ Follow the signal from left to right:
 
 ## Plant examples
 
-- [Hanford CT Units](../Hanford%20CT%20Units/Hanford_CT_Units.md#esac7c-at-hanford)
+- [Lead CT Units](../_Lead%20CT%20Units/Lead_CT_Units.md#esac7c-at-lead)

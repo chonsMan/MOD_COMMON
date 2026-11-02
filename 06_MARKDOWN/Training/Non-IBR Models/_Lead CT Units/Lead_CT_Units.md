@@ -1,6 +1,6 @@
-# Hanford CT Units: how a gas-turbine generator's dynamic models work together
+# Lead CT Units: how a gas-turbine generator's dynamic models work together
 
-Hanford CTG1 and CTG2 (GWF Energy), PSLF. Taught 2026-10-28.
+Lead CTG1 and CTG2 (GWF Energy), PSLF. Taught 2026-10-28.
 
 **Case.** `MOD_PSLF\02_WRK_DIR\01_MODELS\GWFPWR_1_UNITS_DYD.dyd` with `GWFPWR_1_UNITS_SAV.sav` / `_EPC.epc`.
 **Manual.** `MOD_PSLF\05_DOCS\PSLF Dynamic Models\PSLF Dynamics Data_part 1.pdf` and `_part 2.pdf`.
@@ -10,7 +10,7 @@ Hanford CTG1 and CTG2 (GWF Energy), PSLF. Taught 2026-10-28.
 - Section 1 introduces the plant and the case.
 - Section 2 gives the big picture: which model does what and which signals connect them.
 - Section 3 takes one model at a time. Each part starts with the general description of the model (also kept on its
-    own in `..\<model>\<model>.md`), then shows what the Hanford data means, with numbers and a simulation.
+    own in `..\<model>\<model>.md`), then shows what the Lead data means, with numbers and a simulation.
 - Section 4 puts it back together: four events, and what every model does during each one.
 - Section 5 lists what to question in this case, and Section 6 is the checklist for the next plant.
 
@@ -47,7 +47,7 @@ The relay models in the DYD (lhvrt, lhfrt) are not covered.
     | ggov3 | tb | 0.000 | 0.0167 |
     | oel2c | TAoel | 0.010 | 0.0167 |
 
-    Only the pss2c change matters; see [pss2c at Hanford](#pss2c-at-hanford).
+    Only the pss2c change matters; see [pss2c at Lead](#pss2c-at-lead).
 
 ## 2. The big picture
 
@@ -72,7 +72,7 @@ Three more models feed the voltage loop:
 
 The loops act at very different speeds, which is why one model can be studied mostly on its own:
 
-| What | Time scale at Hanford |
+| What | Time scale at Lead |
 |---|---|
 | Sub-transient fluxes (genqec T''do, T''qo) | 0.05 s |
 | AVR and exciter (esac7c Tr, Te) | 0.02–1.2 s |
@@ -86,14 +86,14 @@ The loops act at very different speeds, which is why one model can be studied mo
 
 The models are taken in the order the signal flows: the generator first (genqec), then the excitation system that
 drives it (esac7c) and the three models that feed the exciter (pss2c, oel2c, uel2c), then the governor (ggov3).
-Each part has the general description first, then "at Hanford".
+Each part has the general description first, then "at Lead".
 
 <!-- include: ../genqec/genqec.md -->
 *General description: [genqec](../genqec/genqec.md).*
 
-### genqec at Hanford
+### genqec at Lead
 
-| Group | Hanford data |
+| Group | Lead data |
 |---|---|
 | Base, inertia | mva 71.18 MVA. **H = 1.6 s** (114 MW·s stored), D = 0. |
 | Reactances (p.u.) | Ld 2.35, Lq 2.15, L'd 0.245, L'q 0.35, L''d = L''q 0.181, Ll 0.13 |
@@ -111,14 +111,14 @@ Each part has the general description first, then "at Hanford".
 
 ![genqec saturation](figures/genqec_saturation.png)
 
-*Figure 2. genqec saturation factor for the Hanford data (scaled quadratic, from the manual's formula).*
+*Figure 2. genqec saturation factor for the Lead data (scaled quadratic, from the manual's formula).*
 
 <!-- include: ../esac7c/esac7c.md -->
 *General description: [esac7c](../esac7c/esac7c.md).*
 
-### esac7c at Hanford
+### esac7c at Lead
 
-| Group | Hanford data |
+| Group | Lead data |
 |---|---|
 | Sensing | Tr 0.017 s |
 | Voltage PID | Kpr 40, Kir 5.6, Kdr 0. Vrmax / Vrmin 66.3 / −59.4. |
@@ -157,9 +157,9 @@ Each part has the general description first, then "at Hanford".
 <!-- include: ../pss2c/pss2c.md -->
 *General description: [pss2c](../pss2c/pss2c.md).*
 
-### pss2c at Hanford
+### pss2c at Lead
 
-| Group | Hanford data |
+| Group | Lead data |
 |---|---|
 | Inputs | J1 = 1 (speed), J2 = 3 (electrical power), local (K1 = K2 = 0). Input limits ±2. |
 | Washouts | Tw1 = Tw2 = Tw3 = 4 s, Tw4 = 0 (bypassed) |
@@ -193,9 +193,9 @@ panel: the PSS output.*
 <!-- include: ../oel2c/oel2c.md -->
 *General description: [oel2c](../oel2c/oel2c.md).*
 
-### oel2c at Hanford
+### oel2c at Lead
 
-| Group | Hanford data |
+| Group | Lead data |
 |---|---|
 | Input | **flag1 = 2: exciter field current Vfe.** **KSCALE 0.081**, so rated Vfe = 1 / 0.081 = **12.35**. TRoel 0.02 s, Kact 1. |
 | Levels (p.u. of rated) | **ITFpu 1.2, Ilim 1.2, Iinst 2.65** |
@@ -228,7 +228,7 @@ unit wouldn't trip on high voltage first.
 
 ![oel2c inverse-time curve](figures/oel2c_inverse_time.png)
 
-*Figure 5. Time from timer pickup to the thermal limit, from the Hanford data.*
+*Figure 5. Time from timer pickup to the thermal limit, from the Lead data.*
 
 ![oel2c Vref step](figures/oel2c_vref_up.png)
 
@@ -237,9 +237,9 @@ unit wouldn't trip on high voltage first.
 <!-- include: ../uel2c/uel2c.md -->
 *General description: [uel2c](../uel2c/uel2c.md).*
 
-### uel2c at Hanford
+### uel2c at Lead
 
-| Group | Hanford data |
+| Group | Lead data |
 |---|---|
 | Filters | Tup = Tuq = Tuv = 0.02 s, Tqref 0 |
 | Voltage scaling | Vbias 1.0, **k1 = k2 = 2** |
@@ -268,9 +268,9 @@ unit wouldn't trip on high voltage first.
 <!-- include: ../ggov3/ggov3.md -->
 *General description: [ggov3](../ggov3/ggov3.md).*
 
-### ggov3 at Hanford
+### ggov3 at Lead
 
-| Group | Hanford data |
+| Group | Lead data |
 |---|---|
 | Base | **mwcap 50 MW** |
 | Droop | r 0.05, rselect 1 (electrical power), Tpelec 1 s. **16.7 MW/Hz.** Deadband db 0.00014 p.u. = 8.4 mHz. maxerr ±0.05. |

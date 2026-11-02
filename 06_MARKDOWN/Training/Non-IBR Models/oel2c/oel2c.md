@@ -78,4 +78,4 @@ Source: PSLF Dynamics Data manual, part 2, `oel2c` (pp. 138–142).
 
 ## Plant examples
 
-- [Hanford CT Units](../Hanford%20CT%20Units/Hanford_CT_Units.md#oel2c-at-hanford)
+- [Lead CT Units](../_Lead%20CT%20Units/Lead_CT_Units.md#oel2c-at-lead)

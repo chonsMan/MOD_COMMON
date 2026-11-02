@@ -59,7 +59,7 @@ Synchronous-machine models (PSLF), organized by model and by plant:
 
 | Plant | Lesson | Topic |
 |---|---|---|
-| Hanford CTG1 / CTG2 | [Hanford_CT_Units.md](Non-IBR%20Models/_Hanford%20CT%20Units/Hanford_CT_Units.md), readable version [Hanford_CT_Units.pdf](Non-IBR%20Models/_Hanford%20CT%20Units/Hanford_CT_Units.pdf) | All six models on a gas-turbine unit, with PSLF runs: ggov3 70 MW load limit (81 MW transient), esac7c forcing and reactive droop, pss2c damping, oel2c inverse time (19.5 s), uel2c −19.2·Vt² MVAr; the case is an island in dynamics |
+| Lead CTG1 / CTG2 | [Lead_CT_Units.md](Non-IBR%20Models/_Lead%20CT%20Units/Lead_CT_Units.md), readable version [Lead_CT_Units.pdf](Non-IBR%20Models/_Lead%20CT%20Units/Lead_CT_Units.pdf) | All six models on a gas-turbine unit, with PSLF runs: ggov3 70 MW load limit (81 MW transient), esac7c forcing and reactive droop, pss2c damping, oel2c inverse time (19.5 s), uel2c −19.2·Vt² MVAr; the case is an island in dynamics |
 
 ## Where to look (PSLF Test Runner)
 

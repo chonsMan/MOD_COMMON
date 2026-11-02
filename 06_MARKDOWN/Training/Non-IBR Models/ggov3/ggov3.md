@@ -88,4 +88,4 @@ Source: PSLF Dynamics Data manual, part 1, `ggov3` (pp. 512–517).
 
 ## Plant examples
 
-- [Hanford CT Units](../Hanford%20CT%20Units/Hanford_CT_Units.md#ggov3-at-hanford)
+- [Lead CT Units](../_Lead%20CT%20Units/Lead_CT_Units.md#ggov3-at-lead)
