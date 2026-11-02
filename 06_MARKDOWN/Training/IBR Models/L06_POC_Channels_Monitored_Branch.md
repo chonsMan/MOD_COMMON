@@ -32,6 +32,12 @@ but it leaves the plots without a POC branch.
   - Missing meter records (`imetr`, `vmetr`, `fmetr`) are added to the step's own `prc.dyd` under
     "# Added for the PRC plots"; the DYD in `01_MODELS` is not changed.
   - Put the plant side (MPT HV) as the from bus so export plots positive.
+- **Where a record sits in the DYD matters** (verified 2026-11-02 on `GWFPWR_1_UNITS_DYD.dyd`): PSLF reads every
+  record below a "list of out of service models" line as out of service, with no warning. Meters appended at the end
+  of such a DYD gave no channels; placed above that line, all eight appeared. The app now inserts them there.
+- **imetr meters one line or 2-winding transformer only** (verified, same case): across a 3-winding transformer's
+  two end buses (34429 → 34431) PSLF stops with "Can't initialize [imetr] on line"; metering one winding (34429 →
+  internal bus 365549) works.
 - Don't move the controller's own measurement point just to get plots: that changes the model being tested.
 - PSS®E app: no override yet (`MOD_COMMON\PARITY.md`).
 
