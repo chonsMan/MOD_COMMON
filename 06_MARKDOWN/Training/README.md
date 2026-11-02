@@ -1,0 +1,82 @@
+# Power Systems Training Guide
+
+Lessons from debugging real runs with the engineer: how to find why a plant tripped or misbehaved, and how to fix
+the case. Written so the method can be repeated on the next plant, not just this one.
+
+This guide lives in `MOD_COMMON\06_MARKDOWN\Training\` (moved from `MOD_PSSE\06_MARKDOWN\Training\` on 2026-10-29)
+because it is shared: anything general learned in either app (PSLF or PSS®E) goes here. Each lesson says at the top
+which simulator and plant it was taught on. Paths inside a lesson (`02_WRK_DIR\...`, `05_DOCS\...`, `04_GUI_*\...`) are
+in that app's repo (`MOD_PSLF` or `MOD_PSSE`) unless they name the repo.
+
+## How it is organized
+
+- Two folders: `IBR Models\` (debugging lessons, below) and `Non-IBR Models\` (synchronous-machine models, see
+    [Non-IBR models](#non-ibr-models)).
+- One lesson per file, `L<nn>_<topic>.md`, numbered in the order taught. A lesson can be extended when the same
+  topic comes up again; a new kind of problem gets a new lesson.
+- Every lesson has the same sections:
+  1. **Symptom**: what the run showed.
+  2. **Diagnosis**: the steps taken, in order, with what each one showed. This is the part to reuse.
+  3. **Root cause**.
+  4. **Fix procedure**: the engineer's method, then any refinement (marked as such).
+  5. **Worked example**: the actual numbers and run folders.
+  6. **Checklist**: the short version for next time.
+  7. **Open questions**: things not settled yet. Answers go back into the lesson.
+- **Verified** = checked in this session against a run or a document. **Estimate** = reasoned or fitted, still to be
+  checked by a run. Keep the two apart.
+- Code is not changed from these lessons unless the engineer asks; a lesson can list what tooling would help.
+
+## Lessons (IBR Models)
+
+| # | Lesson | Topic |
+|---|---|---|
+| 1 | [L01_LVRT_Trip_REEC_Vup_Latch.md](IBR%20Models/L01_LVRT_Trip_REEC_Vup_Latch.md) | LVRT lag trip: inverter latched above REEC Vup after the fault; fix with the MPT tap (LVRT lag tap guard), then the lag case's POC voltage; why the IBR Test Tool passed (profile recovery edge) |
+| 2 | [L02_MPT_Tap_Auto_Adjust.md](IBR%20Models/L02_MPT_Tap_Auto_Adjust.md) | When PSS®E auto-adjusts an MPT tap in a load flow (band, tap option, limits) and when it doesn't |
+| 3 | [L03_REEC_Flags_and_Gains.md](IBR%20Models/L03_REEC_Flags_and_Gains.md) | What REEC VFlag / QFlag / PfFlag and Kqp, Kqi, Kvp, Kvi do (REGCA1, REECA1, REECC1, REPCA1, PLNTB1, REPCC), by hypothesis and experiment on Swift Air, Rockland, E4 and Gemini. Readable version with the Swift Air plots: [L03_REEC_Flags_and_Gains.pdf](IBR%20Models/L03_REEC_Flags_and_Gains.pdf) (the PDF predates the Shallow Basket PSLF reec_a section) |
+| 4 | [L04_PSLF_gencls_Playback_Record.md](IBR%20Models/L04_PSLF_gencls_Playback_Record.md) | PSLF: grid never moved, "Unable to open playback file 999."; gencls reads by position (file = 8th value), so `rcomp` / `xcomp` / `accel` shift it; write a new record instead of editing; check `term.log` |
+| 5 | [L05_Vreg_Playback_Source_Impedance.md](IBR%20Models/L05_Vreg_Playback_Source_Impedance.md) | Vreg final Q too small: playback holds the source, not the POC; ΔQ = (ΔV − dbd)/(Kc + X_src); keep tie-line X and gencls lppd well under Kc |
+| 6 | [L06_POC_Channels_Monitored_Branch.md](IBR%20Models/L06_POC_Channels_Monitored_Branch.md) | POC P / Q missing because the plant controller monitors its own terminals; plot a chosen branch instead (PSLF PRC Plot from / to bus) |
+
+Also in `IBR Models\`: [Bump_Test_Q_Offset_REPCA1.pdf](IBR%20Models/Bump_Test_Q_Offset_REPCA1.pdf).
+
+## Non-IBR models
+
+Synchronous-machine models (PSLF), organized by model and by plant:
+
+- **`<model>\<model>.md`**: what the model is, its block diagram, its parameters by function, how to read it, and
+    a checklist. Written for any plant.
+- **`<plant>\<plant>.md`**: a lesson on one plant. Its data and numbers for each model, simulations, how the
+    models work together, and what to question. Its PDF is built from it and the model docs it uses.
+
+| Model | Doc |
+|---|---|
+| genqec (generator) | [genqec.md](Non-IBR%20Models/genqec/genqec.md) |
+| esac7c (exciter) | [esac7c.md](Non-IBR%20Models/esac7c/esac7c.md) |
+| pss2c (stabilizer) | [pss2c.md](Non-IBR%20Models/pss2c/pss2c.md) |
+| oel2c (over-excitation limiter) | [oel2c.md](Non-IBR%20Models/oel2c/oel2c.md) |
+| uel2c (under-excitation limiter) | [uel2c.md](Non-IBR%20Models/uel2c/uel2c.md) |
+| ggov3 (gas-turbine governor) | [ggov3.md](Non-IBR%20Models/ggov3/ggov3.md) |
+
+| Plant | Lesson | Topic |
+|---|---|---|
+| Hanford CTG1 / CTG2 | [Hanford_CT_Units.md](Non-IBR%20Models/_Hanford%20CT%20Units/Hanford_CT_Units.md), readable version [Hanford_CT_Units.pdf](Non-IBR%20Models/_Hanford%20CT%20Units/Hanford_CT_Units.pdf) | All six models on a gas-turbine unit, with PSLF runs: ggov3 70 MW load limit (81 MW transient), esac7c forcing and reactive droop, pss2c damping, oel2c inverse time (19.5 s), uel2c −19.2·Vt² MVAr; the case is an island in dynamics |
+
+## Where to look (PSLF Test Runner)
+
+| What | Where |
+|---|---|
+| PSLF messages on the DYD load (playback file, model errors) | `term.log` in the PSLF working folder, written live |
+| Grid playback record | the run's `*_playback.dyd`: original gencls commented out, new one below it |
+| POC and unit V / P / Q / f | `results.csv` |
+| Model block diagrams and parameter slots | `MOD_PSLF\05_DOCS\PSLF Dynamic Models\PSLF Dynamics Data*.pdf` |
+
+## Where to look (PSS®E Test Runner)
+
+| What | Where |
+|---|---|
+| Relay pickup / trip messages | the step's `log.txt` (or `psse_report.txt` when quiet): "Pickup timer started", "Breaker timer timed out" |
+| Relay settings | the DYR: `VTGTPAT` (voltage) / `FRQTPAT` (frequency) lines, numbered by instance (MINS) |
+| POC and unit V / P / Q / f | `results.csv` (MW, MVAr, p.u., Hz) |
+| Model internals | `channels.csv`: `<unit>_<model>_STATE<n>` / `_VAR<n>` for the REGC / REEC models, `REPCA1_VAR<n>` for the plant controller; names in `channels.json` |
+| Model block diagrams and STATE / VAR lists | `05_DOCS\PSSE Dynamic Models\Extracted\<MODEL>.pdf` |
+| MPT tap data | the SE log ("MPT ... tap"), `meta.json` `mpt_taps`, or the SAV (winding RATIO / RMAX / RMIN / STEP) |

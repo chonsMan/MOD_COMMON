@@ -41,6 +41,7 @@ Shared modules import the running app's `settings`, `gui.theme` and `engine.*`, 
 | PRC-029-1 suite | yes | yes | Same run lengths and profiles. On purpose: PSLF 4 ms profile edges, PSS®E 0.1 ms. |
 | PRC report fill | shared | shared | |
 | PRC Profiles window (edit the profiles) + a t_stop per test | shared | shared | On purpose: PSLF rows are a step table (`V0` / `F0`, from 0 s, 4 ms ramps added); PSS®E rows are PLB breakpoints as written. |
+| PRC plot branch override (Plot from / to bus) | yes | no | PSLF adds the branch meters to `prc.dyd` when the DYD has none. |
 | LVRT lag tap guard (PRC lag case) | no | yes | Deferred in the PSLF PRC plan (§0 #7). |
 | Pre-run MPT tap check dialog (PRC) | no, on purpose | yes | PSLF logs the LTC band warning only (PSLF PRC plan §0 #8). |
 | Lead / lag SE inside the plant controller's Q limits | no | no | On hold (`MOD_PSSE\06_MARKDOWN\PRC029_Tests_Plan.md` §10). |
@@ -54,4 +55,4 @@ Shared modules import the running app's `settings`, `gui.theme` and `engine.*`, 
 | Build without MOD (BENCH / PRC only) | no | yes | `settings.WITH_MOD`, `build.bat` prompt. |
 | Packaging (`08_BUILD`) | yes | yes | Both specs add `MOD_COMMON` to `pathex`. |
 | User guide for the packaged zip | yes | README only | |
-| Training guide | no | yes | `MOD_PSSE\06_MARKDOWN\Training\`. |
+| Training guide | shared | shared | `MOD_COMMON\06_MARKDOWN\Training\` (moved from `MOD_PSSE` 2026-10-29). General lessons from either app go here. |
