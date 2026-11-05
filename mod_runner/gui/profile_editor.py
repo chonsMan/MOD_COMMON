@@ -3,12 +3,15 @@
 # Author:  Jesse Harris
 # Version: v1 (shared)
 # Purpose: The PRC Profiles window (toolbar button): edit the PRC-029-1 profiles (HVRT, LVRT PV / BESS, LVRT Wind,
-#          HFRT, LFRT) as time / voltage / frequency tables, with a preview of the played signal.
+#          HFRT, LFRT) as time / voltage / frequency tables, with a preview of the played signal. The PSS(R)E app's MQT
+#          Profiles window is the same editor with its own title, columns per profile and a region choice.
 # Notes:   Each app passes its own profiles, built-in rows, check and preview (engine\prc\suite.py: the PSLF app's
 #          rows are a step table, the PSS(R)E app's are PLB breakpoints), so the format stays the app's.
 #          Only profiles that differ from the built-in one are saved (user_settings.json "prc_profiles"); the app puts
 #          them in a PRC-029-1 run's config, so a run (and each step's config.json) carries the profile it played.
 #          Double-click a cell to edit it (Enter keeps, Esc cancels). Nothing touches the simulator.
+#          Optional (defaults = the PRC window): title; columns {key: ((column, heading), ...)}; groups {key: group}
+#          (a first choice, e.g. the region, that narrows the profile list); check / preview as {key: function}.
 #######################################################################################################################
 import tkinter as tk
 from tkinter import messagebox, ttk
@@ -20,18 +23,26 @@ from matplotlib.figure import Figure
 from gui import theme
 
 COLUMNS = (("time", "Time [s]"), ("voltage", "Voltage [p.u.]"), ("frequency", "Frequency [Hz]"))
+# signal -> preview y label; the y value is the preview sample's [2] for "f", else its [1]
+YLABELS = {"v": "Voltage [p.u.]  (V0 shown as 1.0)", "f": "Frequency [Hz]", "p": "Pref [MW]", "fault": "Fault applied",
+           "scr": "SCR", "": ""}
 LINE = getattr(theme, "ACCENT", "#0E7C86")
 
 
 class ProfileEditor(tk.Toplevel):
-    def __init__(self, master, profiles, saved, on_save, check, preview, help_text):
-        """profiles: [(key, label, signal "v"/"f", built-in rows)]; saved: {key: rows} (edited ones); rows are
-        [[time, voltage, frequency]] strings. check(rows) raises ValueError; preview(rows) -> [(t, V p.u., f Hz)]."""
+    def __init__(self, master, profiles, saved, on_save, check, preview, help_text, title="PRC-029-1 Profiles",
+                 columns=None, groups=None, group_label="Region"):
+        """profiles: [(key, label, signal (YLABELS), built-in rows)]; saved: {key: rows} (edited ones); rows are
+        lists of strings, [time, voltage, frequency] unless columns says otherwise. check(rows) raises ValueError;
+        preview(rows) -> [(t, V p.u., f Hz)]; either may be a {key: function}."""
         super().__init__(master)
-        self.title("PRC-029-1 Profiles")
+        self.name = title
+        self.title(title)
+        self.columns = columns or {}
+        self.groups = groups or {}
         self.configure(background=theme.BG)
         self.profiles = {k: (label, signal, [list(r) for r in rows]) for k, label, signal, rows in profiles}
-        self.labels = {label: k for k, label, _, _ in profiles}
+        self.labels = {(self.groups.get(k), label): k for k, label, _, _ in profiles}
         self.rows = {k: [list(r) for r in (saved or {}).get(k) or rows] for k, (_, _, rows) in self.profiles.items()}
         self.kept = {k: [list(r) for r in rows] for k, rows in self.rows.items()}    # as last saved
         self.on_save, self.check, self.preview = on_save, check, preview
@@ -41,12 +52,21 @@ class ProfileEditor(tk.Toplevel):
 
         top = ttk.Frame(self, padding=(12, 10, 12, 4))
         top.pack(fill="x")
+        self.group = tk.StringVar(value=self.groups.get(self.key) or "")
+        if self.groups:
+            ttk.Label(top, text=group_label, style="Section.TLabel").pack(side="left")
+            names = list(dict.fromkeys(self.groups[k] for k, _, _, _ in profiles))
+            gbox = ttk.Combobox(top, textvariable=self.group, values=names, state="readonly", width=10,
+                                font=theme.FONT_BOLD)
+            gbox.pack(side="left", padx=(8, 16))
+            gbox.bind("<<ComboboxSelected>>", lambda e: self._select(self._in_group()[0]))
         ttk.Label(top, text="Profile", style="Section.TLabel").pack(side="left")
         self.pick = tk.StringVar(value=self.profiles[self.key][0])
-        box = ttk.Combobox(top, textvariable=self.pick, values=list(self.labels), state="readonly", width=20,
-                           font=theme.FONT_BOLD)
-        box.pack(side="left", padx=(8, 12))
-        box.bind("<<ComboboxSelected>>", lambda e: self._select(self.labels[self.pick.get()]))
+        width = max(20, *(len(label) for label, _, _ in self.profiles.values()))
+        self.box = ttk.Combobox(top, textvariable=self.pick, state="readonly", width=width, font=theme.FONT_BOLD)
+        self.box.pack(side="left", padx=(8, 12))
+        self.box.bind("<<ComboboxSelected>>",
+                      lambda e: self._select(self.labels[(self.groups.get(self.key), self.pick.get())]))
         self.state = ttk.Label(top, text="", style="Hint.TLabel")
         self.state.pack(side="left")
 
@@ -54,11 +74,7 @@ class ProfileEditor(tk.Toplevel):
         body.pack(fill="both", expand=True)
         left = ttk.Frame(body)
         left.pack(side="left", fill="y")
-        self.tree = ttk.Treeview(left, columns=[c for c, _ in COLUMNS], show="headings", height=16,
-                                 selectmode="browse")
-        for c, text in COLUMNS:
-            self.tree.heading(c, text=text)
-            self.tree.column(c, width=105, anchor="e")
+        self.tree = ttk.Treeview(left, show="headings", height=16, selectmode="browse")
         sb = ttk.Scrollbar(left, orient="vertical", command=self.tree.yview)
         self.tree.configure(yscrollcommand=sb.set)
         self.tree.grid(row=0, column=0, sticky="ns")
@@ -85,10 +101,24 @@ class ProfileEditor(tk.Toplevel):
         self._select(self.key)
 
     # ------------------------------------------------------------------ table
+    def _in_group(self):
+        """Keys of the profiles in the group picked (every key when there are no groups)."""
+        return [k for k in self.profiles if self.groups.get(k) == (self.group.get() if self.groups else None)]
+
+    def _fn(self, fn, key):
+        return fn[key] if isinstance(fn, dict) else fn
+
     def _select(self, key):
         self._end_edit(keep=True)
         self.key = key
+        self.group.set(self.groups.get(key) or "")
+        self.box.configure(values=[self.profiles[k][0] for k in self._in_group()])
         self.pick.set(self.profiles[key][0])
+        cols = self.columns.get(key, COLUMNS)
+        self.tree.configure(columns=[c for c, _ in cols])
+        for c, text in cols:
+            self.tree.heading(c, text=text)
+            self.tree.column(c, width=105, anchor="e")
         self._fill()
 
     def _fill(self, select=None):
@@ -107,7 +137,9 @@ class ProfileEditor(tk.Toplevel):
     def _add(self):
         rows, n = self.rows[self.key], self._selected()
         n = len(rows) - 1 if n is None else n
-        rows.insert(n + 1, list(rows[n]) if rows else ["0", "V0", "F0"])
+        blank = ["0", "V0", "F0"] if len(self.columns.get(self.key, COLUMNS)) == 3 else \
+            ["0"] * len(self.columns[self.key])
+        rows.insert(n + 1, list(rows[n]) if rows else blank)
         self._fill(select=n + 1)
 
     def _delete(self):
@@ -156,18 +188,21 @@ class ProfileEditor(tk.Toplevel):
         self.fig.clear()
         ax = self.fig.add_subplot(1, 1, 1)
         try:
-            self.check(rows)
-            samples = self.preview(rows)
+            self._fn(self.check, self.key)(rows)
+            samples = self._fn(self.preview, self.key)(rows)
             self.error.configure(text="")
         except ValueError as e:
             self.error.configure(text=str(e))
-            samples = []
+            samples = None
         if samples:
             t = np.asarray([s[0] for s in samples], dtype=float)
-            y = np.asarray([s[1] if signal == "v" else s[2] for s in samples], dtype=float)
+            y = np.asarray([s[2] if signal == "f" else s[1] for s in samples], dtype=float)
             ax.plot(t, y, color=LINE, linewidth=1.4)
+        elif samples is not None:
+            ax.text(0.5, 0.5, "Nothing to preview: the values are used as they are.", ha="center", va="center",
+                    transform=ax.transAxes, color=theme.MUTED)
         ax.set_xlabel("Time [s]")
-        ax.set_ylabel("Voltage [p.u.]  (V0 shown as 1.0)" if signal == "v" else "Frequency [Hz]")
+        ax.set_ylabel(YLABELS.get(signal, ""))
         ax.grid(True, alpha=0.3)
         self.canvas.draw_idle()
 
@@ -179,7 +214,7 @@ class ProfileEditor(tk.Toplevel):
         self._end_edit(keep=True)
         for k, rows in self._edited().items():
             try:
-                self.check(rows)
+                self._fn(self.check, k)(rows)
             except ValueError as e:
                 self._select(k)
                 messagebox.showerror("Profile not saved", f"{self.profiles[k][0]}: {e}", parent=self)
@@ -192,7 +227,7 @@ class ProfileEditor(tk.Toplevel):
     def close(self):
         self._end_edit(keep=True)
         if self.rows != self.kept:
-            answer = messagebox.askyesnocancel("PRC-029-1 Profiles", "Save the changes?", parent=self)
+            answer = messagebox.askyesnocancel(self.name, "Save the changes?", parent=self)
             if answer is None or (answer and not self._save()):
                 return
         self.destroy()

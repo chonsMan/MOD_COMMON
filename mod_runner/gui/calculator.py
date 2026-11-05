@@ -44,7 +44,7 @@ MONO = ("Consolas", 10)
 EQUATIONS_LEFT = (
     ("Plant controller MVA base", [
         r"$\mathrm{REPCA1,\ REPCC:}\ \ MVA_{base} = MBASE_{unit}$",
-        r"$\mathrm{PLNTBU1:}\ \ MVA_{base} = CON(J{+}27)$",
+        r"$\mathrm{PLNTB1\ /\ PLNTBU1:}\ \ MVA_{base} = CON(J{+}27)$",
         r"$\qquad\mathrm{if\ 0:}\ \ MVA_{base} = SBASE$",
         r"$\mathrm{HPLNTDU:}\ \ MVA_{base} = CON(J{+}57)$",
         r"$\qquad\mathrm{if\ 0:}\ \ MVA_{base} = \sum MBASE_{units}$"]),

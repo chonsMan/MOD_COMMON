@@ -19,7 +19,7 @@ its row here in the same change. Background and the history of the move: `MOD_PS
 | `calculator.py`, `gui/calculator.py` | Calculator; PSLF passes its own MVA-base equations (`mva_equations`), PSS®E uses the defaults | 2026-10-27 |
 | `gui/proc_guard.py` | workers die with the GUI (Job Object) | 2026-10-27 |
 | `prc/report.py` | PRC-029-1 Evidence Summary fill; uses the app's own `engine.prc.plots` / `engine.prc.suite` | 2026-10-27 |
-| `gui/profile_editor.py` | PRC Profiles window; the app passes its profiles, check, preview and help (`engine.prc.suite`) | 2026-10-28 |
+| `gui/profile_editor.py` | PRC Profiles window; the app passes its profiles, check, preview and help (`engine.prc.suite`). Since 2026-11-03 also an optional title, columns per profile, groups (a Region choice) and a check / preview per profile, used by the PSS®E MQT Profiles window (y labels for Pref and SCR too); the defaults are the PRC window's | 2026-11-03 |
 
 Shared modules import the running app's `settings`, `gui.theme` and `engine.*`, so each app keeps those names.
 
@@ -28,6 +28,7 @@ Shared modules import the running app's `settings`, `gui.theme` and `engine.*`, 
 | Feature | PSLF | PSS®E | Notes / simulator facts |
 |---|---|---|---|
 | Flat Run, Vref / Vreg / Fref / Freg Step | yes | yes | Fref: PSLF writes `2 − f_ref/f_base`; PSS®E sets `1 − f_ref/f_base`. |
+| Plant controllers stepped | repc_a/b/c/d/e | REPCA1, REPCAU1, REPCTA1, REPCC, PLNTB1 / PLNTBU1, HPLNTDU | PSLF repc_c since 2026-11-02 (tested on a repc_a case rebuilt as repc_c); PSS®E REPCC since 2026-10-20. |
 | Feed forward (Vref / Fref) | yes | yes | on purpose: PSLF plays the profile offset to the solved case (`vbias` 999); PSS®E plays it absolute. |
 | 3-phase fault test | yes ("3-Phase Fault") | yes ("Bump Test") | |
 | Comment out frequency relays on the fault test | yes | yes | |
@@ -35,12 +36,14 @@ Shared modules import the running app's `settings`, `gui.theme` and `engine.*`, 
 | SE 5 % rule asks before saving units past SAV limits | yes | no | PSS®E allows the 5 % with no warning. |
 | Play-in initialization | yes | yes | |
 | Grid playback record: the slack's generator record commented out, a new one written | yes | yes | Since 2026-10-29 for PSLF. PSLF writes a new gencls (mva, h, d, ra, lppd + `plyfil`); PSS®E appends PLBVF1. The PSLF run stops on "Unable to open playback file" and when the played signal doesn't move; PSS®E has `missing_plb`. |
+| Playback V0 = the source voltage behind the slack's source impedance | no | yes | PSS®E since 2026-11-03: PLBVF1 plays the voltage behind the slack machine's ZSORCE, so V0 = \|V + ZSORCE · I\| of the solved slack (`engine/playback.slack_source_v`; Vreg, PRC, MQT). PSLF's played gencls behaves the same (engineer 2026-11-03) and still starts from the solved bus voltage, so a case with a real source impedance (gencls ra / lppd) steps at t = 0. Training L05 §8. |
 | SE non-convergence names the P0 vs PMIN..PMAX range | no | yes | PSLF says only "power flow did not solve". |
 | Grid V / f step values filled from the play-in name (Vreg / Freg) | `f_ref` only | yes | `gui/test_form.py::_autofill_step` (PSS®E). |
 | MOD / DEBUG (PSS®E: BENCH) categories | yes | yes | |
 | PRC-029-1 suite | yes | yes | Same run lengths and profiles. On purpose: PSLF 4 ms profile edges, PSS®E 0.1 ms. |
 | PRC report fill | shared | shared | |
 | PRC Profiles window (edit the profiles) + a t_stop per test | shared | shared | On purpose: PSLF rows are a step table (`V0` / `F0`, from 0 s, 4 ms ramps added); PSS®E rows are PLB breakpoints as written. |
+| MQT (Model Quality Tests: PJM, SRP, MISO; checklist form, MQT tab, MQT Profiles window) | no | yes | PSS®E since 2026-11-03 (`MOD_PSSE\06_MARKDOWN\completed\MQT_Tests_Plan.md`). Pref and the 1-phase (L-G) fault since 2026-11-03; the L-G fault needs sequence data in the SAV (Training L07). SCR since 2026-11-03 (PJM DMDG §10.4: slack ZSORCE = MBASE / (MFO × SCR), MFO / X/R on the form). PAJ not built yet. |
 | PRC plot branch override (Plot from / to bus) | yes | no | PSLF adds the branch meters to `prc.dyd` when the DYD has none. |
 | LVRT lag tap guard (PRC lag case) | no | yes | Deferred in the PSLF PRC plan (§0 #7). |
 | Pre-run MPT tap check dialog (PRC) | no, on purpose | yes | PSLF logs the LTC band warning only (PSLF PRC plan §0 #8). |
@@ -48,6 +51,7 @@ Shared modules import the running app's `settings`, `gui.theme` and `engine.*`, 
 | Calculator | shared | shared | |
 | Workers die with the GUI | shared | shared | |
 | Inspect Case, Settings, Runs / Channels / PRC / Plot / Buses tabs | yes | yes | |
+| Picking a run in Runs plots it (no Show needed) | yes | yes | PSLF since 2026-11-02. App-side (`gui/app.py::_run_picked` + `theme.on_pick`), not in the shared `runs_panel.py`. |
 | Diagram button (SLD → PNG) | no | yes | PSLF has `.drwx` one-lines; no export path checked yet. |
 | Report tab (parameter tables, steady-state tables) | yes | no | PSS®E `07_REPORT_TABLES` has only a catalogue folder. |
 | Convert tab (DYD reformat + Verify in PSLF) | yes | no | PSS®E DYR tool planned: `MOD_PSSE\06_MARKDOWN\DYR_Conversion_Tool.md`. |
