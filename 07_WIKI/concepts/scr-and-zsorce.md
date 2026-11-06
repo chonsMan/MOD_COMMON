@@ -1,0 +1,27 @@
+---
+type: concept
+sources:
+  - MOD_PSSE/04_GUI_V1/engine/mqt/suite.py (header)
+  - MOD_PSSE/CLAUDE.md (Verified facts)
+  - MOD_PSSE/06_MARKDOWN/MQT_V2_Plan.md §12
+updated: 2026-11-06
+tags: [concept, mqt, psse]
+---
+# SCR and the slack's ZSORCE
+
+The grid is the slack machine: a Thevenin source (PLBVF1 holding V0, [[plbvf1-playback]]) behind its ZSORCE. Grid
+strength = ZSORCE.
+
+**MQT SCR rule** (PJM DMDG §10.4; [[engine.mqt.suite]] `scr_impedance` / `set_scr`):
+`ZSORCE = MBASE / (MFO x SCR)` on the slack's own MBASE, at the form's X/R (default 5), so the short-circuit MVA at
+the slack bus is SCR x MFO. MFO = the form's **SCR: MFO**, blank = Plant Pmax.
+
+- A mid-run `machine_chng_4` of ZSORCE takes effect without `fact` (Mammoth 2026-11-03); ierr -1 = warnings only.
+  That is how the MQT SCR test steps SCR at each profile time ([[run-pipeline]]).
+- **SCR doesn't change the load flow** (ZSORCE is dynamics only): SCR 3 and SCR 20 Pmax / Q0 solved identically on
+  Robin. So an MQT run does one state estimation per P / Q / V and only sets ZSORCE per SCR ([[mqt-kept-cases]]).
+- Robin ES's own SCR 3 / 20 / 1000 SAVs follow the same rule (SCR 1000 matched to 5 digits, 2026-11-05).
+- Per-SCR "ready case" fields were built and then removed at the engineer's request (2026-11-06): every SCR comes
+  from MFO / X/R.
+- MISO BPM-015 says SCR 3 / X/R 5 for its tests; the built-in MISO plan follows Robin's report (SCR 1000 for SVD,
+  HVRT, LVRT ...): see [[miso-bpm-015]].
