@@ -19,7 +19,7 @@ its row here in the same change. Background and the history of the move: `MOD_PS
 | `calculator.py`, `gui/calculator.py` | Calculator; PSLF passes its own MVA-base equations (`mva_equations`), PSS®E uses the defaults | 2026-10-27 |
 | `gui/proc_guard.py` | workers die with the GUI (Job Object) | 2026-10-27 |
 | `prc/report.py` | PRC-029-1 Evidence Summary fill; uses the app's own `engine.prc.plots` / `engine.prc.suite` | 2026-10-27 |
-| `gui/profile_editor.py` | PRC Profiles window; the app passes its profiles, check, preview and help (`engine.prc.suite`). Since 2026-11-03 also an optional title, columns per profile, groups (a Region choice) and a check / preview per profile, used by the PSS®E MQT Profiles window (y labels for Pref and SCR too); the defaults are the PRC window's | 2026-11-03 |
+| `gui/profile_editor.py` | PRC Profiles window; the app passes its profiles, check, preview and help (`engine.prc.suite`). Since 2026-11-03 also an optional title, columns per profile, groups (a Region choice) and a check / preview per profile, used by the PSS®E MQT Profiles window (y labels for Pref and SCR too); the defaults are the PRC window's. Since 2026-11-05 also `texts` (state / reset wording; `save_is_builtin` when Save writes the source, as the MQT window writes the region workbooks), an `on_save` that may refuse (ValueError) and `dirty()` | 2026-11-03 |
 
 Shared modules import the running app's `settings`, `gui.theme` and `engine.*`, so each app keeps those names.
 
@@ -43,7 +43,7 @@ Shared modules import the running app's `settings`, `gui.theme` and `engine.*`, 
 | PRC-029-1 suite | yes | yes | Same run lengths and profiles. On purpose: PSLF 4 ms profile edges, PSS®E 0.1 ms. |
 | PRC report fill | shared | shared | |
 | PRC Profiles window (edit the profiles) + a t_stop per test | shared | shared | On purpose: PSLF rows are a step table (`V0` / `F0`, from 0 s, 4 ms ramps added); PSS®E rows are PLB breakpoints as written. |
-| MQT (Model Quality Tests: PJM, SRP, MISO; checklist form, MQT tab, MQT Profiles window) | no | yes | PSS®E since 2026-11-03 (`MOD_PSSE\06_MARKDOWN\completed\MQT_Tests_Plan.md`). Pref and the 1-phase (L-G) fault since 2026-11-03; the L-G fault needs sequence data in the SAV (Training L07). SCR since 2026-11-03 (PJM DMDG §10.4: slack ZSORCE = MBASE / (MFO × SCR), MFO / X/R on the form). PAJ not built yet. |
+| MQT (Model Quality Tests: PJM, SRP, MISO; checklist form, MQT tab, MQT Profiles window) | no | yes | PSS®E since 2026-11-03 (`MOD_PSSE\06_MARKDOWN\completed\MQT_Tests_Plan.md`). Pref and the 1-phase (L-G) fault since 2026-11-03; the L-G fault needs sequence data in the SAV (Training L07). SCR since 2026-11-03 (PJM DMDG §10.4: slack ZSORCE = MBASE / (MFO × SCR), MFO / X/R on the form). PAJ not built yet. Since 2026-11-05 (MQT v2, `MOD_PSSE\06_MARKDOWN\MQT_V2_Plan.md`): tests are plans (`engine\mqt\plans`), and MISO's run each on its own operating point (SCR / P / Q / V, a case built by state estimation). Profiles since 2026-11-05: the region workbooks in `MOD_COMMON\MQT_PROFILES` (shared, so PSLF can use them too), read as they are; the MQT Profiles window saves into them; a workbook no plan names becomes a test (ERCOT). |
 | PRC plot branch override (Plot from / to bus) | yes | no | PSLF adds the branch meters to `prc.dyd` when the DYD has none. |
 | LVRT lag tap guard (PRC lag case) | no | yes | Deferred in the PSLF PRC plan (§0 #7). |
 | Pre-run MPT tap check dialog (PRC) | no, on purpose | yes | PSLF logs the LTC band warning only (PSLF PRC plan §0 #8). |

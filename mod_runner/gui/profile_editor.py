@@ -11,7 +11,11 @@
 #          them in a PRC-029-1 run's config, so a run (and each step's config.json) carries the profile it played.
 #          Double-click a cell to edit it (Enter keeps, Esc cancels). Nothing touches the simulator.
 #          Optional (defaults = the PRC window): title; columns {key: ((column, heading), ...)}; groups {key: group}
-#          (a first choice, e.g. the region, that narrows the profile list); check / preview as {key: function}.
+#          (a first choice, e.g. the region, that narrows the profile list); check / preview as {key: function};
+#          texts {"same", "differs", "reset": the state / reset button wording, "save_is_builtin": True when Save
+#          writes the source itself (the PSS(R)E MQT window writes the region workbooks), so what's saved becomes
+#          what the rows are compared with}. on_save may raise ValueError (e.g. a workbook open in Excel): the
+#          message is shown and nothing counts as saved.
 #######################################################################################################################
 import tkinter as tk
 from tkinter import messagebox, ttk
@@ -31,7 +35,7 @@ LINE = getattr(theme, "ACCENT", "#0E7C86")
 
 class ProfileEditor(tk.Toplevel):
     def __init__(self, master, profiles, saved, on_save, check, preview, help_text, title="PRC-029-1 Profiles",
-                 columns=None, groups=None, group_label="Region"):
+                 columns=None, groups=None, group_label="Region", texts=None):
         """profiles: [(key, label, signal (YLABELS), built-in rows)]; saved: {key: rows} (edited ones); rows are
         lists of strings, [time, voltage, frequency] unless columns says otherwise. check(rows) raises ValueError;
         preview(rows) -> [(t, V p.u., f Hz)]; either may be a {key: function}."""
@@ -39,6 +43,8 @@ class ProfileEditor(tk.Toplevel):
         self.name = title
         self.title(title)
         self.columns = columns or {}
+        self.texts = dict({"same": "Built-in profile", "differs": "Edited (differs from the built-in)",
+                           "reset": "Reset to built-in", "save_is_builtin": False}, **(texts or {}))
         self.groups = groups or {}
         self.configure(background=theme.BG)
         self.profiles = {k: (label, signal, [list(r) for r in rows]) for k, label, signal, rows in profiles}
@@ -83,7 +89,7 @@ class ProfileEditor(tk.Toplevel):
         self.tree.bind("<Double-1>", self._edit_cell)
         bar = ttk.Frame(left)
         bar.grid(row=1, column=0, columnspan=2, sticky="w", pady=(6, 0))
-        for text, cmd in (("Add row", self._add), ("Delete row", self._delete), ("Reset to built-in", self._reset)):
+        for text, cmd in (("Add row", self._add), ("Delete row", self._delete), (self.texts["reset"], self._reset)):
             ttk.Button(bar, text=text, command=cmd).pack(side="left", padx=(0, 4))
 
         self.fig = Figure(figsize=(6.2, 3.6), tight_layout=True)
@@ -94,7 +100,11 @@ class ProfileEditor(tk.Toplevel):
         foot.pack(fill="x")
         self.error = ttk.Label(foot, text="", style="Prof.Warn.TLabel", wraplength=760, justify="left")
         self.error.pack(fill="x")
-        ttk.Label(foot, text=help_text, style="Hint.TLabel", wraplength=760, justify="left").pack(fill="x", pady=(4, 8))
+        if help_text:       # "" = no note (the PSS(R)E MQT window)
+            ttk.Label(foot, text=help_text, style="Hint.TLabel", wraplength=760, justify="left").pack(fill="x",
+                                                                                                   pady=(4, 8))
+        else:
+            ttk.Frame(foot, height=8).pack(fill="x")
         ttk.Button(foot, text="Close", command=self.close).pack(side="right", padx=(6, 0))
         ttk.Button(foot, text="Save", style="Accent.TButton", command=self._save).pack(side="right")
         self.protocol("WM_DELETE_WINDOW", self.close)
@@ -137,8 +147,7 @@ class ProfileEditor(tk.Toplevel):
     def _add(self):
         rows, n = self.rows[self.key], self._selected()
         n = len(rows) - 1 if n is None else n
-        blank = ["0", "V0", "F0"] if len(self.columns.get(self.key, COLUMNS)) == 3 else \
-            ["0"] * len(self.columns[self.key])
+        blank = ["0", "V0", "F0"] if self.key not in self.columns else [""] * len(self.columns[self.key])
         rows.insert(n + 1, list(rows[n]) if rows else blank)
         self._fill(select=n + 1)
 
@@ -184,7 +193,7 @@ class ProfileEditor(tk.Toplevel):
     def _changed(self):
         label, signal, builtin = self.profiles[self.key]
         rows = self.rows[self.key]
-        self.state.configure(text="Built-in profile" if rows == builtin else "Edited (differs from the built-in)")
+        self.state.configure(text=self.texts["same"] if rows == builtin else self.texts["differs"])
         self.fig.clear()
         ax = self.fig.add_subplot(1, 1, 1)
         try:
@@ -219,10 +228,22 @@ class ProfileEditor(tk.Toplevel):
                 self._select(k)
                 messagebox.showerror("Profile not saved", f"{self.profiles[k][0]}: {e}", parent=self)
                 return False
-        self.on_save(self._edited())
+        try:
+            self.on_save(self._edited())
+        except ValueError as e:
+            messagebox.showerror("Profile not saved", str(e), parent=self)
+            return False
+        if self.texts["save_is_builtin"]:
+            self.profiles = {k: (label, signal, [list(r) for r in self.rows[k]])
+                             for k, (label, signal, _) in self.profiles.items()}
         self.kept = {k: [list(r) for r in rows] for k, rows in self.rows.items()}
         self._changed()
         return True
+
+    def dirty(self):
+        """Changes not saved yet."""
+        self._end_edit(keep=True)
+        return self.rows != self.kept
 
     def close(self):
         self._end_edit(keep=True)
