@@ -3,7 +3,7 @@ type: module
 module: engine.prc.runner
 area: app
 source: MOD_PSSE\04_GUI_V1\engine\prc\runner.py
-source_sha: 886432b5785b
+source_sha: 27fe49988eb8
 updated: 2026-11-06
 tags: [module, app]
 ---
@@ -26,7 +26,7 @@ tags: [module, app]
 > use_existing: HVRT / LVRT run on the given sav_lead / sav_lag as they are (no 00_base, no SE steps).
 
 **Imports:** [[engine.network]], [[engine.prc.suite]], [[engine.psse_session]], [[engine.registry]], [[engine.run_test]], [[settings]]
-**Imported by:** [[engine.mqt.runner]], [[engine.run_test]]
+**Imported by:** [[engine.mqt.runner]], [[engine.run_test]], [[engine.se_cases]]
 
 | | Name | Line | First docstring line |
 |---|---|---|---|

@@ -28,4 +28,5 @@ the GUI reads it too).
 
 Built-in regions with tests: PJM, SRP, MISO (form choices also list CAISO, ERCOT, ISO-NE, NYISO, SPP). MISO's
 points and SCRs: [[miso-bpm-015]]. Qmax / Qmin as inverter limits is MQT v2 decision 12; BPM-015 defines them as
-32.87 % of rating instead (open, [[decisions]]).
+32.87 % of rating instead. From 2026-11-06 (plan §13) operating points are the **expected** case only: the engineer
+builds the cases and the run warns when the loaded SAV doesn't match ([[decisions]]).

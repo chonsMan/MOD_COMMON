@@ -12,11 +12,13 @@ tags: [test, mqt]
 The IBR Test Tool's region tests rebuilt on this app's pipeline, PRC-style: one subfolder per step, each its own
 worker ([[engine.mqt.runner]]).
 
-**Run folder:** `config.json`, `meta.json`, `log.txt`, `mqt_summary.json`, `plan.json`; `00_case_<op id>` per
-operating point used ([[mqt-kept-cases]]); `NN_<test id>` per test (NN = its place in the plan).
+**Run folder:** `config.json`, `meta.json`, `log.txt`, `mqt_summary.json`, `plan.json`; `00_case` (the loaded SAV read, with **Use
+loaded SAV**, the default since 2026-11-06) or `00_case_<op id>` per operating point used (off: [[mqt-kept-cases]]); `NN_<test id>` per test (NN = its place in the plan).
 
 **Form:** region, test checklist ([[gui.mqt_checklist]]: number, name, operating point, length; unbuilt greyed),
-Plant Pmax / Pmin, SCR: MFO / X/R, Rebuild cases, fault bus (Advanced). Fields show only when a ticked test needs
+Plant Pmax / Pmin, SCR: MFO / X/R, **Use loaded SAV** (every test on the SAV as it is; the line above the list
+describes the case and a test whose expected case differs is marked `≠ SCR, Q`, [[engine.mqt.match]]; **Matching**
+ticks the tests it fits), Rebuild cases (old way only), fault bus (Advanced). Fields show only when a ticked test needs
 them ([[registry-driven-tests]]).
 
 **Kinds** ([[engine.mqt.suite]]): `flat`; `fault` (3-phase) and `fault1ph` (true L-G via `dist_scmu_fault_3`, needs

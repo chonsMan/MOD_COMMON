@@ -13,12 +13,13 @@ Newest first. Who / when / why, and the page it shapes. Open items at the top.
 
 ## Open (the engineer's call)
 
-- **MISO SVD / HVRT / LVRT SCR:** BPM-015 says SCR 3; the built-in plan uses SCR 1000 (Robin's report). [[miso-bpm-015]]
-- **MQT Qmax / Qmin:** inverter limits (v2 decision 12) vs BPM-015's 32.87 % of rating. [[mqt-plans-and-operating-points]]
 - **Nominal vs first-row hold** in MQT playback; workbook fixes (SRP 11_2, 18_2, MISO 5.1.4b 59.7 Hz). [[mqt-profile-workbooks]]
 
 ## Made
 
+- 2026-11-06, engineer: MISO SVD / HVRT / LVRT default to SCR 3 (BPM-015), not 1000; the engineer may still run them on an SCR 1000 case (warning only). HFRT / LFRT / PVTs stay SCR 1000. Plan §13 item 12, not built yet. [[miso-bpm-015]]
+- 2026-11-06, engineer: MQT Qmax / Qmin read at the POC = MPT HV side (BPM-015 Order 827 text); 32.87 % of Pmax in MW (warning only, the engineer types Q); the SE takes a list of SCRs, X/R default 5. State-estimated cases (every category) go to `02_WRK_DIR\01_MODELS\_se_cases`, the client's SAV stays in `01_MODELS`; the workspace holds one plant and moves to `01_CLIENTS` when done. Plan §13. [[state-estimation-test]] [[workspace-and-folders]]
+- 2026-11-06, engineer: no automatic MQT cases. The engineer builds each case with the State Estimation test (new optional SCR / X/R / MFO, a 10 s flat run, a summary); the MQT run uses the loaded SAV as it is, reads its SCR and POM P / Q and warns per test whose expected case differs; one SAV per run. Replaces the kept cases (§12) and v2 decision 12 (inverter limits). Plan §13, not built yet. [[mqt-kept-cases]]
 - 2026-11-06, engineer: SCR ready-case fields removed; every SCR from MFO / X/R. [[scr-and-zsorce]]
 - 2026-11-05, engineer: MQT cases made once per base SAV in `_runs\_mqt_cases`, reused by default, Rebuild option; DYR never part of the match. [[mqt-kept-cases]]
 - 2026-11-05, engineer: MISO plan follows Robin's report Table 3-1 (SCR 1000 for SVD, HVRT, LVRT, HFRT, LFRT, PVTs). [[miso-bpm-015]]

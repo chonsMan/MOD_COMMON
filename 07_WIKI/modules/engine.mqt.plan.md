@@ -3,7 +3,7 @@ type: module
 module: engine.mqt.plan
 area: app
 source: MOD_PSSE\04_GUI_V1\engine\mqt\plan.py
-source_sha: 79debe4bbdd8
+source_sha: aacd4c3d396d
 updated: 2026-11-06
 tags: [module, app]
 ---
@@ -35,7 +35,7 @@ tags: [module, app]
 > run's operating points.
 
 **Imports:** [[engine.mqt.suite]], [[settings]]
-**Imported by:** [[engine.mqt.runner]], [[engine.mqt.suite]], [[engine.registry]], [[gui.app]], [[gui.mqt_checklist]], [[gui.mqt_panel]]
+**Imported by:** [[engine.mqt.match]], [[engine.mqt.runner]], [[engine.mqt.suite]], [[engine.registry]], [[gui.app]], [[gui.mqt_checklist]], [[gui.mqt_panel]]
 
 | | Name | Line | First docstring line |
 |---|---|---|---|

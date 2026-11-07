@@ -3,14 +3,14 @@ type: module
 module: engine.run_test
 area: app
 source: MOD_PSSE\04_GUI_V1\engine\run_test.py
-source_sha: 1c5aa2ec474e
+source_sha: 9ef19e41e6bf
 updated: 2026-11-06
 tags: [module, app]
 ---
 # engine.run_test
 
 <!-- auto:start -->
-**Source:** [MOD_PSSE\04_GUI_V1\engine\run_test.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/engine/run_test.py)  ·  502 lines  ·  v1 (shared pipeline from MOD_FlatStart / MOD_026_* / MOD_027_* v1 scripts)
+**Source:** [MOD_PSSE\04_GUI_V1\engine\run_test.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/engine/run_test.py)  ·  552 lines  ·  v1 (shared pipeline from MOD_FlatStart / MOD_026_* / MOD_027_* v1 scripts)
 
 > **Purpose:** Run one test end-to-end and write a self-contained run folder
 >
@@ -32,27 +32,28 @@ tags: [module, app]
 > (Plant_ref written at each profile time) and the SCR path (the slack's ZSORCE set at each profile time), see
 > engine/mqt/suite.py.
 
-**Imports:** [[engine.disturbances]], [[engine.initial_conditions]], [[engine.lag_tap_guard]], [[engine.mqt.cases]], [[engine.mqt.plots]], [[engine.mqt.runner]], [[engine.mqt.suite]], [[engine.network]], [[engine.plant_tools]], [[engine.playback]], [[engine.prc.plots]], [[engine.prc.runner]], [[engine.prc.suite]], [[engine.psse_session]], [[engine.registry]], [[engine.state_estimation]], [[mod_runner.play_in]], [[mod_runner.plotting.plots]], [[settings]]
+**Imports:** [[engine.disturbances]], [[engine.initial_conditions]], [[engine.lag_tap_guard]], [[engine.mqt.cases]], [[engine.mqt.plots]], [[engine.mqt.runner]], [[engine.mqt.suite]], [[engine.network]], [[engine.plant_tools]], [[engine.playback]], [[engine.prc.plots]], [[engine.prc.runner]], [[engine.prc.suite]], [[engine.psse_session]], [[engine.registry]], [[engine.se_cases]], [[engine.state_estimation]], [[mod_runner.play_in]], [[mod_runner.plotting.plots]], [[settings]]
 **Imported by:** [[engine.mqt.runner]], [[engine.prc.runner]], [[run_worker]]
 
 | | Name | Line | First docstring line |
 |---|---|---|---|
-| def | `make_run_dir` | 47 |  |
-| def | `resolve` | 65 | Bare file names are looked up in the given folder; absolute paths are used as-is. |
-| def | `_write_json` | 72 |  |
-| def | `_check` | 78 |  |
-| def | `_load` | 83 | case -> solve -> (playback DYR) -> convert -> dyre_new -> PPC + units. Returns (info, units, f_base, sbase). |
-| def | `_play_in_ic` | 143 |  |
-| def | `_ic_check` | 149 | Model POC at t=0 vs the play-in targets: shows whether the case actually starts where the play-in does. |
-| def | `_write_inspect_files` | 164 | Inspect Case: a copy of the DYR and open_case.py (File > Run Automation File in PSS(R)E loads both). |
-| def | `_check_pref` | 179 | MQT Pref runs on one controller, not HPLNTDU (plan decision 16). Warns when REPCA1's power control is off. |
-| def | `_run_steps` | 191 | MQT Pref / SCR (as the IBR tool): run to each row's time and apply(value) when the value changes. |
-| def | `_run_dynamic` | 204 |  |
-| def | `_save_plot` | 365 |  |
-| def | `_ctrl_mode` | 383 | WMOD for the form's "ctrl_mode". A config saved before the option existed ran WMOD 3, so it reproduces. |
-| def | `_run_state_estimation` | 393 |  |
-| def | `_stage_state_estimation` | 424 | State Estimation form: POM branch, bus table and MPT tap issues of the picked SAV (sent to the GUI as an |
-| def | `execute` | 447 | Run config = {"test": `<key>`, "values": {...}} into run_dir. Returns a process exit code. |
+| def | `make_run_dir` | 48 |  |
+| def | `resolve` | 66 | Bare file names are looked up in the given folder; absolute paths are used as-is. |
+| def | `_write_json` | 73 |  |
+| def | `_check` | 79 |  |
+| def | `_load` | 84 | case -> solve -> (playback DYR) -> convert -> dyre_new -> PPC + units. Returns (info, units, f_base, sbase). |
+| def | `_play_in_ic` | 144 |  |
+| def | `_ic_check` | 150 | Model POC at t=0 vs the play-in targets: shows whether the case actually starts where the play-in does. |
+| def | `_write_inspect_files` | 165 | Inspect Case: a copy of the DYR and open_case.py (File > Run Automation File in PSS(R)E loads both). |
+| def | `_check_pref` | 180 | MQT Pref runs on one controller, not HPLNTDU (plan decision 16). Warns when REPCA1's power control is off. |
+| def | `_run_steps` | 192 | MQT Pref / SCR (as the IBR tool): run to each row's time and apply(value) when the value changes. |
+| def | `_run_dynamic` | 205 |  |
+| def | `_save_plot` | 366 |  |
+| def | `_ctrl_mode` | 384 | WMOD for the form's "ctrl_mode". A config saved before the option existed ran WMOD 3, so it reproduces. |
+| def | `_run_state_estimation` | 394 | State Estimation test: the SE, then (engine/se_cases.py, MQT v2 plan section 13) the case at each SCR of the list, |
+| def | `_stage_state_estimation` | 454 | State Estimation form: POM branch, bus table and MPT tap issues of the picked SAV (sent to the GUI as an |
+| def | `_case_facts` | 478 | What the MQT form compares with a test's expected case (engine/mqt/match.py): the slack's MBASE / ZSORCE and |
+| def | `execute` | 497 | Run config = {"test": `<key>`, "values": {...}} into run_dir. Returns a process exit code. |
 <!-- auto:end -->
 
 ## In context

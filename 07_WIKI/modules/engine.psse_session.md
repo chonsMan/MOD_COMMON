@@ -3,7 +3,7 @@ type: module
 module: engine.psse_session
 area: app
 source: MOD_PSSE\04_GUI_V1\engine\psse_session.py
-source_sha: 7386cbfc6c0a
+source_sha: c1d654b234ff
 updated: 2026-11-06
 tags: [module, app]
 ---
@@ -19,7 +19,7 @@ tags: [module, app]
 > The worker chdir's into the run folder: PLBVF1 finds its .plb by bare name in the working folder.
 
 **Imports:** [[settings]]
-**Imported by:** [[engine.initial_conditions]], [[engine.lag_tap_guard]], [[engine.mqt.cases]], [[engine.mqt.runner]], [[engine.mqt.suite]], [[engine.network]], [[engine.playback]], [[engine.prc.runner]], [[engine.prc.suite]], [[engine.run_test]], [[engine.state_estimation]], [[gui.app]]
+**Imported by:** [[engine.initial_conditions]], [[engine.lag_tap_guard]], [[engine.mqt.cases]], [[engine.mqt.runner]], [[engine.mqt.suite]], [[engine.network]], [[engine.playback]], [[engine.prc.runner]], [[engine.prc.suite]], [[engine.run_test]], [[engine.se_cases]], [[engine.state_estimation]], [[gui.app]]
 
 | | Name | Line | First docstring line |
 |---|---|---|---|

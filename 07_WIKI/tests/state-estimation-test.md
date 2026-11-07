@@ -17,3 +17,9 @@ POM branch ([[state-estimation]]), without a dynamic run ([[engine.run_test]] `_
 - "Find POM buses" (`se_stage`, [[engine.network]] `find_pom`) fills the POM fields and the Buses tab
   ([[gui.bus_panel]]).
 - Built and verified on Cranberry Point 2026-10-14/15 ([[source-state-estimation-control-modes]]).
+
+Built 2026-11-06 (MQT v2 plan §13 step (a), [[engine.se_cases]]; checked on Robin ES, SCR `1000, 3`, both flat runs pass): optional **SCR**, **X/R**, **MFO** fields set the slack ZSORCE on the
+solved case (dynamics only, the load flow is unchanged), plus a 10 s flat run and a summary (SCR reached, POM V / P / Q),
+so this test becomes the MQT case builder ([[scr-and-zsorce]], [[mqt-kept-cases]]). It takes a list of SCRs (X/R
+default 5; MFO in MW required with an SCR), and its SAV out default moved from beside the SAV in to `02_WRK_DIR\01_MODELS\_se_cases\` for every category
+([[workspace-and-folders]]).

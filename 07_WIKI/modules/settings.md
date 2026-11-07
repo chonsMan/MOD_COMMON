@@ -3,14 +3,14 @@ type: module
 module: settings
 area: app
 source: MOD_PSSE\04_GUI_V1\settings.py
-source_sha: adba36e5980f
+source_sha: 8530ab6761a5
 updated: 2026-11-06
 tags: [module, app]
 ---
 # settings
 
 <!-- auto:start -->
-**Source:** [MOD_PSSE\04_GUI_V1\settings.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/settings.py)  ·  201 lines  ·  v1
+**Source:** [MOD_PSSE\04_GUI_V1\settings.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/settings.py)  ·  205 lines  ·  v1
 
 > **Purpose:** Single source of truth for paths and defaults used by the GUI and the engine
 >
@@ -29,12 +29,12 @@ tags: [module, app]
 | def | `_with_mod` | 32 | build_options.json "with_mod" (08_BUILDuild.bat asks); no file (running from source) = True. |
 | def | `_read_config` | 44 |  |
 | def | `save_config` | 55 | Store workspace / psse_bin / save_dir; the worker process reads the same file when it starts. |
-| def | `_sub` | 75 | `path\folder`, or the legacy name when only that exists (an older workspace). |
-| def | `set_workspace` | 81 | Workspace = folder holding MODELS_FOLDER, PLAY_IN_FOLDER, REPORTS_FOLDER and _runs. |
-| def | `set_psse_bin` | 103 | PSSBIN folder of a PSS(R)E install; the Python folder is the matching `PSSPY<xy>` beside it. |
-| def | `detect_psse_bin` | 111 | Newest PSS(R)E install that has a PSSPY folder for this Python (36.6 -> PSSPY314 for Python 3.14). |
-| def | `default_save_dir` | 125 |  |
-| def | `default_mqt_profile_dir` | 139 |  |
+| def | `_sub` | 78 | `path\folder`, or the legacy name when only that exists (an older workspace). |
+| def | `set_workspace` | 84 | Workspace = folder holding MODELS_FOLDER, PLAY_IN_FOLDER, REPORTS_FOLDER and _runs. |
+| def | `set_psse_bin` | 107 | PSSBIN folder of a PSS(R)E install; the Python folder is the matching `PSSPY<xy>` beside it. |
+| def | `detect_psse_bin` | 115 | Newest PSS(R)E install that has a PSSPY folder for this Python (36.6 -> PSSPY314 for Python 3.14). |
+| def | `default_save_dir` | 129 |  |
+| def | `default_mqt_profile_dir` | 143 |  |
 <!-- auto:end -->
 
 ## In context

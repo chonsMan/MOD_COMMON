@@ -3,14 +3,14 @@ type: module
 module: gui.app
 area: app
 source: MOD_PSSE\04_GUI_V1\gui\app.py
-source_sha: 7ace9b3d5d7c
+source_sha: 2a0ed4bf9ea5
 updated: 2026-11-06
 tags: [module, app]
 ---
 # gui.app
 
 <!-- auto:start -->
-**Source:** [MOD_PSSE\04_GUI_V1\gui\app.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/gui/app.py)  ·  790 lines  ·  v1 (from the PSLF GUI, 04_GUI_V3)
+**Source:** [MOD_PSSE\04_GUI_V1\gui\app.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/gui/app.py)  ·  799 lines  ·  v1 (from the PSLF GUI, 04_GUI_V3)
 
 > **Purpose:** Main Tkinter window. Builds the form from engine.registry, launches one worker process per run
 > (run_worker.py), streams its log (PSS(R)E's own output included), and plots the results.
@@ -35,7 +35,7 @@ tags: [module, app]
 | | Name | Line | First docstring line |
 |---|---|---|---|
 | class | `App` | 56 |  |
-| def | `main` | 789 |  |
+| def | `main` | 798 |  |
 <!-- auto:end -->
 
 ## In context

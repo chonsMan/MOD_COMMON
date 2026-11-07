@@ -3,14 +3,14 @@ type: module
 module: gui.test_form
 area: app
 source: MOD_PSSE\04_GUI_V1\gui\test_form.py
-source_sha: eea983d36c97
+source_sha: d40660077cd7
 updated: 2026-11-06
 tags: [module, app]
 ---
 # gui.test_form
 
 <!-- auto:start -->
-**Source:** [MOD_PSSE\04_GUI_V1\gui\test_form.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/gui/test_form.py)  ·  450 lines  ·  v1 (from the PSLF GUI, 04_GUI_V3)
+**Source:** [MOD_PSSE\04_GUI_V1\gui\test_form.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/gui/test_form.py)  ·  482 lines  ·  v1 (from the PSLF GUI, 04_GUI_V3)
 
 > **Purpose:** Input form generated from engine.registry (file pickers, numeric fields, choices, advanced options),
 > with a live preview of the play-in initial conditions and a "Targets from play-in" helper for the

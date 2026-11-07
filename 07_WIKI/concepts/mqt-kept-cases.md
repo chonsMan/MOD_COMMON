@@ -8,6 +8,9 @@ tags: [concept, mqt, state-estimation]
 ---
 # MQT kept cases (made once per SAV)
 
+**Off by default since 2026-11-06** (MQT form **Use loaded SAV**; the full Robin run on hand-made cases passed 2026-11-06, so it is removed in plan §13 (d) on the engineer's go-ahead): the engineer makes the cases by hand with [[state-estimation]]
+(SCR / X/R / MFO added) and an MQT run uses the loaded SAV as it is. This page describes the code until then.
+
 Engineer, 2026-11-05: build each operating point's case once per base SAV and reuse it; a DYR change must never
 force new cases. Code: [[engine.mqt.cases]]; plan [[source-mqt-v2-plan]] §12.
 

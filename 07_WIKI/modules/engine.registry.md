@@ -3,14 +3,14 @@ type: module
 module: engine.registry
 area: app
 source: MOD_PSSE\04_GUI_V1\engine\registry.py
-source_sha: 25f8a144c3da
+source_sha: 70e3fa92c808
 updated: 2026-11-06
 tags: [module, app]
 ---
 # engine.registry
 
 <!-- auto:start -->
-**Source:** [MOD_PSSE\04_GUI_V1\engine\registry.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/engine/registry.py)  ·  406 lines  ·  v1 (from the PSLF GUI, 04_GUI_V3)
+**Source:** [MOD_PSSE\04_GUI_V1\engine\registry.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/engine/registry.py)  ·  420 lines  ·  v1 (from the PSLF GUI, 04_GUI_V3)
 
 > **Purpose:** Test definitions. The GUI form, the worker, and the plots are all driven from this table.
 >
@@ -33,10 +33,10 @@ tags: [module, app]
 | def | `_playback_fields` | 103 |  |
 | def | `_feed_forward_fields` | 126 |  |
 | def | `_add` | 160 |  |
-| def | `_debug_fields` | 265 |  |
-| def | `_prc_t_stop` | 285 |  |
-| def | `tests_in` | 389 |  |
-| def | `get` | 393 |  |
+| def | `_debug_fields` | 275 |  |
+| def | `_prc_t_stop` | 295 |  |
+| def | `tests_in` | 403 |  |
+| def | `get` | 407 |  |
 <!-- auto:end -->
 
 ## In context

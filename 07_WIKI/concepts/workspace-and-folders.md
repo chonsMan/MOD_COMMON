@@ -32,3 +32,7 @@ deliverables, **don't modify**; `03_COMMON_SCRIPTS` standalone scripts ([[script
 Outside: `MOD_COMMON\MQT_PROFILES` ([[mqt-profile-workbooks]], engineer's only), `MOD_COMMON\mod_runner`
 ([[mod_runner-package]]), the IBR Test Tool (read only from here). A Claude Code hook blocks writes to the
 protected folders.
+
+Planned (engineer, 2026-11-06, MQT v2 plan §13): `02_WRK_DIR` holds one plant at a time and moves whole to
+`01_CLIENTS` when the work is done. State-estimated cases go to `01_MODELS\_se_cases\` (like `01_MODELS\_playback`);
+the client's SAV stays in `01_MODELS` ([[state-estimation-test]]).

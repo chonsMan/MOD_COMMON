@@ -3,14 +3,14 @@ type: module
 module: engine.mqt.runner
 area: app
 source: MOD_PSSE\04_GUI_V1\engine\mqt\runner.py
-source_sha: c0e2f213839b
+source_sha: 0dff400d4ef0
 updated: 2026-11-06
 tags: [module, app]
 ---
 # engine.mqt.runner
 
 <!-- auto:start -->
-**Source:** [MOD_PSSE\04_GUI_V1\engine\mqt\runner.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/engine/mqt/runner.py)  ·  193 lines  ·  v1
+**Source:** [MOD_PSSE\04_GUI_V1\engine\mqt\runner.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/engine/mqt/runner.py)  ·  231 lines  ·  v1
 
 > **Purpose:** MQT suite: the cases of the operating points the selected tests run on, then the tests, one subfolder each
 >
@@ -32,7 +32,7 @@ tags: [module, app]
 > profile_rows (and the workbook's profile_columns), a flat / fault step its values; profile_edited when the
 > rows were edited. A test whose profile won't play (a workbook time out of order, say) is skipped with why.
 
-**Imports:** [[engine.mqt.cases]], [[engine.mqt.plan]], [[engine.mqt.suite]], [[engine.prc.runner]], [[engine.psse_session]], [[engine.registry]], [[engine.run_test]], [[settings]]
+**Imports:** [[engine.mqt.cases]], [[engine.mqt.match]], [[engine.mqt.plan]], [[engine.mqt.suite]], [[engine.prc.runner]], [[engine.psse_session]], [[engine.registry]], [[engine.run_test]], [[settings]]
 **Imported by:** [[engine.run_test]]
 
 | | Name | Line | First docstring line |
@@ -41,7 +41,8 @@ tags: [module, app]
 | def | `_mfo` | 45 |  |
 | def | `_step_config` | 49 |  |
 | def | `_case_config` | 68 |  |
-| def | `run` | 78 |  |
+| def | `_read_case` | 78 | 00_case: the loaded SAV's slack ZSORCE and POM P / Q / V ("Find POM buses", read only) for the expected-case |
+| def | `run` | 96 |  |
 <!-- auto:end -->
 
 ## In context
