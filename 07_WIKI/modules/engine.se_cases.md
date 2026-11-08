@@ -3,8 +3,8 @@ type: module
 module: engine.se_cases
 area: app
 source: MOD_PSSE\04_GUI_V1\engine\se_cases.py
-source_sha: 004f80324fdb
-updated: 2026-11-06
+source_sha: 4471ba964cb5
+updated: 2026-11-07
 tags: [module, app]
 ---
 # engine.se_cases
@@ -25,7 +25,7 @@ tags: [module, app]
 > Summary: `<case>.json` beside `<case>.sav` (inputs, SE result, SCR reached, POC at t = 0, flat run).
 
 **Imports:** [[engine.mqt.suite]], [[engine.prc.runner]], [[engine.psse_session]]
-**Imported by:** [[engine.run_test]]
+**Imported by:** [[engine.mqt.case_store]], [[engine.run_test]]
 
 | | Name | Line | First docstring line |
 |---|---|---|---|

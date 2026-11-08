@@ -16,6 +16,9 @@ strength = ZSORCE.
 `ZSORCE = MBASE / (MFO x SCR)` on the slack's own MBASE, at the form's X/R (default 5), so the short-circuit MVA at
 the slack bus is SCR x MFO. MFO = the form's **SCR: MFO**, blank = Plant Pmax.
 
+- MQT (2026-11-07): each MISO test runs on its own case saved at its SCR ([[engine.mqt.case_store]]: the SCR on its
+  checklist row, default the BPM's: 3, the SCR test's first 20, 1000 where N/A), from `_se_cases`, made by Build Cases. (A
+  short-lived run-time SCR set on the loaded case matched a saved SCR case to 0.0002 MW on Robin HFRT / SVD.)
 - A mid-run `machine_chng_4` of ZSORCE takes effect without `fact` (Mammoth 2026-11-03); ierr -1 = warnings only.
   That is how the MQT SCR test steps SCR at each profile time ([[run-pipeline]]).
 - **SCR doesn't change the load flow** (ZSORCE is dynamics only): SCR 3 and SCR 20 Pmax / Q0 solved identically on

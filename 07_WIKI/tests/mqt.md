@@ -12,13 +12,16 @@ tags: [test, mqt]
 The IBR Test Tool's region tests rebuilt on this app's pipeline, PRC-style: one subfolder per step, each its own
 worker ([[engine.mqt.runner]]).
 
-**Run folder:** `config.json`, `meta.json`, `log.txt`, `mqt_summary.json`, `plan.json`; `00_case` (the loaded SAV read, with **Use
-loaded SAV**, the default since 2026-11-06) or `00_case_<op id>` per operating point used (off: [[mqt-kept-cases]]); `NN_<test id>` per test (NN = its place in the plan).
+**Run folder:** `config.json`, `meta.json`, `log.txt`, `mqt_summary.json`, `plan.json`; `00_case` (the loaded SAV read; runs
+before 2026-11-06 have `00_case_<op id>` instead, [[mqt-kept-cases]]); `NN_<test id>` per test (NN = its place in the plan).
 
 **Form:** region, test checklist ([[gui.mqt_checklist]]: number, name, operating point, length; unbuilt greyed),
-Plant Pmax / Pmin, SCR: MFO / X/R, **Use loaded SAV** (every test on the SAV as it is; the line above the list
-describes the case and a test whose expected case differs is marked `≠ SCR, Q`, [[engine.mqt.match]]; **Matching**
-ticks the tests it fits), Rebuild cases (old way only), fault bus (Advanced). Fields show only when a ticked test needs
+Plant Pmax / Pmin, SCR: MFO / X/R (the line above the list
+describes the loaded SAV, no warnings, [[engine.mqt.match]]; MISO **SCR 3** / **SCR 20** / **SCR X** buttons tick a
+group's tests by the BPM's SCR), fault bus (Advanced). MISO: each test runs on its own case (P / Q from the MFO) at the
+SCR on its row (default the BPM's: 3, 20, 1000 where N/A); each row shows its case in `_se_cases` or "no case".
+**Build Cases** (its own run, `mqt_cases`) makes the ticked tests' missing ones after a window (X/R, MFO, Qmax, Qmin);
+Run is blocked until they exist ([[engine.mqt.case_store]], [[gui.mqt_case_window]]). Fields show only when a ticked test needs
 them ([[registry-driven-tests]]).
 
 **Kinds** ([[engine.mqt.suite]]): `flat`; `fault` (3-phase) and `fault1ph` (true L-G via `dist_scmu_fault_3`, needs

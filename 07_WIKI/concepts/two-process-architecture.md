@@ -21,7 +21,7 @@ The GUI and PSS®E never share a process.
 - The worker **chdirs into the run folder**: [[plbvf1-playback]] finds its `.plb` by bare name there.
 - Suites ([[prc-029-1]], [[mqt]]) start one worker **per step**: PSS®E keeps a loaded DYR open across `psseinit`,
   and DELT / channels carry over, so steps can't share a process ([[engine.prc.runner]] notes). The suite process
-  itself never starts PSS®E (an MQT kept case is even copied without one: [[mqt-kept-cases]]).
+  itself never starts PSS®E (an MQT run reads its loaded SAV in a `00_case` worker step: [[mqt]]).
 - PSS®E resets output routing on every `psseinit`, so quiet routing is re-applied in `PsseSession.restart`.
 
 Why: psspy runs in-process, so its output and crashes would otherwise be the GUI's

@@ -21,7 +21,7 @@ to be DEBUG) are copies of the MOD tests with the play-in fields stripped, deriv
 Internal TestDefs (not on the form): `prc_step`, `prc_base`, `mqt_step`, `mqt_case`, `inspect`, `se_stage`.
 
 `show_if=("tests", (kinds...))` shows a field only while a ticked MQT test has one of those kinds (or `"op"`
-when one runs on an operating point): how Plant Pmax / Pmin, SCR MFO / X/R and **Rebuild cases** appear.
+when one runs on an operating point): how Plant Pmax / Pmin, SCR MFO / X/R appear.
 
 How to add a test: [[add-a-test]]. Current test keys: [[mod-tests]], [[bench-tests]], [[prc-029-1]], [[mqt]],
 [[state-estimation-test]].

@@ -3,14 +3,14 @@ type: module
 module: settings
 area: app
 source: MOD_PSSE\04_GUI_V1\settings.py
-source_sha: 8530ab6761a5
-updated: 2026-11-06
+source_sha: 522482043a2f
+updated: 2026-11-07
 tags: [module, app]
 ---
 # settings
 
 <!-- auto:start -->
-**Source:** [MOD_PSSE\04_GUI_V1\settings.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/settings.py)  ·  205 lines  ·  v1
+**Source:** [MOD_PSSE\04_GUI_V1\settings.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/settings.py)  ·  204 lines  ·  v1
 
 > **Purpose:** Single source of truth for paths and defaults used by the GUI and the engine
 >
@@ -22,7 +22,7 @@ tags: [module, app]
 > the build) says whether the MOD category and the Calculator are in it; from source they always are.
 
 **Imports:** nothing in the wiki
-**Imported by:** [[engine.initial_conditions]], [[engine.mqt.cases]], [[engine.mqt.plan]], [[engine.mqt.runner]], [[engine.playback]], [[engine.prc.plots]], [[engine.prc.runner]], [[engine.prc.suite]], [[engine.psse_session]], [[engine.registry]], [[engine.run_test]], [[gui.app]], [[gui.settings_dialog]], [[gui.test_form]], [[mod_runner.gui.calculator]], [[mod_runner.gui.runs_panel]]
+**Imported by:** [[engine.initial_conditions]], [[engine.mqt.case_store]], [[engine.mqt.plan]], [[engine.mqt.runner]], [[engine.playback]], [[engine.prc.plots]], [[engine.prc.runner]], [[engine.prc.suite]], [[engine.psse_session]], [[engine.registry]], [[engine.run_test]], [[gui.app]], [[gui.settings_dialog]], [[gui.test_form]], [[mod_runner.gui.calculator]], [[mod_runner.gui.runs_panel]]
 
 | | Name | Line | First docstring line |
 |---|---|---|---|
@@ -31,10 +31,10 @@ tags: [module, app]
 | def | `save_config` | 55 | Store workspace / psse_bin / save_dir; the worker process reads the same file when it starts. |
 | def | `_sub` | 78 | `path\folder`, or the legacy name when only that exists (an older workspace). |
 | def | `set_workspace` | 84 | Workspace = folder holding MODELS_FOLDER, PLAY_IN_FOLDER, REPORTS_FOLDER and _runs. |
-| def | `set_psse_bin` | 107 | PSSBIN folder of a PSS(R)E install; the Python folder is the matching `PSSPY<xy>` beside it. |
-| def | `detect_psse_bin` | 115 | Newest PSS(R)E install that has a PSSPY folder for this Python (36.6 -> PSSPY314 for Python 3.14). |
-| def | `default_save_dir` | 129 |  |
-| def | `default_mqt_profile_dir` | 143 |  |
+| def | `set_psse_bin` | 106 | PSSBIN folder of a PSS(R)E install; the Python folder is the matching `PSSPY<xy>` beside it. |
+| def | `detect_psse_bin` | 114 | Newest PSS(R)E install that has a PSSPY folder for this Python (36.6 -> PSSPY314 for Python 3.14). |
+| def | `default_save_dir` | 128 |  |
+| def | `default_mqt_profile_dir` | 142 |  |
 <!-- auto:end -->
 
 ## In context

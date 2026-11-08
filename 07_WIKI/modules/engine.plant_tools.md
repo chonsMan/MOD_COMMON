@@ -3,7 +3,7 @@ type: module
 module: engine.plant_tools
 area: app
 source: MOD_PSSE\04_GUI_V1\engine\plant_tools.py
-source_sha: 82082463546e
+source_sha: a851c0a277a3
 updated: 2026-11-06
 tags: [module, app]
 ---
@@ -36,7 +36,7 @@ tags: [module, app]
 > Units in the .out: branch P/Q MW/MVAr; machine P/Q p.u. on the system base; bus frequency p.u. deviation.
 
 **Imports:** nothing in the wiki
-**Imported by:** [[engine.disturbances]], [[engine.initial_conditions]], [[engine.lag_tap_guard]], [[engine.mqt.cases]], [[engine.run_test]], [[engine.state_estimation]]
+**Imported by:** [[engine.disturbances]], [[engine.initial_conditions]], [[engine.lag_tap_guard]], [[engine.run_test]], [[engine.state_estimation]]
 
 | | Name | Line | First docstring line |
 |---|---|---|---|

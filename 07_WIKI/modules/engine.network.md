@@ -3,7 +3,7 @@ type: module
 module: engine.network
 area: app
 source: MOD_PSSE\04_GUI_V1\engine\network.py
-source_sha: 0588e2fe0c91
+source_sha: 9c55454077c6
 updated: 2026-11-06
 tags: [module, app]
 ---
@@ -21,7 +21,7 @@ tags: [module, app]
 > mod_runner.network.tie_lines (shortest route(s), parallel circuits included).
 
 **Imports:** [[engine.psse_session]], [[mod_runner.network]]
-**Imported by:** [[engine.lag_tap_guard]], [[engine.mqt.cases]], [[engine.prc.runner]], [[engine.run_test]], [[engine.state_estimation]]
+**Imported by:** [[engine.lag_tap_guard]], [[engine.prc.runner]], [[engine.run_test]], [[engine.state_estimation]]
 
 | | Name | Line | First docstring line |
 |---|---|---|---|

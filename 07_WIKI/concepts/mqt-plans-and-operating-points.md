@@ -28,5 +28,7 @@ the GUI reads it too).
 
 Built-in regions with tests: PJM, SRP, MISO (form choices also list CAISO, ERCOT, ISO-NE, NYISO, SPP). MISO's
 points and SCRs: [[miso-bpm-015]]. Qmax / Qmin as inverter limits is MQT v2 decision 12; BPM-015 defines them as
-32.87 % of rating instead. From 2026-11-06 (plan §13) operating points are the **expected** case only: the engineer
-builds the cases and the run warns when the loaded SAV doesn't match ([[decisions]]).
+32.87 % of rating instead. A test can be for one kind of plant: `"plant": "bess"` ([[engine.mqt.plan]] `applies`: Plant Pmin < 0;
+MISO 5.1.1-3 / -4, BPM-015 note 48), greyed in [[gui.mqt_checklist]] and skipped in a run otherwise. From 2026-11-06 (plan §13) operating points are the **expected** case only: the engineer
+builds the cases; the run doesn't check the SAV against them (no warnings, 2026-11-07). MISO points carry an SCR only where
+BPM-015 sets SCR 3 ([[decisions]]).

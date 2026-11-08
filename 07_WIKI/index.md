@@ -32,7 +32,7 @@ Read this first. Every page, one line each. Schema: `CLAUDE.md`. Health check: `
 - [[feed-forward]]: A Vref or Fref Step that also plays a measured POC voltage (Vref) or frequency (Fref) at the grid from the user's `.plb`, as-is (absolute values, no …
 - [[lvrt-lag-tap-guard]]: Problem (Training guide L01): after a deep LVRT dip in the full lag case, the REEC Iq lag takes Qext / Vt_filt with Vt_filt still near the dip …
 - [[mod_runner-package]]: `MOD_COMMON\mod_runner` is imported by both the PSS®E app (MOD_PSSE) and the PSLF app (MOD_PSLF). Changing it changes both. Modules:
-- [[mqt-kept-cases]]: Engineer, 2026-11-05: build each operating point's case once per base SAV and reuse it; a DYR change must never force new cases. Code: …
+- [[mqt-kept-cases]]: History: the automatic MQT cases (2026-11-05 to 2026-11-06), replaced by hand-made cases and removed (plan §13).
 - [[mqt-plans-and-operating-points]]: MQT v2: a region's tests are data, `engine\mqt\plans\<REGION>.json`, read by engine.mqt.plan (no psspy, so the GUI reads it too).
 - [[mqt-profile-workbooks]]: The profiles are the region workbooks (engineer, 2026-11-05): `MOD_COMMON\MQT_PROFILES\<REGION>\.xlsx` (`settings.MQT_PROFILE_DIR`; packaged: …
 - [[packaging]]: `08_BUILD\build.bat` builds the app with PyInstaller (`psse_test_runner.spec`) for other engineers.
@@ -82,7 +82,7 @@ Generated header + hand-written context; refresh with `_tools/sync_modules.py`.
 - **settings**: [[settings]]
 - **engine**: [[engine.diagram]] · [[engine.disturbances]] · [[engine.initial_conditions]] · [[engine.lag_tap_guard]] · [[engine.legend]] · [[engine.network]] · [[engine.plant_tools]] · [[engine.playback]] · [[engine.psse_session]] · [[engine.registry]] · [[engine.run_test]] · [[engine.se_cases]] · [[engine.state_estimation]]
 - **engine.prc**: [[engine.prc.plots]] · [[engine.prc.runner]] · [[engine.prc.suite]]
-- **engine.mqt**: [[engine.mqt.cases]] · [[engine.mqt.match]] · [[engine.mqt.plan]] · [[engine.mqt.plots]] · [[engine.mqt.runner]] · [[engine.mqt.suite]]
-- **gui**: [[gui.app]] · [[gui.bus_panel]] · [[gui.channel_panel]] · [[gui.log_panel]] · [[gui.mqt_checklist]] · [[gui.mqt_panel]] · [[gui.plot_interact]] · [[gui.prc_panel]] · [[gui.settings_dialog]] · [[gui.step_panel]] · [[gui.test_form]] · [[gui.theme]]
+- **engine.mqt**: [[engine.mqt.case_store]] · [[engine.mqt.match]] · [[engine.mqt.plan]] · [[engine.mqt.plots]] · [[engine.mqt.runner]] · [[engine.mqt.suite]]
+- **gui**: [[gui.app]] · [[gui.bus_panel]] · [[gui.channel_panel]] · [[gui.log_panel]] · [[gui.mqt_case_window]] · [[gui.mqt_checklist]] · [[gui.mqt_panel]] · [[gui.plot_interact]] · [[gui.prc_panel]] · [[gui.settings_dialog]] · [[gui.step_panel]] · [[gui.test_form]] · [[gui.theme]]
 - **mod_runner**: [[mod_runner.calculator]] · [[mod_runner.gui.calculator]] · [[mod_runner.gui.plot_panel]] · [[mod_runner.gui.proc_guard]] · [[mod_runner.gui.profile_editor]] · [[mod_runner.gui.runs_panel]] · [[mod_runner.network]] · [[mod_runner.play_in]] · [[mod_runner.playback]] · [[mod_runner.plotting.plots]] · [[mod_runner.prc.report]]
 - **scripts**: [[scripts.Plant_Tools]] · [[scripts.stateEstimation_genQ]] · [[scripts.stateEstimation_v36]]

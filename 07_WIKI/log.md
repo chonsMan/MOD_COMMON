@@ -40,3 +40,32 @@ miso-bpm-015, mqt-kept-cases. Checked on Robin ES (plan §13).
 ## [2026-11-06] ingest | MQT v2 §13 step (c): every MISO test on hand-made Robin cases
 9 cases (State Estimation + SCR list) in `01_MODELS\_se_cases`, 19 tests ok, no case mismatch; LVRT SCR 3 trips at
 52.6 s (for the engineer). Plan §13; source-mqt-v2-plan unchanged (summary still true).
+
+## [2026-11-06] ingest | MQT v2 §13 step (d): automatic cases removed
+engine.mqt.cases deleted (module page removed); mqt-kept-cases is now a history page. Updated mqt, gui.mqt_panel,
+engine.mqt.runner, registry-driven-tests, two-process-architecture, decisions, index.
+
+## [2026-11-06] ingest | BESS-only MQT tests
+plan.Test.plant / applies; MISO 5.1.1-3 / -4 BESS only (Plant Pmin < 0). Updated miso-bpm-015,
+mqt-plans-and-operating-points, decisions; module pages synced.
+
+## [2026-11-07] ingest | MQT: warnings removed, SCR only where the BPM sets SCR 3
+MISO points pmax_q0 / p50_q0 / p50_q0_nh (no SCR); checklist / runner / tab warnings gone. Updated miso-bpm-015, mqt,
+mqt-plans-and-operating-points, engine.mqt.match, gui.mqt_panel, decisions.
+
+## [2026-11-07] ingest | MQT: run-time SCR, SCR 3 / Other / SCR 20 buttons
+Updated mqt, engine.mqt.match, scr-and-zsorce, decisions; module pages synced.
+
+## [2026-11-07] ingest | MQT: buttons SCR 3 | SCR 20 | SCR X
+"Other" button and "Other tests' SCR" field renamed SCR X. Updated mqt, gui.mqt_checklist, scr-and-zsorce, decisions.
+
+## [2026-11-07] ingest | MQT: group buttons tick the whole group
+Fit check removed (match.differences / expected_q). Updated mqt, engine.mqt.match, gui.mqt_checklist, decisions.
+
+## [2026-11-07] ingest | MQT: each test on its own case, built when missing
+New engine.mqt.case_store, gui.mqt_case_window; runner builds 00_se steps; run-time case_scr removed. Updated mqt,
+scr-and-zsorce, decisions, module pages synced.
+
+## [2026-11-07] ingest | MQT: Build Cases apart from runs, SCR per test row
+mqt_cases run (runner.build); checklist rows SCR + case; SCR X field removed; Run blocked on missing cases. Updated mqt,
+scr-and-zsorce, decisions, module pages.

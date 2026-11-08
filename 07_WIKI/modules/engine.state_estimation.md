@@ -3,7 +3,7 @@ type: module
 module: engine.state_estimation
 area: app
 source: MOD_PSSE\04_GUI_V1\engine\state_estimation.py
-source_sha: d525ba8e7b89
+source_sha: 384506b07459
 updated: 2026-11-06
 tags: [module, app]
 ---
@@ -53,7 +53,7 @@ tags: [module, app]
 > Plan: `06_MARKDOWN\completed\State_Estimation_Control_Modes.md`
 
 **Imports:** [[engine.network]], [[engine.plant_tools]], [[engine.psse_session]]
-**Imported by:** [[engine.initial_conditions]], [[engine.lag_tap_guard]], [[engine.mqt.cases]], [[engine.run_test]]
+**Imported by:** [[engine.initial_conditions]], [[engine.lag_tap_guard]], [[engine.run_test]]
 
 | | Name | Line | First docstring line |
 |---|---|---|---|

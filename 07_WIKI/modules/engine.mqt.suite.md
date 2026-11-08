@@ -3,8 +3,8 @@ type: module
 module: engine.mqt.suite
 area: app
 source: MOD_PSSE\04_GUI_V1\engine\mqt\suite.py
-source_sha: fca5b68757bf
-updated: 2026-11-06
+source_sha: 86ebebe44b54
+updated: 2026-11-07
 tags: [module, app]
 ---
 # engine.mqt.suite
@@ -40,7 +40,7 @@ tags: [module, app]
 > built-in plan.
 
 **Imports:** [[engine.mqt.plan]], [[engine.playback]], [[engine.prc.suite]], [[engine.psse_session]]
-**Imported by:** [[engine.mqt.cases]], [[engine.mqt.plan]], [[engine.mqt.runner]], [[engine.run_test]], [[engine.se_cases]], [[gui.app]], [[gui.mqt_checklist]]
+**Imported by:** [[engine.mqt.case_store]], [[engine.mqt.plan]], [[engine.mqt.runner]], [[engine.run_test]], [[engine.se_cases]], [[gui.app]], [[gui.mqt_checklist]]
 
 | | Name | Line | First docstring line |
 |---|---|---|---|
