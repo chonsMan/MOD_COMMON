@@ -51,6 +51,8 @@ Shared modules import the running app's `settings`, `gui.theme` and `engine.*`, 
 | Calculator | shared | shared | |
 | Workers die with the GUI | shared | shared | |
 | Inspect Case, Settings, Runs / Channels / PRC / Plot / Buses tabs | yes | yes | |
+| Plot bus choice (V / f of any bus on a PRC / MQT step; every bus's V / f recorded) | no | yes | PSS®E since 2026-11-11 (`engine/plot_bus.py`, Bus dropdown above the plot). |
+| SCR on the line at the slack (slack ZSORCE stiff) | no | yes | PSS®E since 2026-11-11: **SCR at** on the MQT and State Estimation forms. |
 | Picking a run in Runs plots it (no Show needed) | yes | yes | PSLF since 2026-11-02. App-side (`gui/app.py::_run_picked` + `theme.on_pick`), not in the shared `runs_panel.py`. |
 | Diagram button (SLD → PNG) | no | yes | PSLF has `.drwx` one-lines; no export path checked yet. |
 | Report tab (parameter tables, steady-state tables) | yes | no | PSS®E `07_REPORT_TABLES` has only a catalogue folder. |
