@@ -15,6 +15,6 @@ tags: [concept, build]
 - **psspy is never bundled**: loaded from the PSS®E install's `PSSPY314` at runtime ([[engine.psse_session]]).
 - Frozen layout: the exes sit in `<root>\04_GUI_V1\PSSE Test Runner\` (GUI + `psse_worker.exe`,
   `settings.WORKER_CMD`); per-user config in `%APPDATA%\PSSE Test Runner`.
-- `make_dist.py` also copies `MQT_PROFILES` to `<root>\MQT_PROFILES` ([[mqt-profile-workbooks]]).
+- `make_dist.py` also copies `MOD_PSSE\MQT_PROFILES` to `<root>\MQT_PROFILES` ([[mqt-profile-workbooks]]).
 
 Details: [[source-psse-gui-plan]] §4.4, README "Building it for other engineers" ([[source-readme]]).

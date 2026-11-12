@@ -3,14 +3,14 @@ type: module
 module: gui.mqt_checklist
 area: app
 source: MOD_PSSE\04_GUI_V1\gui\mqt_checklist.py
-source_sha: 8aaa16488646
-updated: 2026-11-07
+source_sha: e4b3bbb2ce9e
+updated: 2026-11-11
 tags: [module, app]
 ---
 # gui.mqt_checklist
 
 <!-- auto:start -->
-**Source:** [MOD_PSSE\04_GUI_V1\gui\mqt_checklist.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/gui/mqt_checklist.py)  ·  330 lines  ·  v1
+**Source:** [MOD_PSSE\04_GUI_V1\gui\mqt_checklist.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/gui/mqt_checklist.py)  ·  333 lines  ·  v1
 
 > **Purpose:** The MQT form's test list (Field kind "tests"): the region's tests in order, each with its number, name,
 > operating point (if any) and simulated length, ticked to run, in test-number order (plan.builtin). Tests
@@ -26,8 +26,9 @@ tags: [module, app]
 > marked). Group buttons (a plan that uses SCRs, MISO: "SCR 3", "SCR 20", "SCR X"; engineer 2026-11-07) tick
 > that group's tests and untick the rest (each test runs on its own case at its SCR; the loaded case's P / Q isn't
 > checked, engineer 2026-11-07); then tick / untick freely.
-> Cases (MISO, engineer 2026-11-07; engine/mqt/case_store.py): each test row has an SCR box (default the BPM's:
-> 3, the SCR test's 20, 1000 where the BPM says N/A; pick one with a case or type another) and the case in
+> Cases (MISO, engineer 2026-11-07 / -08; engine/mqt/case_store.py): each test row has an SCR box (default the
+> BPM's: 3, the SCR test's 20, X where the BPM says N/A; BASE = the loaded SAV as it is, X = the Build Cases
+> window's SCR X; 3, 1000 and any SCR with a case listed, or type another) and the case in
 > `01_MODELS\_se_cases` it lines up with at that SCR, or "no case". The rows' SCRs are kept in the value JSON
 > under "_scr" ({region: {test id: SCR}}) and go to the run as test_scrs. Build Cases (on_build, the app's)
 > makes the ticked tests' missing cases; Run is blocked while one is missing.
@@ -39,8 +40,8 @@ tags: [module, app]
 
 | | Name | Line | First docstring line |
 |---|---|---|---|
-| def | `_parse` | 38 |  |
-| class | `TestChecklist` | 46 |  |
+| def | `_parse` | 39 |  |
+| class | `TestChecklist` | 47 |  |
 <!-- auto:end -->
 
 ## In context

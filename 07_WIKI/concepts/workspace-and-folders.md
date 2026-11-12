@@ -29,7 +29,8 @@ deliverables, **don't modify**; `03_COMMON_SCRIPTS` standalone scripts ([[script
 (model library PDFs for VAR / ICON indices, standards); `06_MARKDOWN` docs (finished plans in `completed\`);
 `07_REPORT_TABLES` not built; `08_BUILD` [[packaging]].
 
-Outside: `MOD_COMMON\MQT_PROFILES` ([[mqt-profile-workbooks]], engineer's only), `MOD_COMMON\mod_runner`
+`MQT_PROFILES` in the repo root since 2026-11-11 ([[mqt-profile-workbooks]], engineer's only; before that in
+`MOD_COMMON`). Outside: `MOD_COMMON\mod_runner`
 ([[mod_runner-package]]), the IBR Test Tool (read only from here). A Claude Code hook blocks writes to the
 protected folders.
 

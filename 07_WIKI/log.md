@@ -69,3 +69,11 @@ scr-and-zsorce, decisions, module pages synced.
 ## [2026-11-07] ingest | MQT: Build Cases apart from runs, SCR per test row
 mqt_cases run (runner.build); checklist rows SCR + case; SCR X field removed; Run blocked on missing cases. Updated mqt,
 scr-and-zsorce, decisions, module pages.
+
+## [2026-11-08] ingest | MQT: plant values in Build Cases, BASE / X rows, Overwrite
+Updated mqt, decisions, module pages.
+
+## [2026-11-11] ingest | MQT: profiles folder in MOD_PSSE, per-user edits + Overwrite Excel, ERCOT plan
+settings / make_dist read MOD_PSSE\MQT_PROFILES; plan.set_edits / edit_of; profile_editor on_overwrite; plans\ERCOT.json
+(24 tests). Updated mqt-profile-workbooks, mqt-plans-and-operating-points, mqt, workspace-and-folders, packaging,
+decisions, index, module pages.

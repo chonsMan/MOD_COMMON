@@ -37,6 +37,7 @@ in that app's repo (`MOD_PSLF` or `MOD_PSSE`) unless they name the repo.
 | 5 | [L05_Vreg_Playback_Source_Impedance.md](IBR%20Models/L05_Vreg_Playback_Source_Impedance.md) | Vreg final Q too small: playback holds the source, not the POC; ΔQ = (ΔV − dbd)/(Kc + X_src); keep tie-line X and gencls lppd well under Kc. §8 (PSS®E, Mammoth Solar): PLBVF1 plays the voltage behind the slack's ZSORCE, so V0 = |V + ZSORCE · I| or the run starts with a step. §9: setting SCR with the slack ZSORCE on its own MBASE (PJM DMDG 10.4) |
 | 6 | [L06_POC_Channels_Monitored_Branch.md](IBR%20Models/L06_POC_Channels_Monitored_Branch.md) | POC P / Q missing because the plant controller monitors its own terminals; plot a chosen branch instead (PSLF PRC Plot from / to bus) |
 | 7 | [L07_Single_Phase_Fault_Positive_Sequence.md](IBR%20Models/L07_Single_Phase_Fault_Positive_Sequence.md) | PSS®E: `dist_bus_fault_3` with the bolted default is a 3-phase fault (it applies its admittance as a balanced shunt); a real L-G fault is `dist_scmu_fault_3`, which needs sequence data in the SAV (`seqd_2` ierr 4 = none) |
+| 8 | [L08_SE_Full_Lag_LTC_Hunting.md](IBR%20Models/L08_SE_Full_Lag_LTC_Hunting.md) | PSLF: SE full lag fails at iteration 2; one big Q correction made the LTC MPT hunt between two taps (the mismatch alternates); the point solves with taps fixed or in smaller steps; fix = ramp the Q correction (`Q_STEP`) |
 
 Also in `IBR Models\`: [Bump_Test_Q_Offset_REPCA1.pdf](IBR%20Models/Bump_Test_Q_Offset_REPCA1.pdf).
 

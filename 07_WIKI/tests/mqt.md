@@ -19,8 +19,9 @@ before 2026-11-06 have `00_case_<op id>` instead, [[mqt-kept-cases]]); `NN_<test
 Plant Pmax / Pmin, SCR: MFO / X/R (the line above the list
 describes the loaded SAV, no warnings, [[engine.mqt.match]]; MISO **SCR 3** / **SCR 20** / **SCR X** buttons tick a
 group's tests by the BPM's SCR), fault bus (Advanced). MISO: each test runs on its own case (P / Q from the MFO) at the
-SCR on its row (default the BPM's: 3, 20, 1000 where N/A); each row shows its case in `_se_cases` or "no case".
-**Build Cases** (its own run, `mqt_cases`) makes the ticked tests' missing ones after a window (X/R, MFO, Qmax, Qmin);
+SCR on its row (BASE = the loaded SAV, X = SCR X, or a number; default the BPM's: 3, 20, X where N/A); each row shows
+its case in `_se_cases` or "no case". **Build Cases** (its own run, `mqt_cases`) holds MISO's plant values (MFO, X/R,
+SCR X, BESS / PV, Qmax, Qmin: not on the MISO form) and makes the ticked tests' missing cases, or all with Overwrite;
 Run is blocked until they exist ([[engine.mqt.case_store]], [[gui.mqt_case_window]]). Fields show only when a ticked test needs
 them ([[registry-driven-tests]]).
 
@@ -29,7 +30,8 @@ sequence data; Training L07); `playback` (V or f at the grid, [[plbvf1-playback]
 out, relays kept: some tests are meant to trip); `pref` (Plant_ref = VAR 4 at each profile time); `scr` (ZSORCE at
 each profile time, [[scr-and-zsorce]]); `paj` not built.
 
-**Regions built:** PJM (9 tests), SRP (18), MISO (20, with operating points). Tests and points:
+**Regions built:** PJM (9 tests), SRP (18), MISO (20, with operating points), ERCOT (24, since 2026-11-11; no
+operating points yet). Tests and points:
 [[mqt-plans-and-operating-points]]; profiles: [[mqt-profile-workbooks]]; MISO vs its standard: [[miso-bpm-015]].
 
 **Results:** MQT tab ([[gui.mqt_panel]], [[gui.step_panel]]); figures [[engine.mqt.plots]]; [[trip-detection]].

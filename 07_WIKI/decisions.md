@@ -13,10 +13,14 @@ Newest first. Who / when / why, and the page it shapes. Open items at the top.
 
 ## Open (the engineer's call)
 
+- **ERCOT operating points** (P / Q / SCR per test): to come from the engineer; until then ERCOT's tests run on the loaded SAV. [[mqt-plans-and-operating-points]]
 - **Nominal vs first-row hold** in MQT playback; workbook fixes (SRP 11_2, 18_2, MISO 5.1.4b 59.7 Hz). [[mqt-profile-workbooks]]
 
 ## Made
 
+- 2026-11-11, engineer: the MQT profile workbooks live in `MOD_PSSE\MQT_PROFILES` (moved from `MOD_COMMON`). Changing the Excel is the executive command (permanent); the MQT Profiles window's Save keeps edits per user and only Overwrite Excel writes a workbook. [[mqt-profile-workbooks]]
+- 2026-11-11, engineer: ERCOT has a plan: all 24 workbooks as named tests, MISO-style cases once the engineer gives the points; no flat run or fault test for ERCOT. [[mqt-plans-and-operating-points]]
+- 2026-11-08, engineer: MISO plant values (MFO, X/R, SCR X, BESS / PV, Qmax, Qmin) live only in the Build Cases window; SCR boxes offer BASE (loaded SAV), X, 3, 1000 and any SCR with a case; Build Cases can overwrite existing cases. [[engine.mqt.case_store]]
 - 2026-11-07, engineer: Build Cases is its own run, apart from the tests; each MISO test row picks its case's SCR (default the BPM's, 1000 where N/A; SCR X field removed) and shows the case it lines up with; Run blocked while a ticked test's case is missing. [[engine.mqt.case_store]]
 - 2026-11-07, engineer: MISO tests each run on their own case (P / Q from the MFO, Qmax / Qmin ±32.87 % of it, Qmin 0 PV; at the test's SCR) from `_se_cases`, built when missing after the MQT cases window (SCR, X/R, MFO, Qmax, Qmin); flat run each; a different MFO / X/R is another case. Replaces the run-time SCR on the loaded SAV. [[engine.mqt.case_store]]
 - 2026-11-07, engineer: the SCR group buttons tick the whole group (no P / Q fit check: a case that fit none unticked everything). [[mqt]]

@@ -3,14 +3,14 @@ type: module
 module: settings
 area: app
 source: MOD_PSSE\04_GUI_V1\settings.py
-source_sha: 522482043a2f
-updated: 2026-11-07
+source_sha: 292aad25d55b
+updated: 2026-11-11
 tags: [module, app]
 ---
 # settings
 
 <!-- auto:start -->
-**Source:** [MOD_PSSE\04_GUI_V1\settings.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/settings.py)  ·  204 lines  ·  v1
+**Source:** [MOD_PSSE\04_GUI_V1\settings.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/settings.py)  ·  196 lines  ·  v1
 
 > **Purpose:** Single source of truth for paths and defaults used by the GUI and the engine
 >
@@ -34,7 +34,6 @@ tags: [module, app]
 | def | `set_psse_bin` | 106 | PSSBIN folder of a PSS(R)E install; the Python folder is the matching `PSSPY<xy>` beside it. |
 | def | `detect_psse_bin` | 114 | Newest PSS(R)E install that has a PSSPY folder for this Python (36.6 -> PSSPY314 for Python 3.14). |
 | def | `default_save_dir` | 128 |  |
-| def | `default_mqt_profile_dir` | 142 |  |
 <!-- auto:end -->
 
 ## In context

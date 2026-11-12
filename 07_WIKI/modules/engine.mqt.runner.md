@@ -3,14 +3,14 @@ type: module
 module: engine.mqt.runner
 area: app
 source: MOD_PSSE\04_GUI_V1\engine\mqt\runner.py
-source_sha: 0b13c18ec7ef
-updated: 2026-11-07
+source_sha: 4d18eac94a35
+updated: 2026-11-08
 tags: [module, app]
 ---
 # engine.mqt.runner
 
 <!-- auto:start -->
-**Source:** [MOD_PSSE\04_GUI_V1\engine\mqt\runner.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/engine/mqt/runner.py)  ·  275 lines  ·  v1
+**Source:** [MOD_PSSE\04_GUI_V1\engine\mqt\runner.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/engine/mqt/runner.py)  ·  283 lines  ·  v1
 
 > **Purpose:** MQT suite: the selected tests, one subfolder each, each on its own solved case (MISO) or the loaded SAV;
 > and Build Cases (build: the ticked tests' missing cases, MISO)
@@ -50,11 +50,11 @@ tags: [module, app]
 | def | `_step_config` | 56 |  |
 | def | `_se_config` | 75 | A State Estimation step for one P / Q at all its SCRs (engine/se_cases.py: one SAV per SCR, flat run each). |
 | def | `_build_cases` | 86 | The missing cases: one State Estimation per P / Q / V (all its SCRs) into _se_cases. Each case gets its "sav", |
-| def | `_read_case` | 114 | 00_case: the loaded SAV's slack ZSORCE and POM P / Q / V ("Find POM buses", read only), kept in the |
-| def | `_inputs` | 132 |  |
-| def | `_pom` | 159 | (from, to, ck, regulated bus) for the State Estimation: Advanced's POM, else the loaded SAV's. |
-| def | `build` | 168 | Build Cases: the ticked tests' cases not in _se_cases yet (engineer, 2026-11-07). |
-| def | `run` | 193 |  |
+| def | `_read_case` | 122 | 00_case: the loaded SAV's slack ZSORCE and POM P / Q / V ("Find POM buses", read only), kept in the |
+| def | `_inputs` | 140 |  |
+| def | `_pom` | 167 | (from, to, ck, regulated bus) for the State Estimation: Advanced's POM, else the loaded SAV's. |
+| def | `build` | 176 | Build Cases: the ticked tests' cases not in _se_cases yet (engineer, 2026-11-07). |
+| def | `run` | 201 |  |
 <!-- auto:end -->
 
 ## In context

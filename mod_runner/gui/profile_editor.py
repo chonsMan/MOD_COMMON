@@ -13,9 +13,12 @@
 #          Optional (defaults = the PRC window): title; columns {key: ((column, heading), ...)}; groups {key: group}
 #          (a first choice, e.g. the region, that narrows the profile list); check / preview as {key: function};
 #          texts {"same", "differs", "reset": the state / reset button wording, "save_is_builtin": True when Save
-#          writes the source itself (the PSS(R)E MQT window writes the region workbooks), so what's saved becomes
-#          what the rows are compared with}. on_save may raise ValueError (e.g. a workbook open in Excel): the
-#          message is shown and nothing counts as saved.
+#          writes the source itself, so what's saved becomes what the rows are compared with}. on_save may raise
+#          ValueError: the message is shown and nothing counts as saved.
+#          on_overwrite(key, rows) (the PSS(R)E MQT window, engineer 2026-11-11): adds the Overwrite Excel button,
+#          which, after a confirmation, writes the shown profile's rows into its source (the region workbook) for
+#          good; they become its built-in rows, and on_save gets the saved edits without it. Save alone never
+#          touches the source. It may raise ValueError (e.g. the workbook is open in Excel).
 #######################################################################################################################
 import tkinter as tk
 from tkinter import messagebox, ttk
@@ -35,7 +38,7 @@ LINE = getattr(theme, "ACCENT", "#0E7C86")
 
 class ProfileEditor(tk.Toplevel):
     def __init__(self, master, profiles, saved, on_save, check, preview, help_text, title="PRC-029-1 Profiles",
-                 columns=None, groups=None, group_label="Region", texts=None):
+                 columns=None, groups=None, group_label="Region", texts=None, on_overwrite=None):
         """profiles: [(key, label, signal (YLABELS), built-in rows)]; saved: {key: rows} (edited ones); rows are
         lists of strings, [time, voltage, frequency] unless columns says otherwise. check(rows) raises ValueError;
         preview(rows) -> [(t, V p.u., f Hz)]; either may be a {key: function}."""
@@ -51,7 +54,7 @@ class ProfileEditor(tk.Toplevel):
         self.labels = {(self.groups.get(k), label): k for k, label, _, _ in profiles}
         self.rows = {k: [list(r) for r in (saved or {}).get(k) or rows] for k, (_, _, rows) in self.profiles.items()}
         self.kept = {k: [list(r) for r in rows] for k, rows in self.rows.items()}    # as last saved
-        self.on_save, self.check, self.preview = on_save, check, preview
+        self.on_save, self.check, self.preview, self.on_overwrite = on_save, check, preview, on_overwrite
         self.key = profiles[0][0]
         self.cell = None                                                           # the Entry while a cell is edited
         ttk.Style(self).configure("Prof.Warn.TLabel", background=theme.BG, foreground=theme.AMBER)
@@ -107,6 +110,8 @@ class ProfileEditor(tk.Toplevel):
             ttk.Frame(foot, height=8).pack(fill="x")
         ttk.Button(foot, text="Close", command=self.close).pack(side="right", padx=(6, 0))
         ttk.Button(foot, text="Save", style="Accent.TButton", command=self._save).pack(side="right")
+        if on_overwrite:
+            ttk.Button(foot, text="Overwrite Excel…", command=self._overwrite).pack(side="left")
         self.protocol("WM_DELETE_WINDOW", self.close)
         self._select(self.key)
 
@@ -239,6 +244,34 @@ class ProfileEditor(tk.Toplevel):
         self.kept = {k: [list(r) for r in rows] for k, rows in self.rows.items()}
         self._changed()
         return True
+
+    def _overwrite(self):
+        """Write the shown profile's rows into its source (on_overwrite), after a confirmation: it can't be undone."""
+        self._end_edit(keep=True)
+        k = self.key
+        label, signal, builtin = self.profiles[k]
+        rows = [list(r) for r in self.rows[k]]
+        if rows == builtin:
+            messagebox.showinfo(self.name, f"{label}: the rows are the workbook's already.", parent=self)
+            return
+        try:
+            self._fn(self.check, k)(rows)
+        except ValueError as e:
+            messagebox.showerror("Excel not overwritten", f"{label}: {e}", parent=self)
+            return
+        if not messagebox.askyesno("Overwrite Excel", f"Overwrite the workbook {label} with the {len(rows)} rows "
+                                   "shown here?\n\nThis changes the Excel file for good, for everyone who uses it. "
+                                   "It can't be undone.", icon="warning", default="no", parent=self):
+            return
+        try:
+            self.on_overwrite(k, rows)
+        except ValueError as e:
+            messagebox.showerror("Excel not overwritten", str(e), parent=self)
+            return
+        self.profiles[k] = (label, signal, rows)
+        self.kept[k] = [list(r) for r in rows]
+        self.on_save({key: r for key, r in self.kept.items() if r != self.profiles[key][2]})
+        self._changed()
 
     def dirty(self):
         """Changes not saved yet."""

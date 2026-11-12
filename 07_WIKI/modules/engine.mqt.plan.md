@@ -3,14 +3,14 @@ type: module
 module: engine.mqt.plan
 area: app
 source: MOD_PSSE\04_GUI_V1\engine\mqt\plan.py
-source_sha: 4adf23612d77
-updated: 2026-11-07
+source_sha: 1fa990b87c4b
+updated: 2026-11-11
 tags: [module, app]
 ---
 # engine.mqt.plan
 
 <!-- auto:start -->
-**Source:** [MOD_PSSE\04_GUI_V1\engine\mqt\plan.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/engine/mqt/plan.py)  ·  383 lines  ·  v1
+**Source:** [MOD_PSSE\04_GUI_V1\engine\mqt\plan.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/engine/mqt/plan.py)  ·  426 lines  ·  v1
 
 > **Purpose:** MQT test plans: a region's tests and the operating points (cases) they run on, as data. Built-in plans are
 > `plans\<region>.json`; each test's profile is a region workbook in settings.MQT_PROFILE_DIR
@@ -23,7 +23,12 @@ tags: [module, app]
 > values as text ("" for an empty cell). How each kind plays those rows is engine/mqt/suite.played. A workbook
 > in a region's folder that no plan test names becomes a test of its own (kind from its columns and name), and
 > a plan test whose workbook is gone is left out, so adding, renaming or removing a workbook there changes the
-> region's tests. write_profile saves the MQT Profiles window's rows back into the workbook.
+> region's tests. write_profile writes rows into the workbook (the MQT Profiles window's Overwrite Excel).
+> Edits (engineer, 2026-11-11): rows changed in the MQT Profiles window are kept per user, not in the
+> workbook: `{"<REGION>/<file>`": {"columns", "rows", "base"}} (user_settings.json "mqt_profiles"; a run's
+> v["profile_edits"]), given to set_edits. builtin() plays an edit's rows instead of its workbook's (the
+> test has edited = True) while the workbook is still as it was when the edit was made (its header =
+> columns, its rows = base); a workbook changed since then wins, and the edit is left out.
 > Operating point: SCR (None = the case's own grid), P ("Pmax", "Pmin", "`<n>%`" of Pmax, or MW), Q ("Q0" = 0,
 > "Qmax" / "Qmin" = the units at their limits, or MVAr), V (p.u. at the POM), DYR ("" = the run's), and
 > needs_dyr (why the run's DYR won't do, e.g. no headroom: then a DYR must be given). resolve_op turns the P / Q
@@ -39,37 +44,41 @@ tags: [module, app]
 
 | | Name | Line | First docstring line |
 |---|---|---|---|
-| class | `Test` | 41 |  |
-| class | `OperatingPoint` | 61 |  |
-| class | `Plan` | 73 |  |
-| def | `profile_path` | 83 |  |
-| def | `_text` | 87 |  |
-| def | `_header` | 95 | (index, [(column index, name)]) of the header: the first row with a value; Note columns left out. |
-| def | `read_profile` | 104 | (columns, rows) of a profile workbook as it is: the first sheet's header and rows (Note columns left out), |
-| def | `_cell` | 136 |  |
-| def | `write_profile` | 146 | Write rows into the workbook's profile columns (its header and Note columns as they are), clearing the rows |
-| def | `_natural` | 168 |  |
-| def | `workbooks` | 172 | The region's profile workbooks ("`<REGION>/<file>`"), in natural order (5.1.9 before 5.1.10); Excel's ~$ lock |
-| def | `roles` | 186 | What each workbook column holds: time, voltage, frequency, rf, xf, scr, pref, angle (None: not known). |
-| def | `_varies` | 191 |  |
-| def | `_auto_test` | 199 | A test for a workbook no plan test names: id / number / name from its file name, kind from its columns. |
-| def | `rows_of` | 228 | The test's profile rows: its own, else its workbook's. |
-| def | `columns_of` | 233 | The rows' columns: the test's own, else its workbook's (None: rows in the pre-2026-11-05 format). |
-| def | `_test` | 243 |  |
-| def | `_ops` | 253 |  |
-| def | `builtin` | 257 | The region's built-in plan: `plans\<region>.json's` tests whose workbook is there (or that need none) and a test |
-| def | `tests` | 281 | The region's built-in tests, in order ([] when it has none). |
-| def | `find` | 286 |  |
-| def | `key_of` | 290 | A run's edited-rows key of a test. |
-| def | `resolve` | 295 | The region's tests with a run's edited rows ({key: rows}) laid over the built-in ones. |
-| def | `load` | 304 | A run's plan: its own (v["plan"], as a run's plan.json) or the region's built-in one with its edited profiles, |
-| def | `from_values` | 321 | A run's tests (load(v).tests). |
-| def | `applies` | 329 | (True, "") when the test is for this plant, else (False, why). A storage plant is one that charges: its Plant |
-| def | `to_dict` | 338 | The plan as plain data, every profile's rows and columns written out (a run's plan.json). |
-| def | `_number` | 349 |  |
-| def | `resolve_op` | 356 | The operating point's targets: {"P0" MW, "q_target" None / "lag" / "lead", "Q0" MVAr, "V0" p.u., "scr"}. |
-| def | `case_folder` | 375 | An operating point's case step in a run: `<run>\00_case_<op` id>. |
-| def | `ops_used` | 380 | Ids of the operating points the given tests run on, in test order (tests not built yet left out). |
+| class | `Test` | 46 |  |
+| class | `OperatingPoint` | 66 |  |
+| class | `Plan` | 78 |  |
+| def | `profile_path` | 88 |  |
+| def | `_text` | 92 |  |
+| def | `_header` | 100 | (index, [(column index, name)]) of the header: the first row with a value; Note columns left out. |
+| def | `read_profile` | 109 | (columns, rows) of a profile workbook as it is: the first sheet's header and rows (Note columns left out), |
+| def | `_cell` | 141 |  |
+| def | `write_profile` | 151 | Write rows into the workbook's profile columns (its header and Note columns as they are), clearing the rows |
+| def | `_rows` | 176 |  |
+| def | `set_edits` | 180 | The MQT Profiles window's edits (`{"<REGION>/<file>`": {"columns", "rows", "base"}}) that builtin() lays over |
+| def | `edit_of` | 188 | The edit of this workbook ("`<REGION>/<file>`") that still holds: the workbook's header and rows are as they |
+| def | `_edited` | 201 |  |
+| def | `_natural` | 206 |  |
+| def | `workbooks` | 210 | The region's profile workbooks ("`<REGION>/<file>`"), in natural order (5.1.9 before 5.1.10); Excel's ~$ lock |
+| def | `roles` | 224 | What each workbook column holds: time, voltage, frequency, rf, xf, scr, pref, angle (None: not known). |
+| def | `_varies` | 229 |  |
+| def | `_auto_test` | 237 | A test for a workbook no plan test names: id / number / name from its file name, kind from its columns. |
+| def | `rows_of` | 266 | The test's profile rows: its own, else its workbook's. |
+| def | `columns_of` | 271 | The rows' columns: the test's own, else its workbook's (None: rows in the pre-2026-11-05 format). |
+| def | `_test` | 281 |  |
+| def | `_ops` | 291 |  |
+| def | `builtin` | 295 | The region's built-in plan: `plans\<region>.json's` tests whose workbook is there (or that need none) and a test |
+| def | `tests` | 321 | The region's built-in tests, in order ([] when it has none). |
+| def | `find` | 326 |  |
+| def | `key_of` | 330 | A run's edited-rows key of a test. |
+| def | `resolve` | 335 | The region's tests with a run's edited rows ({key: rows}) laid over the built-in ones. |
+| def | `load` | 344 | A run's plan: its own (v["plan"], as a run's plan.json) or the region's built-in one with its edited profiles, |
+| def | `from_values` | 364 | A run's tests (load(v).tests). |
+| def | `applies` | 372 | (True, "") when the test is for this plant, else (False, why). A storage plant is one that charges: its Plant |
+| def | `to_dict` | 381 | The plan as plain data, every profile's rows and columns written out (a run's plan.json). |
+| def | `_number` | 392 |  |
+| def | `resolve_op` | 399 | The operating point's targets: {"P0" MW, "q_target" None / "lag" / "lead", "Q0" MVAr, "V0" p.u., "scr"}. |
+| def | `case_folder` | 418 | An operating point's case step in a run: `<run>\00_case_<op` id>. |
+| def | `ops_used` | 423 | Ids of the operating points the given tests run on, in test order (tests not built yet left out). |
 <!-- auto:end -->
 
 ## In context

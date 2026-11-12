@@ -3,14 +3,14 @@ type: module
 module: engine.registry
 area: app
 source: MOD_PSSE\04_GUI_V1\engine\registry.py
-source_sha: 53c9245cc24a
-updated: 2026-11-07
+source_sha: eff8275cae09
+updated: 2026-11-08
 tags: [module, app]
 ---
 # engine.registry
 
 <!-- auto:start -->
-**Source:** [MOD_PSSE\04_GUI_V1\engine\registry.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/engine/registry.py)  ·  414 lines  ·  v1 (from the PSLF GUI, 04_GUI_V3)
+**Source:** [MOD_PSSE\04_GUI_V1\engine\registry.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/engine/registry.py)  ·  433 lines  ·  v1 (from the PSLF GUI, 04_GUI_V3)
 
 > **Purpose:** Test definitions. The GUI form, the worker, and the plots are all driven from this table.
 >
@@ -18,7 +18,7 @@ tags: [module, app]
 > engine/disturbances.py if it applies a step, or playback="vreg"/"freg" for a PLBVF1 grid step).
 
 **Imports:** [[engine.mqt.plan]], [[engine.prc.suite]], [[settings]]
-**Imported by:** [[engine.mqt.runner]], [[engine.prc.runner]], [[engine.run_test]], [[gui.app]]
+**Imported by:** [[engine.mqt.runner]], [[engine.prc.runner]], [[engine.run_test]], [[gui.app]], [[gui.test_form]]
 
 | | Name | Line | First docstring line |
 |---|---|---|---|
@@ -35,8 +35,9 @@ tags: [module, app]
 | def | `_add` | 160 |  |
 | def | `_debug_fields` | 275 |  |
 | def | `_prc_t_stop` | 295 |  |
-| def | `tests_in` | 391 |  |
-| def | `get` | 401 |  |
+| def | `_form_plant_regions` | 351 |  |
+| def | `tests_in` | 410 |  |
+| def | `get` | 420 |  |
 <!-- auto:end -->
 
 ## In context
