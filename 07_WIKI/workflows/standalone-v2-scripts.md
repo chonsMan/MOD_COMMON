@@ -6,10 +6,12 @@ sources:
   - MOD_PSSE/V2_SCRIPTS/MQT/
   - MOD_PSSE/V2_SCRIPTS/PRC/
   - MOD_PSSE/CLAUDE.md (Folder rules, V2_SCRIPTS)
+  - MOD_PSLF/V3_SCRIPTS/
+  - MOD_PSLF/06_MARKDOWN/MQT_Tests_PSLF_Plan.md (section 8)
 updated: 2026-11-21
-tags: [workflow, standalone, mqt, prc]
+tags: [workflow, standalone, mqt, prc, pslf]
 ---
-# Standalone V2 scripts (no GUI)
+# Standalone V2 / V3 scripts (no GUI)
 
 `MOD_PSSE\V2_SCRIPTS` (commit 9db13f3, 2026-11-21): one plain Python script per built [[mqt]] test and per
 [[prc-029-1]] test, written like the engineer's V1 scripts (`00_DO_NOT_ALTER\V1_SCRIPTS`, skeleton
@@ -49,4 +51,26 @@ PJM Pref, MISO 5.1.10 SCR (MFO 400; stable to SCR 1.5, oscillates at SCR 1), PRC
 volt step up. SRP 4_17 1-phase fault stops cleanly on a case without sequence data. On Robin V0 = 1.0512 p.u., so
 PJM's absolute 1.03 p.u. "step up" acts as a step down: the app's own rule (engine.mqt.suite `played`).
 
-`04_GUI_V1` imports nothing from `V2_SCRIPTS`. Related: [[engine.plant_tools]], [[engine.mqt.suite]], [[engine.prc.suite]].
+Plots draw the played trace to the end of the run, interpolated past the last profile row inside it (fixed
+2026-11-21, MOD_PSSE 29f0b50; before, a PRC HVRT run of 300 s showed it only to 150 s).
+
+## PSLF: `MOD_PSLF\V3_SCRIPTS`
+
+The same set for PSLF (commit b32cac1, 2026-11-21): `pslf_PlantTools_v3.py`, `pslf_plots_v3.py` (from the PSLF V2
+scripts in `MOD_PSLF\00_DO_NOT_ALTER\V2_SCRIPTS`, STEP 1 / 2 / 3 layout), `MQT\<REGION>\<REGION>_<test id>_v3.py` (the
+same 65 tests, from the MOD_PSSE plans; the PSLF app has no MQT yet) and `PRC\PRC_029_{HVRT,LVRT,HFRT,LFRT}_v3.py`.
+Each run folder `MOD_PSLF\02_WRK_DIR\_runs\_v3_scripts\...` is also the PSLF working directory. PSLF differences, from
+the MQT spikes (`MOD_PSLF\06_MARKDOWN\MQT_Tests_PSLF_Plan.md` §8):
+
+- The grid is the slack gencls rewritten to play `mqt.txt` / `prc.txt` (`"vbias"` / `"fbias"` 999); edges are 4 ms
+  ramps; at most 19 000 recorded points (PSLF crashes above 20 000).
+- Case SCR = the slack gencls ra / lppd (inputs `grid_scr`, `mfo`, `xr`; MISO SCR 3 tests default to 3); SCR changes
+  during the run go on the one POC - slack line and may only weaken the grid.
+- Pref on repc_d / repc_e only (`pref` = MW / MVA base); repc_a/b/c stop with a message (not checked in PSLF).
+- L-G fault = `Fault_Type 1`; without sequence data its depth can't be trusted (the script warns).
+
+Checked 2026-11-21 on Crimson (repc_d) by Claude: flat run, SRP 4_2 fault, SRP 4_17 L-G (POC V1 0.98, as the spike),
+PJM volt step up and HFRT, PJM Pref (P follows at the plant's ramp rate), MISO 5.1.10 SCR (SCR 3 settles at 0.98546
+p.u., spike 0.98557; unstable at SCR 1.5 with X/R 5), MISO 5.1.2 at grid SCR 3, PRC LVRT and HFRT.
+
+`04_GUI_V1` imports nothing from `V2_SCRIPTS`, and `04_GUI_V3` nothing from `V3_SCRIPTS`. Related: [[engine.plant_tools]], [[engine.mqt.suite]], [[engine.prc.suite]].

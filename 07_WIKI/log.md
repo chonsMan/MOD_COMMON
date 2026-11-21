@@ -81,3 +81,7 @@ decisions, index, module pages.
 ## [2026-11-21] ingest | V2_SCRIPTS: standalone MQT and PRC-029-1 scripts
 MOD_PSSE 9db13f3. New workflow standalone-v2-scripts; linked from mqt, prc-029-1, workspace-and-folders, index;
 decision added. Modules not synced (V2_SCRIPTS is not a sync source; the scripts are not modules).
+
+## [2026-11-21] ingest | MOD_PSLF V3_SCRIPTS, plots_v2 played-trace fix
+MOD_PSLF b32cac1 (standalone PSLF MQT / PRC scripts), MOD_PSSE 29f0b50. standalone-v2-scripts gains a PSLF section;
+index and decisions updated.
