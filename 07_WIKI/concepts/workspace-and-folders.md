@@ -25,7 +25,8 @@ Older workspaces (`02_MODELS` / `03_PLAY_IN`, every `01_CLIENTS` folder) still w
 
 **Repo folders** (`MOD_PSSE`): `00_DO_NOT_ALTER` original scripts, **never edit**; `01_CLIENTS` client
 deliverables, **don't modify**; `03_COMMON_SCRIPTS` standalone scripts ([[scripts.Plant_Tools]],
-[[scripts.stateEstimation_v36]]): `04_GUI_V1` imports nothing from them; `04_GUI_V1` the app; `05_DOCS` reference
+[[scripts.stateEstimation_v36]]): `04_GUI_V1` imports nothing from them; `V2_SCRIPTS` standalone MQT / PRC scripts
+([[standalone-v2-scripts]]), also not imported by the app; `04_GUI_V1` the app; `05_DOCS` reference
 (model library PDFs for VAR / ICON indices, standards); `06_MARKDOWN` docs (finished plans in `completed\`);
 `07_REPORT_TABLES` not built; `08_BUILD` [[packaging]].
 

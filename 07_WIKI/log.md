@@ -77,3 +77,7 @@ Updated mqt, decisions, module pages.
 settings / make_dist read MOD_PSSE\MQT_PROFILES; plan.set_edits / edit_of; profile_editor on_overwrite; plans\ERCOT.json
 (24 tests). Updated mqt-profile-workbooks, mqt-plans-and-operating-points, mqt, workspace-and-folders, packaging,
 decisions, index, module pages.
+
+## [2026-11-21] ingest | V2_SCRIPTS: standalone MQT and PRC-029-1 scripts
+MOD_PSSE 9db13f3. New workflow standalone-v2-scripts; linked from mqt, prc-029-1, workspace-and-folders, index;
+decision added. Modules not synced (V2_SCRIPTS is not a sync source; the scripts are not modules).

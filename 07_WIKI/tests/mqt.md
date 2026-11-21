@@ -39,3 +39,5 @@ operating points yet). Tests and points:
 **Status (2026-11-06, branch `mqt-tests`, not on master):** v2 steps 1-2 and §12 done; next: plan editor (step 3),
 PSCAD / TSAT overlays (step 4), SCR test with faults (step 5). Open: Qmax / Qmin definition, SCR for MISO SVD /
 HVRT / LVRT ([[decisions]]). Check with [[check-mqt]].
+
+Standalone (no GUI) versions of these tests: [[standalone-v2-scripts]].

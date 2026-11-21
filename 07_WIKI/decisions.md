@@ -18,6 +18,7 @@ Newest first. Who / when / why, and the page it shapes. Open items at the top.
 
 ## Made
 
+- 2026-11-21, engineer: standalone V2 scripts in `MOD_PSSE\V2_SCRIPTS` for every built MQT and PRC-029-1 test, written like the V1 scripts (MOD_026_Vref_v1 skeleton) on 36.6 / PSSPY314; they read the MQT workbooks read only, run the case the engineer gives (no SE in the scripts), and write to `_runs\_v2_scripts`. [[standalone-v2-scripts]]
 - 2026-11-11, engineer: the MQT profile workbooks live in `MOD_PSSE\MQT_PROFILES` (moved from `MOD_COMMON`). Changing the Excel is the executive command (permanent); the MQT Profiles window's Save keeps edits per user and only Overwrite Excel writes a workbook. [[mqt-profile-workbooks]]
 - 2026-11-11, engineer: ERCOT has a plan: all 24 workbooks as named tests, MISO-style cases once the engineer gives the points; no flat run or fault test for ERCOT. [[mqt-plans-and-operating-points]]
 - 2026-11-08, engineer: MISO plant values (MFO, X/R, SCR X, BESS / PV, Qmax, Qmin) live only in the Build Cases window; SCR boxes offer BASE (loaded SAV), X, 3, 1000 and any SCR with a case; Build Cases can overwrite existing cases. [[engine.mqt.case_store]]
