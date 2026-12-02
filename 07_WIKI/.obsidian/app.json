@@ -1,5 +1,7 @@
 {
-  "userIgnoreFilters": ["_tools/"],
+  "userIgnoreFilters": [
+    "_tools/"
+  ],
   "alwaysUpdateLinks": true,
   "newFileLocation": "folder",
   "newFileFolderPath": "answers"

@@ -3,14 +3,14 @@ type: module
 module: gui.step_panel
 area: app
 source: MOD_PSSE\04_GUI_V1\gui\step_panel.py
-source_sha: e6fc44011460
-updated: 2026-11-06
+source_sha: 0cd2261b80b9
+updated: 2026-12-02
 tags: [module, app]
 ---
 # gui.step_panel
 
 <!-- auto:start -->
-**Source:** [MOD_PSSE\04_GUI_V1\gui\step_panel.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/gui/step_panel.py)  ·  176 lines  ·  v1 (from gui/prc_panel.py)
+**Source:** [MOD_PSSE\04_GUI_V1\gui\step_panel.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/gui/step_panel.py)  ·  177 lines  ·  v1 (from gui/prc_panel.py)
 
 > **Purpose:** A suite tab (PRC, MQT): the steps of one suite run with status, time and notes. Picking a step shows it like
 > any other run (plot, units, channels).

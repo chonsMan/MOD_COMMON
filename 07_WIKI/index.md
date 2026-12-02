@@ -25,6 +25,7 @@ Read this first. Every page, one line each. Schema: `CLAUDE.md`. Health check: `
 - [[mod-tests]]: Category MOD: model validation against measured play-in data. Each is one run (run-pipeline) with play-in-initialization on by default.
 - [[mqt]]: The IBR Test Tool's region tests rebuilt on this app's pipeline, PRC-style: one subfolder per step, each its own worker (engine.mqt.runner).
 - [[prc-029-1]]: One click runs the whole ride-through suite into one run folder with a subfolder per step (engine.prc.runner, engine.prc.suite; plan …
+- [[report-tab]]: Checks an existing MOD-026 / 027 Word report against the DYR / SAV (parameter tables, Tables 4-1..4-3) and puts saved runs' plots into it; shared with PSLF since 2026-12-02 …
 - [[state-estimation-test]]: Test key `state_estimation` (MOD) / `debug_state_estimation` (BENCH): make a new SAV at target P0 / Q0 / V0 on the POM branch (state-estimation), …
 
 ## Concepts
@@ -62,6 +63,7 @@ Read this first. Every page, one line each. Schema: `CLAUDE.md`. Health check: `
 
 ## Sources
 
+- [[source-report-tab-plan]]: The Report tab port: what PSS®E reports add, the 31-model DYR catalogue, shared Word code, decisions and verification (2026-12-02).
 - [[source-calculator]]: The IBR Test Tool's formulas (AVR / PFR droop bands, plant Q limits, Kc, ddn / dup, AVR test conditions, tie-line impedance, reference voltage, SE …
 - [[source-claude-md]]: The repo's instructions for Claude: the working agreement (think first, simplicity, surgical changes, goal-driven), what MOD_PSSE is, folder rules, …
 - [[source-dyr-conversion-tool]]: A planned tool: DYR reformat, DYD -> DYR (PSLF -> PSS®E) and DYR -> DYD, with shared plumbing (GUI place, rules, in-process vs worker, code location) …
@@ -81,9 +83,9 @@ Generated header + hand-written context; refresh with `_tools/sync_modules.py`.
 - **run_gui**: [[run_gui]]
 - **run_worker**: [[run_worker]]
 - **settings**: [[settings]]
-- **engine**: [[engine.diagram]] · [[engine.disturbances]] · [[engine.initial_conditions]] · [[engine.lag_tap_guard]] · [[engine.legend]] · [[engine.network]] · [[engine.plant_tools]] · [[engine.playback]] · [[engine.psse_session]] · [[engine.registry]] · [[engine.run_test]] · [[engine.se_cases]] · [[engine.state_estimation]]
+- **engine**: [[engine.diagram]] · [[engine.disturbances]] · [[engine.initial_conditions]] · [[engine.lag_tap_guard]] · [[engine.legend]] · [[engine.network]] · [[engine.plant_tools]] · [[engine.playback]] · [[engine.plot_bus]] · [[engine.psse_session]] · [[engine.registry]] · [[engine.run_test]] · [[engine.se_cases]] · [[engine.state_estimation]]
 - **engine.prc**: [[engine.prc.plots]] · [[engine.prc.runner]] · [[engine.prc.suite]]
 - **engine.mqt**: [[engine.mqt.case_store]] · [[engine.mqt.match]] · [[engine.mqt.plan]] · [[engine.mqt.plots]] · [[engine.mqt.runner]] · [[engine.mqt.suite]]
-- **gui**: [[gui.app]] · [[gui.bus_panel]] · [[gui.channel_panel]] · [[gui.log_panel]] · [[gui.mqt_case_window]] · [[gui.mqt_checklist]] · [[gui.mqt_panel]] · [[gui.plot_interact]] · [[gui.prc_panel]] · [[gui.settings_dialog]] · [[gui.step_panel]] · [[gui.test_form]] · [[gui.theme]]
-- **mod_runner**: [[mod_runner.calculator]] · [[mod_runner.gui.calculator]] · [[mod_runner.gui.plot_panel]] · [[mod_runner.gui.proc_guard]] · [[mod_runner.gui.profile_editor]] · [[mod_runner.gui.runs_panel]] · [[mod_runner.network]] · [[mod_runner.play_in]] · [[mod_runner.playback]] · [[mod_runner.plotting.plots]] · [[mod_runner.prc.report]]
+- **gui**: [[gui.app]] · [[gui.channel_panel]] · [[gui.log_panel]] · [[gui.mqt_case_window]] · [[gui.mqt_checklist]] · [[gui.mqt_panel]] · [[gui.overlay_window]] · [[gui.plot_interact]] · [[gui.prc_panel]] · [[gui.settings_dialog]] · [[gui.step_panel]] · [[gui.test_form]] · [[gui.theme]]
+- **mod_runner**: [[mod_runner.calculator]] · [[mod_runner.gui.calculator]] · [[mod_runner.gui.compare_bar]] · [[mod_runner.gui.icons]] · [[mod_runner.gui.plot_panel]] · [[mod_runner.gui.proc_guard]] · [[mod_runner.gui.profile_editor]] · [[mod_runner.gui.report_panel]] · [[mod_runner.gui.runs_panel]] · [[mod_runner.network]] · [[mod_runner.overlays]] · [[mod_runner.play_in]] · [[mod_runner.playback]] · [[mod_runner.plotting.compare]] · [[mod_runner.plotting.plots]] · [[mod_runner.prc.report]] · [[mod_runner.report]] · [[mod_runner.report.plots]] · [[mod_runner.report.steady_state]] · [[mod_runner.report.tables]]
 - **scripts**: [[scripts.Plant_Tools]] · [[scripts.stateEstimation_genQ]] · [[scripts.stateEstimation_v36]]

@@ -3,30 +3,31 @@ type: module
 module: gui.mqt_case_window
 area: app
 source: MOD_PSSE\04_GUI_V1\gui\mqt_case_window.py
-source_sha: 43a3434ba57f
-updated: 2026-11-08
+source_sha: a03fee69277c
+updated: 2026-12-02
 tags: [module, app]
 ---
 # gui.mqt_case_window
 
 <!-- auto:start -->
-**Source:** [MOD_PSSE\04_GUI_V1\gui\mqt_case_window.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/gui/mqt_case_window.py)  ·  113 lines  ·  v1
+**Source:** [MOD_PSSE\04_GUI_V1\gui\mqt_case_window.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/gui/mqt_case_window.py)  ·  115 lines  ·  v1
 
 > **Purpose:** The MQT Build Cases window (engineer, 2026-11-07 / -08; MQT v2 plan section 13): the plant values the MISO
-> cases are built with, which live here and not on the form: MFO (MW; Pmax = MFO, Pmin = -MFO for a BESS),
-> X/R (5), SCR X (the SCR of the rows set to X; default 1000), plant (BESS / PV), Qmax (+32.87 % of the MFO)
-> and Qmin (-32.87 % for a BESS, 0 for PV), all editable; the ticked tests' cases, found or missing; and
-> Overwrite (build the found ones again too). OK = the Build Cases run (engine/mqt/runner.build).
+> cases are built with, which live here and not on the form: MFO (MW; Pmax = MFO, Pmin = -MFO for storage),
+> X/R (5), SCR X (the SCR of the rows set to X; default 1000), SCR at (the slack's ZSORCE or the line at the
+> slack, settings.SCR_AT; also every region's SCR test), Qmax (+32.87 % of the MFO) and Qmin (-32.87 % for a
+> storage plant, 0 otherwise; the form's Resource type), all editable; the ticked tests' cases, found or
+> missing; and Overwrite (build the found ones again too). OK = the Build Cases run (engine/mqt/runner.build).
 >
 > **Notes:** Qmax / Qmin follow the MFO and plant as they're changed (engine/mqt/case_store.q_defaults). The app keeps
 > the values (user_settings.json "mqt_case").
 
-**Imports:** [[engine.mqt.case_store]]
+**Imports:** [[engine.mqt.case_store]], [[settings]]
 **Imported by:** [[gui.app]]
 
 | | Name | Line | First docstring line |
 |---|---|---|---|
-| def | `ask` | 22 | Modal. c = the remembered {"mfo", "xr", "scr_x", "bess", "qmax", "qmin"} (any may be missing); cases = the |
+| def | `ask` | 22 | Modal. c = the remembered {"mfo", "xr", "scr_x", "scr_at", "qmax", "qmin"} (any may be missing); cases = the |
 <!-- auto:end -->
 
 ## In context

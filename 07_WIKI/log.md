@@ -85,3 +85,9 @@ decision added. Modules not synced (V2_SCRIPTS is not a sync source; the scripts
 ## [2026-11-21] ingest | MOD_PSLF V3_SCRIPTS, plots_v2 played-trace fix
 MOD_PSLF b32cac1 (standalone PSLF MQT / PRC scripts), MOD_PSSE 29f0b50. standalone-v2-scripts gains a PSLF section;
 index and decisions updated.
+
+## [2026-12-02] ingest | Report tab ported to PSS®E (shared mod_runner.report)
+New test page report-tab and source-report-tab-plan; module pages for mod_runner.report (tables, steady_state, plots)
+and gui.report_panel; decision added; index updated. Also caught up on modules nobody had ingested (compare_bar,
+icons, overlays, plotting.compare, gui.overlay_window, engine.plot_bus: one-line contexts from their headers) and
+dropped gui.bus_panel (deleted in the MOD_PSSE working tree; pom-branch and state-estimation-test say so).

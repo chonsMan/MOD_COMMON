@@ -3,14 +3,14 @@ type: module
 module: engine.state_estimation
 area: app
 source: MOD_PSSE\04_GUI_V1\engine\state_estimation.py
-source_sha: 384506b07459
-updated: 2026-11-06
+source_sha: d09b2f839e91
+updated: 2026-12-02
 tags: [module, app]
 ---
 # engine.state_estimation
 
 <!-- auto:start -->
-**Source:** [MOD_PSSE\04_GUI_V1\engine\state_estimation.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/engine/state_estimation.py)  ·  467 lines  ·  v1 (from 03_COMMON_SCRIPTS\stateEstimation_v36.py)
+**Source:** [MOD_PSSE\04_GUI_V1\engine\state_estimation.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/engine/state_estimation.py)  ·  482 lines  ·  v1 (from 03_COMMON_SCRIPTS\stateEstimation_v36.py)
 
 > **Purpose:** Adjust the slack voltage and online generator P / power factor until the POM flow (or the slack
 > generator, at_slack) matches P0/Q0/V0, then save a new SAV
@@ -57,18 +57,18 @@ tags: [module, app]
 
 | | Name | Line | First docstring line |
 |---|---|---|---|
-| def | `_widen` | 61 | (lo, hi) limits opened by LIMIT_MARGIN of each one's size (a limit at 0, e.g. a PV unit's PMIN, stays 0). |
-| def | `_tap_winding` | 66 | (bus, winding number) of the MPT winding whose tap is moved: the HV winding of a 3W, winding 1 of a 2W. |
-| def | `_tap` | 72 | RATIO / RMAX / RMIN / STEP / NOMV of the tapped winding (ratios in p.u. whatever the case's CW). |
-| def | `_tap_int` | 80 | NTPOSN / CNTRL (auto adjust on) / CNTRL2 (control mode) of the tapped winding. |
-| def | `tap_issues` | 88 | Why the tapped MPT winding can't auto adjust, as text for the pre-run warning (GUI): tap positions but no ratio |
-| def | `_set_tap` | 110 | Set the tapped winding to ratio t (p.u.), in the case's CW units. Returns the ratio PSS(R)E kept. |
-| def | `_move_taps` | 125 | One tap move per MPT whose LV bus is outside LV_BAND, aimed at 1.0 p.u. on the nearest step. Returns True if any |
-| def | `_shunts` | 152 | [(kind, bus, id, capacitive MVAr, status), ...] of every fixed and switched shunt with capacitive MVAr > 0 |
-| def | `_set_capacitors` | 170 | Put every capacitor (fixed shunt with Q > 0, switched shunt with capacitive steps) in service (on) or out of |
-| def | `_switch_mode` | 187 | Put the adjusted units in WMOD `mode`, each plant regulating its SAV regulated bus (unchanged) at the voltage it |
-| def | `_at_q_limit` | 208 |  |
-| def | `run_state_estimation` | 217 | Returns {"converged", "iterations", "errors": [(p, q, v), ...], "sav_out", "V0_kv", "v_base", "p_range", |
+| def | `_widen` | 62 | (lo, hi) limits opened by LIMIT_MARGIN of each one's size (a limit at 0, e.g. a PV unit's PMIN, stays 0). |
+| def | `_tap_winding` | 67 | (bus, winding number) of the MPT winding whose tap is moved: the HV winding of a 3W, winding 1 of a 2W. |
+| def | `_tap` | 73 | RATIO / RMAX / RMIN / STEP / NOMV of the tapped winding (ratios in p.u. whatever the case's CW). |
+| def | `_tap_int` | 81 | NTPOSN / CNTRL (auto adjust on) / CNTRL2 (control mode) of the tapped winding. |
+| def | `tap_issues` | 89 | Why the tapped MPT winding can't auto adjust, as text for the pre-run warning (GUI): tap positions but no ratio |
+| def | `_set_tap` | 111 | Set the tapped winding to ratio t (p.u.), in the case's CW units. Returns the ratio PSS(R)E kept. |
+| def | `_move_taps` | 126 | One tap move per MPT whose LV bus is outside LV_BAND, aimed at 1.0 p.u. on the nearest step. Returns True if any |
+| def | `_shunts` | 153 | [(kind, bus, id, capacitive MVAr, status), ...] of every fixed and switched shunt with capacitive MVAr > 0 |
+| def | `_set_capacitors` | 171 | Put every capacitor (fixed shunt with Q > 0, switched shunt with capacitive steps) in service (on) or out of |
+| def | `_switch_mode` | 188 | Put the adjusted units in WMOD `mode`, each plant regulating its SAV regulated bus (unchanged) at the voltage it |
+| def | `_at_q_limit` | 209 |  |
+| def | `run_state_estimation` | 218 | Returns {"converged", "iterations", "errors": [(p, q, v), ...], "sav_out", "V0_kv", "v_base", "p_range", |
 <!-- auto:end -->
 
 ## In context

@@ -17,6 +17,7 @@ import re
 import shutil
 from datetime import datetime
 from ctypes import wintypes
+import tkinter as tk
 from tkinter import filedialog, messagebox, simpledialog, ttk
 
 import pandas as pd
@@ -168,21 +169,26 @@ class RunsPanel(ttk.Frame):
         self.on_message = on_message
         self.busy_dir = busy_dir          # returns the run folder currently being written, if any
 
-        view = ttk.Frame(self)
-        view.pack(fill="x", pady=(0, 3))
-        ttk.Label(view, text="View", style="Section.TLabel").pack(side="left", padx=(0, 6))
-        for text, cmd in (("Show", self._show), ("Units", self._units), ("Channels", self._channels),
-                          ("Overlay", self._overlay)):
-            ttk.Button(view, text=text, style="Small.TButton", command=cmd).pack(side="left", padx=1)
-        ttk.Button(view, text="⟳ Refresh", style="Small.TButton", command=self.refresh).pack(side="right")
-
-        manage = ttk.Frame(self)
-        manage.pack(fill="x", pady=(0, 4))
-        ttk.Label(manage, text="Manage", style="Section.TLabel").pack(side="left", padx=(0, 6))
-        for text, cmd in (("✎ Rename", self._rename), ("★ Keep", self._toggle_keep), ("🗑 Delete", self._delete),
-                          ("Clear all", self._clear_all), ("💾 Save ★", self._save_kept),
-                          ("📂 Open folder", self._open)):
-            ttk.Button(manage, text=text, style="Small.TButton", command=cmd).pack(side="left", padx=1)
+        # View / Manage on one grid: the labels share a column and the buttons six equal columns, so the two rows line
+        # up. No Refresh button: the list is read again whenever the app window becomes active (engineer, 2026-12-02),
+        # besides after every change made in the app
+        bar = ttk.Frame(self)
+        bar.pack(fill="x", pady=(0, 4))
+        rows = (("View", (("Show", self._show), ("Units", self._units), ("Channels", self._channels),
+                          ("Overlay", self._overlay))),
+                ("Manage", (("✎ Rename", self._rename), ("★ Keep", self._toggle_keep), ("🗑 Delete", self._delete),
+                            ("Clear all", self._clear_all), ("💾 Save ★", self._save_kept),
+                            ("📂 Folder", self._open))))
+        for r, (label, buttons) in enumerate(rows):
+            ttk.Label(bar, text=label, style="Section.TLabel").grid(row=r, column=0, sticky="w", padx=(0, 6),
+                                                                    pady=(0, 3) if r == 0 else 0)
+            for c, item in enumerate(buttons, start=1):
+                if item:
+                    # width 1: a small request, so the pane keeps its width and the columns share it
+                    ttk.Button(bar, text=item[0], style="Small.TButton", command=item[1], width=1).grid(
+                        row=r, column=c, sticky="ew", padx=1, pady=(0, 3) if r == 0 else 0)
+        for c in range(1, 7):
+            bar.columnconfigure(c, weight=1, uniform="runs_btn")
 
         table = ttk.Frame(self)
         table.pack(fill="both", expand=True)
@@ -200,6 +206,12 @@ class RunsPanel(ttk.Frame):
         self.tree.bind("<Double-1>", lambda e: self._show())
         self.tree.bind("<F2>", lambda e: self._rename())
         self.tree.bind("<Delete>", lambda e: self._delete())
+        # Refresh when the app comes back from another program. Tk on Windows sends no <Activate>; FocusOut / FocusIn
+        # reach the window's bindings from every widget in it, and focus_get() is None once focus is in another program
+        self.away = False
+        top = self.winfo_toplevel()
+        top.bind("<FocusOut>", lambda e: self.after(50, self._check_away), add="+")
+        top.bind("<FocusIn>", lambda e: self._came_back(), add="+")
         self.refresh()
 
     # ------------------------------------------------------------------ table
@@ -218,8 +230,20 @@ class RunsPanel(ttk.Frame):
     def _run_dirs(self):
         return [n for n, _ in self._runs()]
 
+    def _check_away(self):
+        try:
+            self.away = self.away or self.focus_get() is None
+        except (KeyError, tk.TclError):   # focus on a widget Tk can't name (a combobox's list): still in the app
+            pass
+
+    def _came_back(self):
+        if self.away:
+            self.away = False
+            self.refresh()
+
     def refresh(self):
         selected = set(self.tree.selection())
+        top = self.tree.yview()[0]        # scroll position, kept (a refresh comes on every window activation)
         self.tree.delete(*self.tree.get_children())
         for k, (name, meta) in enumerate(self._runs()):
             status = meta.get("status", "?")
@@ -231,6 +255,7 @@ class RunsPanel(ttk.Frame):
         keep = [i for i in selected if self.tree.exists(i)]
         if keep:
             self.tree.selection_set(keep)
+        self.tree.yview_moveto(top)
 
     def _selected_dirs(self):
         return [os.path.join(settings.RUNS_DIR, iid) for iid in self.tree.selection()]

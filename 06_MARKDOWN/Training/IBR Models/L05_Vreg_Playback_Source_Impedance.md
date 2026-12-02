@@ -45,7 +45,8 @@ response.
 ## 4. Fix procedure
 
 - Make X_src small next to Kc: stiffen the tie lines (low X) **and** make the gencls internal impedance (lppd) small.
-- In the PSLF Test Runner (since 2026-10-29): tie-line X default **0.0005** p.u. per line (`settings.TIE_X`), and
+- In the PSLF Test Runner (since 2026-10-29): tie-line X default **0.0005** p.u. (`settings.TIE_X`; PSS®E 0.0008) — since 2026-11-13 the **total** from
+  the POC to the slack, split over the lines in series (before, every line got it: Swift Air's two lines made 0.0016), and
   **Override gencls lppd** (Vreg, ticked by default, 0.0001 on the gencls MVA base) writes that value into the new
   playback gencls. A remembered form value overrides the default; check the form, not the default.
 - Don't untick tie-line stiffening to "use the case as is": the SAV's own line to the slack can be large

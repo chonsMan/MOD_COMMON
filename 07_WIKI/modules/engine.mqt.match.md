@@ -3,14 +3,14 @@ type: module
 module: engine.mqt.match
 area: app
 source: MOD_PSSE\04_GUI_V1\engine\mqt\match.py
-source_sha: c63ba243118c
-updated: 2026-11-07
+source_sha: 74cdd087a645
+updated: 2026-12-02
 tags: [module, app]
 ---
 # engine.mqt.match
 
 <!-- auto:start -->
-**Source:** [MOD_PSSE\04_GUI_V1\engine\mqt\match.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/engine/mqt/match.py)  ·  40 lines  ·  v1
+**Source:** [MOD_PSSE\04_GUI_V1\engine\mqt\match.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/engine/mqt/match.py)  ·  45 lines  ·  v1
 
 > **Purpose:** The loaded SAV's SCR and description (the MQT form's case line and the run's 00_case; MQT v2 plan section
 > 13). No warnings and no fit check (engineer, 2026-11-07: the SCR group buttons tick the whole group)
@@ -25,8 +25,8 @@ tags: [module, app]
 
 | | Name | Line | First docstring line |
 |---|---|---|---|
-| def | `case_scr` | 15 | (SCR, X/R) of the case's slack ZSORCE; SCR None without an MFO or a ZSORCE. |
-| def | `describe` | 26 | 'SCR 1000 (X/R 5) · POM 400.0 MW / +0.0 MVAr / 1.000 p.u.' for the form. |
+| def | `case_scr` | 15 | (SCR, X/R) of the case's slack ZSORCE, or of the line at the slack when the SCR is on it ("line": [from, to, |
+| def | `describe` | 30 | 'SCR 1000 (X/R 5) · POM 400.0 MW / +0.0 MVAr / 1.000 p.u.' for the form. |
 <!-- auto:end -->
 
 ## In context

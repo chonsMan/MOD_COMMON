@@ -3,14 +3,14 @@ type: module
 module: engine.mqt.case_store
 area: app
 source: MOD_PSSE\04_GUI_V1\engine\mqt\case_store.py
-source_sha: 8c2b083f3e22
-updated: 2026-11-08
+source_sha: e2d5a9e3b825
+updated: 2026-12-02
 tags: [module, app]
 ---
 # engine.mqt.case_store
 
 <!-- auto:start -->
-**Source:** [MOD_PSSE\04_GUI_V1\engine\mqt\case_store.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/engine/mqt/case_store.py)  ·  264 lines  ·  v1
+**Source:** [MOD_PSSE\04_GUI_V1\engine\mqt\case_store.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/engine/mqt/case_store.py)  ·  271 lines  ·  v1
 
 > **Purpose:** The solved cases MQT tests run on (one per operating point P / Q at the test's SCR) and which of them are
 > already in `01_MODELS\_se_cases` (engineer, 2026-11-07; MQT v2 plan section 13)
@@ -38,7 +38,7 @@ tags: [module, app]
 |---|---|---|---|
 | def | `uses_cases` | 38 | The plan runs its tests on their own cases (it has operating points with an SCR: MISO). |
 | def | `q_defaults` | 43 | (Qmax, Qmin) MVAr: +/- Q_SHARE of the MFO; Qmin 0 for a plant that doesn't charge. |
-| def | `case_inputs` | 49 | {"mfo", "xr", "scr_x", "qmax", "qmin", "bess"} from a run's values (blank Qmax / Qmin = the defaults). |
+| def | `case_inputs` | 49 | {"mfo", "xr", "scr_at", "scr_x", "qmax", "qmin", "bess"} from a run's values (blank Qmax / Qmin = the defaults). |
 | def | `default_scr` | 60 | The BPM's SCR for a test: the SCR test's first, else its point's, else DEFAULT_SCR (N/A). |
 | def | `default_row` | 71 | A row's SCR box as the BPM has it: "20" (the SCR test's first), "3" (the point's), else X (N/A). |
 | def | `row_word` | 78 | A row SCR as typed: BASE, X, or a number more than 0 (ValueError otherwise). |
@@ -51,13 +51,13 @@ tags: [module, app]
 | def | `runnable` | 143 | The test would run (built, its workbook plays, for this plant). |
 | def | `_norm` | 154 |  |
 | def | `_near` | 158 |  |
-| def | `summaries` | 165 | The usable State Estimation summaries in folder (default _se_cases) made from source with this MFO and X/R: |
-| def | `_at` | 185 |  |
-| def | `find` | 190 | The SAV of a summary made from source for this case, or None. |
-| def | `lineup` | 199 | The checklist's rows: {test id: {"scrs": the SCR box's list, sorted: BOX_SCRS, the test's own BPM SCR (the SCR |
-| def | `_tests` | 226 | The run's ticked tests that would run on an operating point. |
-| def | `missing` | 233 | (case_inputs, {test id: case}, [cases to build]) for a run's ticked tests and the loaded SAV (a path), or |
-| def | `sav_out` | 256 | `_se_cases\<SAV>_<stem>[_n].sav` whose `<..>_SCR<n>.sav` cases (se_cases.case_path) don't exist yet. |
+| def | `summaries` | 165 | The usable State Estimation summaries in folder (default _se_cases) made from source with this MFO and X/R, the |
+| def | `_at` | 187 |  |
+| def | `find` | 192 | The SAV of a summary made from source for this case, or None. |
+| def | `lineup` | 201 | The checklist's rows: {test id: {"scrs": the SCR box's list, sorted: BOX_SCRS, the test's own BPM SCR (the SCR |
+| def | `_tests` | 228 | The run's ticked tests that would run on an operating point. |
+| def | `missing` | 235 | (case_inputs, {test id: case}, [cases to build]) for a run's ticked tests and the loaded SAV (a path), or |
+| def | `sav_out` | 263 | `_se_cases\<SAV>_<stem>[_n].sav` whose `<..>_SCR<n>.sav` cases (se_cases.case_path) don't exist yet. |
 <!-- auto:end -->
 
 ## In context

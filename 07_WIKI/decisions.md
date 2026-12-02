@@ -18,6 +18,7 @@ Newest first. Who / when / why, and the page it shapes. Open items at the top.
 
 ## Made
 
+- 2026-12-02, engineer ("go with your recommendations"; REPCC is the same model): the PSLF Report tab is ported as one shared copy (`mod_runner\report\`, PSLF re-verified identical); catalogue covers every wind model, PLNTB1, HPLNTDU, REPCC; Provided / OEM columns never checked, one column per unit read in DYR order; Table 4-1 Qmax / Qmin pass on either √(Mbase² − Pmax²) or the SAV's own limits; Add plots tiebreaks Vreg / Vref and PV / BESS; tab hidden without MOD; all four buttons; relay tables later. [[report-tab]]
 - 2026-11-21, engineer: the same standalone scripts for PSLF in `MOD_PSLF\V3_SCRIPTS` (V2 PSLF layout), MQT on the PSLF spike findings. [[standalone-v2-scripts]]
 - 2026-11-21, engineer: standalone V2 scripts in `MOD_PSSE\V2_SCRIPTS` for every built MQT and PRC-029-1 test, written like the V1 scripts (MOD_026_Vref_v1 skeleton) on 36.6 / PSSPY314; they read the MQT workbooks read only, run the case the engineer gives (no SE in the scripts), and write to `_runs\_v2_scripts`. [[standalone-v2-scripts]]
 - 2026-11-11, engineer: the MQT profile workbooks live in `MOD_PSSE\MQT_PROFILES` (moved from `MOD_COMMON`). Changing the Excel is the executive command (permanent); the MQT Profiles window's Save keeps edits per user and only Overwrite Excel writes a workbook. [[mqt-profile-workbooks]]

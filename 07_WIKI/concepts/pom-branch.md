@@ -18,4 +18,4 @@ tags: [concept, network]
 - **MPT** (main power transformer): the transformer onto the slack's kV. Its tap is moved in full lag / lead
   ([[state-estimation]]). Gotcha: a 2-winding transformer's winding 1 is `atrnint` WIND1NUMBER, not FROMNUMBER
   (the lower bus number); with FROMNUMBER the SE moved SBESS1's and IdahoWind's taps the wrong way (2026-10-20).
-- The Buses tab ([[gui.bus_panel]], `network.bus_table`) lists the SAV's buses to help pick the POM.
+- The Buses tab that listed the SAV's buses is gone (`gui/bus_panel.py` deleted in the working tree, seen 2026-12-02).

@@ -16,9 +16,11 @@ its row here in the same change. Background and the history of the move: `MOD_PS
 | `playback.py` | Vreg / Freg profiles | 2026-10 |
 | `network.py` | tie-line route between the POC and the slack | 2026-10 |
 | `gui/runs_panel.py`, `gui/plot_panel.py` | Runs and Plot tabs | 2026-10-07 |
+| `plotting/compare.py`, `gui/compare_bar.py` | Compare: a pinned reference run drawn dotted over every figure shown (model lines carry gid = their results column; screen only) | 2026-12-02 |
 | `calculator.py`, `gui/calculator.py` | Calculator; PSLF passes its own MVA-base equations (`mva_equations`), PSS®E uses the defaults | 2026-10-27 |
 | `gui/proc_guard.py` | workers die with the GUI (Job Object) | 2026-10-27 |
 | `prc/report.py` | PRC-029-1 Evidence Summary fill; uses the app's own `engine.prc.plots` / `engine.prc.suite` | 2026-10-27 |
+| `report/tables.py`, `report/steady_state.py`, `report/plots.py`, `gui/report_panel.py` | MOD tab (was Report): model parameter tables, Tables 4-1..4-3, Add plots, and the tab itself. Each app's `07_REPORT_TABLES` passes its model-file reader (DYD / DYR), SAV reader (PSLF / psspy) and catalogue | 2026-12-02 |
 | `gui/profile_editor.py` | PRC Profiles window; the app passes its profiles, check, preview and help (`engine.prc.suite`). Since 2026-11-03 also an optional title, columns per profile, groups (a Region choice) and a check / preview per profile, used by the PSS®E MQT Profiles window (y labels for Pref and SCR too); the defaults are the PRC window's. Since 2026-11-05 also `texts` (state / reset wording; `save_is_builtin` when Save writes the source, as the MQT window writes the region workbooks), an `on_save` that may refuse (ValueError) and `dirty()` | 2026-11-03 |
 
 Shared modules import the running app's `settings`, `gui.theme` and `engine.*`, so each app keeps those names.
@@ -39,7 +41,7 @@ Shared modules import the running app's `settings`, `gui.theme` and `engine.*`, 
 | Playback V0 = the source voltage behind the slack's source impedance | no | yes | PSS®E since 2026-11-03: PLBVF1 plays the voltage behind the slack machine's ZSORCE, so V0 = \|V + ZSORCE · I\| of the solved slack (`engine/playback.slack_source_v`; Vreg, PRC, MQT). PSLF's played gencls behaves the same (engineer 2026-11-03) and still starts from the solved bus voltage, so a case with a real source impedance (gencls ra / lppd) steps at t = 0. Training L05 §8. |
 | SE non-convergence names the P0 vs PMIN..PMAX range | no | yes | PSLF says only "power flow did not solve". |
 | Grid V / f step values filled from the play-in name (Vreg / Freg) | `f_ref` only | yes | `gui/test_form.py::_autofill_step` (PSS®E). |
-| MOD / DEBUG (PSS®E: BENCH) categories | yes | yes | |
+| MOD / BENCH categories (keys `debug_*`) | yes | yes | |
 | PRC-029-1 suite | yes | yes | Same run lengths and profiles. On purpose: PSLF 4 ms profile edges, PSS®E 0.1 ms. |
 | PRC report fill | shared | shared | |
 | PRC Profiles window (edit the profiles) + a t_stop per test | shared | shared | On purpose: PSLF rows are a step table (`V0` / `F0`, from 0 s, 4 ms ramps added); PSS®E rows are PLB breakpoints as written. |
@@ -50,12 +52,15 @@ Shared modules import the running app's `settings`, `gui.theme` and `engine.*`, 
 | Lead / lag SE inside the plant controller's Q limits | no | no | On hold (`MOD_PSSE\06_MARKDOWN\PRC029_Tests_Plan.md` §10). |
 | Calculator | shared | shared | |
 | Workers die with the GUI | shared | shared | |
-| Inspect Case, Settings, Runs / Channels / PRC / Plot / Buses tabs | yes | yes | |
+| Inspect Case, Settings, Runs / Channels / PRC / Plot tabs | yes | yes | |
+| Buses tab; Plot in a tab | no | no | Both removed from both apps 2026-12-02 (engineer): the plot is one plain area. |
+| Compare (📌 Pin / 📂 Pin folder… / Compare tick on the Plot; reference dotted, kept in `user_settings.json` `compare_ref`) | yes | yes | Since 2026-12-02. PSS®E draws the reference's V / f at the Bus picked; MQT added locations (POI / Slack / Units) get no reference yet. Plan: `MOD_PSLF_MARKDOWN\completed\Plot_Compare_Plan.md`. |
 | Plot bus choice (V / f of any bus on a PRC / MQT step; every bus's V / f recorded) | no | yes | PSS®E since 2026-11-11 (`engine/plot_bus.py`, Bus dropdown above the plot). |
+| Model internal states in `channels.csv` (units' REGC / REEC and the plant controller's STATEs + VARs) | no | yes | PSS®E: unit models since before 2026-11; plant controller STATEs since 2026-11-13 (`<model>_STATE<n>`, e.g. REPCA1_STATE3 = Q PI integrator). PSLF records only each model's own output channels (repc_a qref / vreg / pbra …, reec_a iqcm …); no way to add a model's states checked yet. |
 | SCR on the line at the slack (slack ZSORCE stiff) | no | yes | PSS®E since 2026-11-11: **SCR at** on the MQT and State Estimation forms. |
 | Picking a run in Runs plots it (no Show needed) | yes | yes | PSLF since 2026-11-02. App-side (`gui/app.py::_run_picked` + `theme.on_pick`), not in the shared `runs_panel.py`. |
 | Diagram button (SLD → PNG) | no | yes | PSLF has `.drwx` one-lines; no export path checked yet. |
-| Report tab (parameter tables, steady-state tables) | yes | no | PSS®E `07_REPORT_TABLES` has only a catalogue folder. |
+| MOD tab (was Report: parameter tables, steady-state tables, Add plots from saved runs) | shared | shared | PSS®E since 2026-12-02 (`MOD_PSSE\06_MARKDOWN\completed\Report_Tab_Plan.md`), MOD builds only. On purpose: PSS®E Table 4-1 also accepts the SAV's own QT / QB, Table 4-3 also the machine MBASE. Catalogues differ (PSLF: DYD keys; PSS®E: 31 DYR models by position). Relay tables (lhvrt / lhfrt, VTGTPAT / FRQTPAT) checked by neither. |
 | Convert tab (DYD reformat + Verify in PSLF) | yes | no | PSS®E DYR tool planned: `MOD_PSSE\06_MARKDOWN\DYR_Conversion_Tool.md`. |
 | PPC bus / id overrides (`mon_bus`, `ppc_id`) | yes | n/a | PSS®E controllers are bus-based. |
 | Build without MOD (BENCH / PRC only) | no | yes | `settings.WITH_MOD`, `build.bat` prompt. |

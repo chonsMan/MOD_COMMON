@@ -3,14 +3,14 @@ type: module
 module: gui.mqt_checklist
 area: app
 source: MOD_PSSE\04_GUI_V1\gui\mqt_checklist.py
-source_sha: e4b3bbb2ce9e
-updated: 2026-11-11
+source_sha: c36d3cd6b7d0
+updated: 2026-12-02
 tags: [module, app]
 ---
 # gui.mqt_checklist
 
 <!-- auto:start -->
-**Source:** [MOD_PSSE\04_GUI_V1\gui\mqt_checklist.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/gui/mqt_checklist.py)  ·  333 lines  ·  v1
+**Source:** [MOD_PSSE\04_GUI_V1\gui\mqt_checklist.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/gui/mqt_checklist.py)  ·  356 lines  ·  v1
 
 > **Purpose:** The MQT form's test list (Field kind "tests"): the region's tests in order, each with its number, name,
 > operating point (if any) and simulated length, ticked to run, in test-number order (plan.builtin). Tests
@@ -33,7 +33,7 @@ tags: [module, app]
 > under "_scr" ({region: {test id: SCR}}) and go to the run as test_scrs. Build Cases (on_build, the app's)
 > makes the ticked tests' missing cases; Run is blocked while one is missing.
 > A test for one kind of plant only (plan "plant": "bess", e.g. MISO's Pmin tests) is greyed with the reason while
-> the form's Plant Pmin isn't below 0 (plan.applies); its tick is remembered for when it applies.
+> the form's Resource type isn't a storage one (plan.applies); its tick is remembered for when it applies.
 
 **Imports:** [[engine.mqt.case_store]], [[engine.mqt.match]], [[engine.mqt.plan]], [[engine.mqt.suite]], [[gui.theme]]
 **Imported by:** [[gui.test_form]]

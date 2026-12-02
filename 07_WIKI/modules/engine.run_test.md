@@ -3,14 +3,14 @@ type: module
 module: engine.run_test
 area: app
 source: MOD_PSSE\04_GUI_V1\engine\run_test.py
-source_sha: 7423f420da86
-updated: 2026-11-07
+source_sha: 9d7a004ab6ff
+updated: 2026-12-02
 tags: [module, app]
 ---
 # engine.run_test
 
 <!-- auto:start -->
-**Source:** [MOD_PSSE\04_GUI_V1\engine\run_test.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/engine/run_test.py)  ·  548 lines  ·  v1 (shared pipeline from MOD_FlatStart / MOD_026_* / MOD_027_* v1 scripts)
+**Source:** [MOD_PSSE\04_GUI_V1\engine\run_test.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/engine/run_test.py)  ·  601 lines  ·  v1 (shared pipeline from MOD_FlatStart / MOD_026_* / MOD_027_* v1 scripts)
 
 > **Purpose:** Run one test end-to-end and write a self-contained run folder
 >
@@ -48,12 +48,12 @@ tags: [module, app]
 | def | `_check_pref` | 179 | MQT Pref runs on one controller, not HPLNTDU (plan decision 16). Warns when REPCA1's power control is off. |
 | def | `_run_steps` | 191 | MQT Pref / SCR (as the IBR tool): run to each row's time and apply(value) when the value changes. |
 | def | `_run_dynamic` | 204 |  |
-| def | `_save_plot` | 365 |  |
-| def | `_ctrl_mode` | 383 | WMOD for the form's "ctrl_mode". A config saved before the option existed ran WMOD 3, so it reproduces. |
-| def | `_run_state_estimation` | 393 | State Estimation test: the SE, then (engine/se_cases.py, MQT v2 plan section 13) the case at each SCR of the list, |
-| def | `_stage_state_estimation` | 453 | State Estimation form: POM branch, bus table and MPT tap issues of the picked SAV (sent to the GUI as an |
-| def | `_case_facts` | 477 | What the MQT form compares with a test's expected case (engine/mqt/match.py): the slack's MBASE / ZSORCE and |
-| def | `execute` | 496 | Run config = {"test": `<key>`, "values": {...}} into run_dir. Returns a process exit code. |
+| def | `_save_plot` | 376 |  |
+| def | `_ctrl_mode` | 395 | WMOD for the form's "ctrl_mode". A config saved before the option existed ran WMOD 3, so it reproduces. |
+| def | `_run_state_estimation` | 405 | State Estimation test: the SE, then (engine/se_cases.py, MQT v2 plan section 13) the case at each SCR of the list, |
+| def | `_stage_state_estimation` | 496 | State Estimation form: POM branch and MPT tap issues of the picked SAV (sent to the GUI as an |
+| def | `_case_facts` | 525 | What the MQT form compares with a test's expected case (engine/mqt/match.py): the slack's MBASE / ZSORCE and |
+| def | `execute` | 549 | Run config = {"test": `<key>`, "values": {...}} into run_dir. Returns a process exit code. |
 <!-- auto:end -->
 
 ## In context

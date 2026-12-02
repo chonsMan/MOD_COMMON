@@ -3,14 +3,14 @@ type: module
 module: engine.plant_tools
 area: app
 source: MOD_PSSE\04_GUI_V1\engine\plant_tools.py
-source_sha: a851c0a277a3
-updated: 2026-11-06
+source_sha: 6708eac221b2
+updated: 2026-12-02
 tags: [module, app]
 ---
 # engine.plant_tools
 
 <!-- auto:start -->
-**Source:** [MOD_PSSE\04_GUI_V1\engine\plant_tools.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/engine/plant_tools.py)  ·  387 lines  ·  v1 (from 03_COMMON_SCRIPTS\Plant_Tools.py, fixed)
+**Source:** [MOD_PSSE\04_GUI_V1\engine\plant_tools.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/engine/plant_tools.py)  ·  427 lines  ·  v1 (from 03_COMMON_SCRIPTS\Plant_Tools.py, fixed)
 
 > **Purpose:** Online units, PPC detection, channel setup and reading the .out into the standard results table
 >
@@ -32,7 +32,8 @@ tags: [module, app]
 > Channels are added with identifiers (poc_v, g500_1_p, ...) so results never depend on channel order.
 > Every unit's generator (WGEN, e.g. REGCA1) and electrical control (WELEC, e.g. REECC1) models also get all
 > their STATEs and VARs (`<unit` `key>_<model>_STATE<n>` / `_VAR<n>`, n from 1 = K / L), for debugging; they go to
-> channels.csv only. Names from the 36.6 Model Library where listed in UNIT_MODEL_NAMES.
+> channels.csv only. Names from the 36.6 Model Library where listed in UNIT_MODEL_NAMES. The plant
+> controller(s) get all their STATEs and VARs too (`<model>_STATE<n>` / `_VAR<n>`; STATE_NAMES, VAR_NAMES).
 > Units in the .out: branch P/Q MW/MVAr; machine P/Q p.u. on the system base; bus frequency p.u. deviation.
 
 **Imports:** nothing in the wiki
@@ -40,21 +41,21 @@ tags: [module, app]
 
 | | Name | Line | First docstring line |
 |---|---|---|---|
-| class | `PpcInfo` | 77 |  |
-| def | `_strip` | 119 |  |
-| def | `get_online_units` | 124 | All in-service machines (slack included): [{key, bus, id, name, mbase, slack}, ...]. |
-| def | `slack_unit` | 138 |  |
-| def | `find_bus_models` | 146 | Buses of every `IBUS 'USRBUS' 'MODEL'` (user model) or `IBUS 'MODEL'` (library model, e.g. PLNTB1) record in a |
-| def | `_branch_from_icons` | 155 |  |
-| def | `_instance` | 162 |  |
-| def | `detect_ppc` | 168 | Find the plant controller(s) after dyre_new: every instance, the first is the primary. Raises if none or an |
-| def | `_check_models_attached` | 221 | Raise a clear error when no unit (slack aside) got a generator model from the DYR: PSS(R)E attaches a DYR record |
-| def | `_bus_model_mva` | 247 | MVA base of a PLNTB1 / PLNTBU1 / HPLNTDU (Model Library 36.3 note 1 / 36.4 note 3): its plant MVA CON (PLNTB1 |
-| def | `_base_kv` | 259 |  |
-| def | `apply_pom_override` | 266 | Advanced POM branch fields replace the PPC's monitored branch (for channels and the state estimation). |
-| def | `setup_channels` | 281 | Add the standard channels (POC + every online unit), the units' WGEN / WELEC STATEs and VARs, and the PPC |
-| def | `collect_channels` | 341 | Read the .out. Returns (results DataFrame, channel_map, all-channels DataFrame). |
-| def | `export_all_channels` | 378 | channels.csv (every channel exactly as PSS(R)E recorded it) + channels.json (one entry per column). |
+| class | `PpcInfo` | 83 |  |
+| def | `_strip` | 125 |  |
+| def | `get_online_units` | 130 | All in-service machines (slack included): [{key, bus, id, name, mbase, slack}, ...]. |
+| def | `slack_unit` | 144 |  |
+| def | `find_bus_models` | 152 | Buses of every `IBUS 'USRBUS' 'MODEL'` (user model) or `IBUS 'MODEL'` (library model, e.g. PLNTB1) record in a |
+| def | `_branch_from_icons` | 161 |  |
+| def | `_instance` | 168 |  |
+| def | `detect_ppc` | 174 | Find the plant controller(s) after dyre_new: every instance, the first is the primary. Raises if none or an |
+| def | `_check_models_attached` | 229 | Raise a clear error when no unit (slack aside) got a generator model from the DYR: PSS(R)E attaches a DYR record |
+| def | `_bus_model_mva` | 255 | MVA base of a PLNTB1 / PLNTBU1 / HPLNTDU (Model Library 36.3 note 1 / 36.4 note 3): its plant MVA CON (PLNTB1 |
+| def | `_base_kv` | 267 |  |
+| def | `apply_pom_override` | 274 | Advanced POM branch fields replace the PPC's monitored branch (for channels and the state estimation). |
+| def | `setup_channels` | 289 | Add the standard channels (POC + every online unit), every in-service bus's voltage and frequency (`BUS<n>_V` / |
+| def | `collect_channels` | 374 | Read the .out. Returns (results DataFrame, channel_map, all-channels DataFrame). |
+| def | `export_all_channels` | 418 | channels.csv (every channel exactly as PSS(R)E recorded it) + channels.json (one entry per column). |
 <!-- auto:end -->
 
 ## In context

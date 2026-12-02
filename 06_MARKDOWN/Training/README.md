@@ -38,8 +38,9 @@ in that app's repo (`MOD_PSLF` or `MOD_PSSE`) unless they name the repo.
 | 6 | [L06_POC_Channels_Monitored_Branch.md](IBR%20Models/L06_POC_Channels_Monitored_Branch.md) | POC P / Q missing because the plant controller monitors its own terminals; plot a chosen branch instead (PSLF PRC Plot from / to bus) |
 | 7 | [L07_Single_Phase_Fault_Positive_Sequence.md](IBR%20Models/L07_Single_Phase_Fault_Positive_Sequence.md) | PSS®E: `dist_bus_fault_3` with the bolted default is a 3-phase fault (it applies its admittance as a balanced shunt); a real L-G fault is `dist_scmu_fault_3`, which needs sequence data in the SAV (`seqd_2` ierr 4 = none) |
 | 8 | [L08_SE_Full_Lag_LTC_Hunting.md](IBR%20Models/L08_SE_Full_Lag_LTC_Hunting.md) | PSLF: SE full lag fails at iteration 2; one big Q correction made the LTC MPT hunt between two taps (the mismatch alternates); the point solves with taps fixed or in smaller steps; fix = ramp the Q correction (`Q_STEP`) |
+| 9 | [L09_Bump_Test_Q_Offset_Deadband_Grid_Strength.md](IBR%20Models/L09_Bump_Test_Q_Offset_Deadband_Grid_Strength.md) | PSS®E, Swift Air: bump test Q settles off pre-fault and goes flat; REPCA1 integrator held by its voltage deadband (window ±dbd/(Kc + X_grid)); picked up only while the PI is out of saturation (REPCA1 states), so Kp up / Ki down shrink it, only dbd 0 removes it; set the slack from SC_MVA and X/R; with the real grid and dbd 0 Q returns in ~1.5 s (vs τ 58 s on an infinite bus). Builds on Bump_Test_Q_Offset_REPCA1.pdf |
 
-Also in `IBR Models\`: [Bump_Test_Q_Offset_REPCA1.pdf](IBR%20Models/Bump_Test_Q_Offset_REPCA1.pdf).
+Also in `IBR Models\`: [Bump_Test_Q_Offset_REPCA1.pdf](IBR%20Models/Bump_Test_Q_Offset_REPCA1.pdf) (why the offset forms; L09 continues it).
 
 ## Non-IBR models
 
@@ -79,6 +80,6 @@ Synchronous-machine models (PSLF), organized by model and by plant:
 | Relay pickup / trip messages | the step's `log.txt` (or `psse_report.txt` when quiet): "Pickup timer started", "Breaker timer timed out" |
 | Relay settings | the DYR: `VTGTPAT` (voltage) / `FRQTPAT` (frequency) lines, numbered by instance (MINS) |
 | POC and unit V / P / Q / f | `results.csv` (MW, MVAr, p.u., Hz) |
-| Model internals | `channels.csv`: `<unit>_<model>_STATE<n>` / `_VAR<n>` for the REGC / REEC models, `REPCA1_VAR<n>` for the plant controller; names in `channels.json` |
+| Model internals | `channels.csv`: `<unit>_<model>_STATE<n>` / `_VAR<n>` for the REGC / REEC models, `REPCA1_STATE<n>` / `REPCA1_VAR<n>` for the plant controller (states since 2026-11-13; STATE3 = Q PI integrator); names in `channels.json` |
 | Model block diagrams and STATE / VAR lists | `05_DOCS\PSSE Dynamic Models\Extracted\<MODEL>.pdf` |
 | MPT tap data | the SE log ("MPT ... tap"), `meta.json` `mpt_taps`, or the SAV (winding RATIO / RMAX / RMIN / STEP) |

@@ -3,14 +3,14 @@ type: module
 module: gui.channel_panel
 area: app
 source: MOD_PSSE\04_GUI_V1\gui\channel_panel.py
-source_sha: be056840b4d1
-updated: 2026-11-06
+source_sha: cdec1b766f72
+updated: 2026-12-02
 tags: [module, app]
 ---
 # gui.channel_panel
 
 <!-- auto:start -->
-**Source:** [MOD_PSSE\04_GUI_V1\gui\channel_panel.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/gui/channel_panel.py)  ·  141 lines  ·  v1 (copied from the PSLF GUI, 04_GUI_V3)
+**Source:** [MOD_PSSE\04_GUI_V1\gui\channel_panel.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/gui/channel_panel.py)  ·  142 lines  ·  v1 (copied from the PSLF GUI, 04_GUI_V3)
 
 > **Purpose:** Browse every channel collected for a run and plot any selection of them
 >

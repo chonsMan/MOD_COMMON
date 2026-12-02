@@ -64,7 +64,7 @@ def plot_flat_run(df, play=None, v_base=None, report=False, title=None, ctx=None
             ("poc_f", "Frequency [Hz]", COLORS[5], 0.1)]
     for n, (col, label, color, span) in enumerate(rows, start=1):
         ax = fig.add_subplot(4, 1, n)
-        ax.plot(_a(df["time"]), _a(df[col]), linewidth=s["line"] / 2, color=color, label=label)
+        ax.plot(_a(df["time"]), _a(df[col]), linewidth=s["line"] / 2, color=color, label=label, gid=col)
         _finish(ax, s, label, t_max, xlabel=(n == 4), ylabel_size=s["font4"])
         _pad_ylim(ax, _a(df[col]), span)
     return fig
@@ -90,7 +90,8 @@ def plot_mod026_vref(df, play, v_base, report=False, title=None, ctx=None):
     t_max = _a(df["time"]).max() - 1
 
     ax = fig.add_subplot(2, 1, 1)
-    ax.plot(_a(df["time"]), _a(df["poc_v"]), linewidth=s["line"], color=COLORS[2], label="Voltage (model)")
+    ax.plot(_a(df["time"]), _a(df["poc_v"]), linewidth=s["line"], color=COLORS[2], label="Voltage (model)",
+            gid="poc_v")
     if play is not None:
         ax.plot(_play_time(play, ctx), _play_voltage_pu(play, v_base), linewidth=s["line"], color=COLORS[1],
                 linestyle=MEASURED_STYLE,
@@ -98,7 +99,8 @@ def plot_mod026_vref(df, play, v_base, report=False, title=None, ctx=None):
     _finish(ax, s, "POI Voltage [p.u.]", t_max)
 
     ax = fig.add_subplot(2, 1, 2)
-    ax.plot(_a(df["time"]), _a(df["poc_q"]), linewidth=s["line"], color=COLORS[3], label="Reactive Power (model)")
+    ax.plot(_a(df["time"]), _a(df["poc_q"]), linewidth=s["line"], color=COLORS[3], label="Reactive Power (model)",
+            gid="poc_q")
     if play is not None:
         ax.plot(_play_time(play, ctx), _a(play["Reactive Power"]), linewidth=s["line"], color=COLORS[4],
                 linestyle=MEASURED_STYLE,
@@ -110,7 +112,7 @@ def plot_mod026_vref(df, play, v_base, report=False, title=None, ctx=None):
 def _single(df, play, report, title, col, play_col, name, ylabel, ctx):
     fig, s = _new_fig(report, title)
     ax = fig.add_subplot(1, 1, 1)
-    ax.plot(_a(df["time"]), _a(df[col]), linewidth=s["line"], color=COLORS[2], label=f"{name} (model)")
+    ax.plot(_a(df["time"]), _a(df[col]), linewidth=s["line"], color=COLORS[2], label=f"{name} (model)", gid=col)
     if play is not None:
         ax.plot(_play_time(play, ctx), _a(play[play_col]), linewidth=s["line"], color=COLORS[1],
                 linestyle=MEASURED_STYLE,
@@ -170,24 +172,26 @@ UNIT_ROWS = (("v", "Voltage [p.u.]"), ("p", "Active Power [MW]"), ("q", "Reactiv
 
 
 def plot_units(df, units, report=False, title="Units", ctx=None):
-    """V/P/Q/F: one line per online unit (slack dotted) plus the POC (black dashed). Missing channels are skipped.
+    """V/P/Q/F: one line per online plant unit plus the POC (black dashed). Missing channels are skipped.
 
+    The slack generator is left out (engineer, 2026-11-13): it is the grid, not the plant, and its swing squashes
+    the plant traces. Its channels stay in the results and can still be drawn from the channel panel.
     ctx {"fault": [t_on, t_off]} marks the fault with thin grey vertical lines.
     """
     fault = (ctx or {}).get("fault")
     fig, s = _new_fig(report, title)
     t = _a(df["time"])
+    plant = [u for u in units if not u.get("slack")]
     for n, (q, label) in enumerate(UNIT_ROWS, start=1):
         ax = fig.add_subplot(len(UNIT_ROWS), 1, n)
-        for k, u in enumerate(units):
+        for k, u in enumerate(plant):
             col = f"{u['key']}_{q}"
             if col in df and not df[col].isna().all():
-                name = f"{u['name'] or u['bus']} [{u['id']}]" + (" slack" if u.get("slack") else "")
                 ax.plot(t, _a(df[col]), linewidth=s["line"] / 2, color=COLORS[k % len(COLORS)],
-                        linestyle=":" if u.get("slack") else "-", label=name)
+                        label=f"{u['name'] or u['bus']} [{u['id']}]", gid=col)
         col = f"poc_{q}"
         if col in df and not df[col].isna().all():
-            ax.plot(t, _a(df[col]), linewidth=s["line"] / 2, color="black", linestyle="--", label="POC")
+            ax.plot(t, _a(df[col]), linewidth=s["line"] / 2, color="black", linestyle="--", label="POC", gid=col)
         for tf in fault or ():
             ax.axvline(tf, color="#888888", linewidth=0.8, linestyle="-.")
         _finish(ax, s, label, t.max(), xlabel=(n == len(UNIT_ROWS)), legend=False, ylabel_size=s["font4"])
@@ -200,14 +204,15 @@ CHANNEL_MODES = ("Group by type", "One axis", "One axis per channel")
 
 
 def plot_channels(series, mode=CHANNEL_MODES[0], report=False, title="Channels"):
-    """series = [(label, time, values, group), ...]; each series carries its own time vector.
+    """series = [(label, time, values, group[, gid]), ...]; each series carries its own time vector. gid: the line's id
+    for Compare (plotting/compare.py): the results.csv column, or "raw:<column>" for a raw channel.
 
     Group by type:        one subplot per group (e.g. all 'pg' together, all voltages together)
     One axis:             everything on one subplot
     One axis per channel: one subplot per series
     """
     fig, s = _new_fig(report, title)
-    t_max = max(_a(t).max() for _, t, _, _ in series)
+    t_max = max(_a(item[1]).max() for item in series)
     if mode == CHANNEL_MODES[1]:
         panels = [("", series)]
     elif mode == CHANNEL_MODES[2]:
@@ -224,8 +229,9 @@ def plot_channels(series, mode=CHANNEL_MODES[0], report=False, title="Channels")
 
     for n, (ylabel, members) in enumerate(panels, start=1):
         ax = fig.add_subplot(len(panels), 1, n)
-        for k, (label, t, values, _) in enumerate(members):
-            ax.plot(_a(t), _a(values), linewidth=s["line"] / 2, color=COLORS[k % len(COLORS)], label=label)
+        for k, (label, t, values, *rest) in enumerate(members):
+            ax.plot(_a(t), _a(values), linewidth=s["line"] / 2, color=COLORS[k % len(COLORS)], label=label,
+                    gid=rest[1] if len(rest) > 1 else None)
         _finish(ax, s, ylabel if mode != CHANNEL_MODES[2] else "", t_max, xlabel=(n == len(panels)), legend=False)
         ax.legend(prop={"size": s["legend"]}, loc="upper left", bbox_to_anchor=(1.01, 1.0))
     return fig

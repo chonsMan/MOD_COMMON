@@ -3,14 +3,14 @@ type: module
 module: mod_runner.plotting.plots
 area: shared
 source: MOD_COMMON\mod_runner\plotting\plots.py
-source_sha: c61b7f518009
-updated: 2026-11-06
+source_sha: 537ecceb1dbc
+updated: 2026-12-02
 tags: [module, shared]
 ---
 # mod_runner.plotting.plots
 
 <!-- auto:start -->
-**Source:** [MOD_COMMON\mod_runner\plotting\plots.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_COMMON/mod_runner/plotting/plots.py)  ·  231 lines  ·  v1 (shared; from MOD_PSLF 04_GUI_V3 plots.py v3, from pslf_plots_v2.py)
+**Source:** [MOD_COMMON\mod_runner\plotting\plots.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_COMMON/mod_runner/plotting/plots.py)  ·  237 lines  ·  v1 (shared; from MOD_PSLF 04_GUI_V3 plots.py v3, from pslf_plots_v2.py)
 
 > **Purpose:** Build matplotlib Figures for each test (embedded in the GUI and saved to run folders)
 >
@@ -32,14 +32,14 @@ tags: [module, shared]
 | def | `_play_time` | 79 |  |
 | def | `_play_voltage_pu` | 83 |  |
 | def | `plot_mod026_vref` | 88 |  |
-| def | `_single` | 110 |  |
-| def | `plot_mod026_vreg` | 122 |  |
-| def | `plot_mod027_fref` | 127 |  |
-| def | `plot_mod027_freg` | 131 |  |
-| def | `build_figure` | 146 |  |
-| def | `plot_overlay` | 156 | runs = [(label, results_df), ...]. One subplot per channel, one line per run. |
-| def | `plot_units` | 172 | V/P/Q/F: one line per online unit (slack dotted) plus the POC (black dashed). Missing channels are skipped. |
-| def | `plot_channels` | 202 | series = [(label, time, values, group), ...]; each series carries its own time vector. |
+| def | `_single` | 112 |  |
+| def | `plot_mod026_vreg` | 124 |  |
+| def | `plot_mod027_fref` | 129 |  |
+| def | `plot_mod027_freg` | 133 |  |
+| def | `build_figure` | 148 |  |
+| def | `plot_overlay` | 158 | runs = [(label, results_df), ...]. One subplot per channel, one line per run. |
+| def | `plot_units` | 174 | V/P/Q/F: one line per online plant unit plus the POC (black dashed). Missing channels are skipped. |
+| def | `plot_channels` | 206 | series = [(label, time, values, group[, gid]), ...]; each series carries its own time vector. gid: the line's id |
 <!-- auto:end -->
 
 ## In context
