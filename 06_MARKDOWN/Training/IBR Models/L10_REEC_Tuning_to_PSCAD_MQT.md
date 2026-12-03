@@ -167,11 +167,16 @@ of §5). Verified.
 - **LVRT gets worse in the partial dips** (0.5 pu at 30-33 s, 0.7 pu at 40-46 s): PSCAD ~150 MVAr / ~200 MW, PSS®E
   ~230 MVAr / ~50 MW before and ~0 MW tuned. Q priority within the current limit pushes P out. This is the §5b
   structural residual (dip law: Kqv, PQ priority, Imax), and the tuning moved it the wrong way. The deep dips match.
-- **Weak grid:** with the tuned set the plant oscillates (about ±60 MVAr, ±50 MW, sustained) at SCR 1 of the SCR test;
-  the 08.06 set tripped at SCR 1.5 (76.1 s). Likely cause (Estimate, not swept): Kvp 0.1 → 1.18; the voltage loop's
-  gain grows with the grid's X.
-- **The SCR test is a different event in PSCAD:** its voltage drops to 0 about 5 s after each SCR change (a fault
-  each time) and the unit trips at ~66 s; the app's SCR test applies no faults. Its RMS compares different events.
+- **Weak grid, first look (no faults):** with the tuned set the plant oscillated (about ±60 MVAr, ±50 MW,
+  sustained) at SCR 1 of the SCR test; the 08.06 set tripped at SCR 1.5 (76.1 s). That pointed at Kvp 0.1 → 1.18.
+- **Corrected the next day (SCR test with the BPM's fault at each change, MQT v2 step 5):** both sets ride through
+  every fault down to SCR 1.5 and both oscillate at SCR 1 (about ±100 MVAr); neither trips. So the SCR 1 oscillation
+  is not the tuning's, and the 08.06 trip came from the test without faults. Both pass the BPM (stable for SCR ≥ 3).
+  PSCAD trips ~1.5 s after the fault at SCR 2; PSS®E's Q spikes at each clearing (600-1000 MVAr) are far bigger than
+  PSCAD's. Verified (scratch runs, SCR on the line, 6 cycles; PSCAD shifted −5 s).
+- **The SCR test is a different event in PSCAD** unless the app's applies the faults: Robin's PSCAD / TSAT fault the
+  POC (4 cycles) at 15 … 85 s and change the SCR as each clears; the MISO sheet changes it at 10 … 80 s. Since step 5
+  the app faults before each change (BPM: 6 cycles), so with the overlay shifted −5 s the events line up.
 - **Check the overlay files by their content**, not their names: the review found 5.1.9-2 (PVT LV) assigned
   `PVT_03` (f to 74.5 Hz, the HF test) instead of `PVT_02` (V to 0). `PVT_02`'s "doesn't look like p.u." note is
   a false alarm: its V is 0 from 10 s on.
@@ -187,8 +192,8 @@ of §5). Verified.
 - Always cross-validate on the tests not fitted, and report the structural residual separately.
 - Before scoring, check each PSCAD file's content against its test (what moves, how far, when): a wrong
   assignment looks like a bad model.
-- After tuning, run the SCR test: raised voltage-loop gains (Kvp) can make the plant oscillate at a weak grid that
-  the old set rode through (or tripped on).
+- After tuning, run the SCR test (with its faults) for both the old and the tuned set: a weak-grid change must be
+  judged against the old set, not alone (on Robin both oscillate at SCR 1, which first looked like the tuning's).
 
 ## 7. Open questions
 
@@ -200,9 +205,9 @@ of §5). Verified.
 - The app's MISO SCR 3 cases vs PSCAD's stiff POI: should the MQT runs (or only the PSCAD comparison) use the stiff
   POI? A question for the engineer; nothing changed. (2026-12-03: the engineer's runs now use SCR X = 1000 where
   PSCAD did.)
-- Is Kvp really what makes the tuned set oscillate at SCR 1? A Kvp sweep (0.3 / 0.6 / 0.9 on the SCR test, HVRT,
-  SVD; ~5 min) would show the stability limit and its HVRT cost. Not run.
-- Should the app's SCR test apply a fault after each SCR step, as PSCAD's does?
+- Why does Robin oscillate at SCR 1 with either set, and why are PSS®E's Q spikes at fault clearing so much larger
+  than PSCAD's? (Kvp is no longer the suspect: the 08.06 set, Kvp 0.1, oscillates too.)
+- ~~Should the app's SCR test apply a fault at each SCR step, as PSCAD's does?~~ Yes, built 2026-12-04 (MQT v2 step 5).
 
 ## 8. Design notes for the auto-tune function
 
@@ -223,5 +228,6 @@ of §5). Verified.
   margin, PSCAD's own stable limit, or "no worse than the client's DYR"); pass = damping ratio ≥ 0.3 (log decrement
   of Q, as `bpm_eval.py`), no sustained oscillation (Q pk-pk over the last 3 s under a few MVAr), no trip. A hard
   constraint (reject the candidate), not a penalty, so a good HVRT fit can't buy instability. Expected effect
-  (Estimate): it caps Kvp (maybe Kvi), so HVRT / SVD fit a little worse (Kvp shapes HVRT's first ~0.5 s of Q, still
-  well under the 08.06 set's 35 MVAr); frequency tests (Tpord) and LVRT (dip law) barely move.
+  (Estimate, from the first look): it caps Kvp (maybe Kvi), so HVRT / SVD fit a little worse; frequency tests (Tpord)
+  and LVRT (dip law) barely move. The SCR test with faults (§5c) then showed the 08.06 set oscillating at SCR 1 too,
+  so on Robin the check would likely reject neither set at SCR 1 more than the other.
