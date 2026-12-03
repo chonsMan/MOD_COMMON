@@ -20,7 +20,8 @@
 #          for drawing (1 ms PSCAD data: 100,000 points), in memory only.
 #          overlays.json (in the play-in's MQT folder): {"<region>/<test id>": {"pscad": {...}, "tsat": {...}}}, each
 #          {"file" (relative to its folder, PSCAD or TSAT beside overlays.json), "size", "mtime" (when assigned),
-#          "start" (s of file time; not drawn before), "offset" (s added to the file's time), "channels"}.
+#          "offset" (s added to the file's time), "channels"}. No per-file start since 2026-12-03 (the app's one plot
+#          start cuts every trace; an older file's "start" is dropped when the window saves).
 #######################################################################################################################
 import csv
 import json
@@ -34,7 +35,6 @@ SOURCES = ("pscad", "tsat")
 FOLDERS = {"pscad": "PSCAD", "tsat": "TSAT"}            # beside overlays.json
 EXTENSIONS = {"pscad": ".psout", "tsat": ".csv"}
 NAMES = {"pscad": "PSCAD", "tsat": "TSAT"}
-DEFAULT_START = {"pscad": 5.0, "tsat": 0.0}            # Robin's PSCAD runs start from zero, settled by about 5 s
 QUANTITIES = ("v", "p", "q", "f")
 LOCATIONS = ("poc", "poi", "units")
 CHOOSABLE = ("poc", "poi")                             # locations whose channels the engineer may pick
@@ -254,10 +254,10 @@ def save(json_path, data):
         json.dump({k: v for k, v in sorted(data.items()) if v}, fh, indent=2)
 
 
-def entry(json_path, source, name, start, offset, channels=None):
+def entry(json_path, source, name, offset, channels=None):
     """An assignment: the file (relative to its folder) with its size and date now."""
     st = os.stat(os.path.join(folder(json_path, source), name))
-    return {"file": name, "size": st.st_size, "mtime": st.st_mtime, "start": start, "offset": offset,
+    return {"file": name, "size": st.st_size, "mtime": st.st_mtime, "offset": offset,
             "channels": dict(channels or {})}
 
 

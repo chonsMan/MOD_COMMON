@@ -45,6 +45,23 @@ def _finish(ax, s, ylabel, t_max, xlabel=True, legend=True, ylabel_size=None):
     ax.set_xlim(0, t_max)
 
 
+YTICK_WIDEST = "-000.00"     # no y tick is wider (engineer, 2026-12-03: never more than XXX.XX, and a sign)
+
+
+def fixed_ylabel(ax):
+    """The y-axis title as far left of the axis as the widest tick (YTICK_WIDEST) would need, whatever the ticks are,
+    so the titles of every panel and plot line up."""
+    from matplotlib.font_manager import FontProperties
+    from matplotlib.textpath import TextToPath
+    from matplotlib.transforms import ScaledTranslation
+    tick = ax.yaxis.get_major_ticks()[0]
+    width = TextToPath().get_text_width_height_descent(
+        YTICK_WIDEST, FontProperties(size=tick.label1.get_fontsize()), ismath=False)[0]     # points
+    off = (width + tick.get_tick_padding() + tick.get_pad() + ax.yaxis.labelpad) / 72.0     # inches
+    ax.yaxis.set_label_coords(0.0, 0.5, transform=ax.transAxes + ScaledTranslation(-off, 0.0,
+                                                                                   ax.figure.dpi_scale_trans))
+
+
 def _pad_ylim(ax, y, min_span):
     """Centre the data with at least min_span of range, so a flat trace doesn't fill the axis with noise."""
     if np.isnan(y).all():
@@ -167,12 +184,11 @@ def plot_overlay(runs, channels=("poc_v", "poc_q", "poc_p"), report=False, title
     return fig
 
 
-UNIT_ROWS = (("v", "Voltage [p.u.]"), ("p", "Active Power [MW]"), ("q", "Reactive Power [MVAr]"),
-             ("f", "Frequency [Hz]"))
+UNIT_ROWS = (("v", "Voltage [p.u.]"), ("q", "Q [MVAr]"), ("p", "P [MW]"), ("f", "Freq. [Hz]"))   # 2026-12-03
 
 
 def plot_units(df, units, report=False, title="Units", ctx=None):
-    """V/P/Q/F: one line per online plant unit plus the POC (black dashed). Missing channels are skipped.
+    """V/Q/P/F: one line per online plant unit plus the POC (black dashed). Missing channels are skipped.
 
     The slack generator is left out (engineer, 2026-11-13): it is the grid, not the plant, and its swing squashes
     the plant traces. Its channels stay in the results and can still be drawn from the channel panel.
@@ -195,6 +211,7 @@ def plot_units(df, units, report=False, title="Units", ctx=None):
         for tf in fault or ():
             ax.axvline(tf, color="#888888", linewidth=0.8, linestyle="-.")
         _finish(ax, s, label, t.max(), xlabel=(n == len(UNIT_ROWS)), legend=False, ylabel_size=s["font4"])
+        fixed_ylabel(ax)
         if n == 1:
             ax.legend(prop={"size": s["legend"]}, loc="upper left", bbox_to_anchor=(1.01, 1.0))
     return fig
