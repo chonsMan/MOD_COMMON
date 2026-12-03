@@ -3,8 +3,8 @@ type: module
 module: mod_runner.gui.report_panel
 area: shared
 source: MOD_COMMON\mod_runner\gui\report_panel.py
-source_sha: dea4739a1d21
-updated: 2026-12-02
+source_sha: d90b3e32ead0
+updated: 2026-12-04
 tags: [module, shared]
 ---
 # mod_runner.gui.report_panel
@@ -12,7 +12,7 @@ tags: [module, shared]
 <!-- auto:start -->
 **Source:** [MOD_COMMON\mod_runner\gui\report_panel.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_COMMON/mod_runner/gui/report_panel.py)  ·  122 lines
 
-> **Purpose:** "Report" tab, shared by the PSLF and PSS(R)E apps: run the app's 07_REPORT_TABLES tools on an existing Word
+> **Purpose:** "MOD" tab (was "Report"), shared by the PSLF and PSS(R)E apps: run the app's 07_REPORT_TABLES tools on an existing Word
 > report
 > Check parameter tables      report_tables.py check   REPORT MODELFILE
 > Update parameter tables…    report_tables.py update  REPORT MODELFILE -o NEW   (never overwrites the report)
@@ -25,7 +25,7 @@ tags: [module, shared]
 > DYD, PSS(R)E DYR); paths come from the app's own settings module.
 
 **Imports:** [[settings]]
-**Imported by:** [[gui.app]]
+**Imported by:** [[gui.app]], [[gui.mqt_panel]]
 
 | | Name | Line | First docstring line |
 |---|---|---|---|

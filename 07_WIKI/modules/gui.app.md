@@ -3,14 +3,14 @@ type: module
 module: gui.app
 area: app
 source: MOD_PSSE\04_GUI_V1\gui\app.py
-source_sha: ff836ec5c9af
-updated: 2026-12-02
+source_sha: 5f1c50382296
+updated: 2026-12-04
 tags: [module, app]
 ---
 # gui.app
 
 <!-- auto:start -->
-**Source:** [MOD_PSSE\04_GUI_V1\gui\app.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/gui/app.py)  ·  1176 lines  ·  v1 (from the PSLF GUI, 04_GUI_V3)
+**Source:** [MOD_PSSE\04_GUI_V1\gui\app.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/gui/app.py)  ·  1214 lines  ·  v1 (from the PSLF GUI, 04_GUI_V3)
 
 > **Purpose:** Main Tkinter window. Builds the form from engine.registry, launches one worker process per run
 > (run_worker.py), streams its log (PSS(R)E's own output included), and plots the results.
@@ -37,13 +37,13 @@ tags: [module, app]
 > figure shown (screen only), its V / f at the same bus; the pin is kept in user_settings.json "compare_ref".
 > Plan: MOD_PSLF `06_MARKDOWN\completed\Plot_Compare_Plan.md`.
 
-**Imports:** [[engine.diagram]], [[engine.legend]], [[engine.mqt.case_store]], [[engine.mqt.plan]], [[engine.mqt.plots]], [[engine.mqt.suite]], [[engine.plot_bus]], [[engine.prc.plots]], [[engine.prc.suite]], [[engine.psse_session]], [[engine.registry]], [[gui.channel_panel]], [[gui.log_panel]], [[gui.mqt_case_window]], [[gui.mqt_panel]], [[gui.overlay_window]], [[gui.prc_panel]], [[gui.settings_dialog]], [[gui.test_form]], [[gui.theme]], [[mod_runner.gui.calculator]], [[mod_runner.gui.compare_bar]], [[mod_runner.gui.icons]], [[mod_runner.gui.plot_panel]], [[mod_runner.gui.proc_guard]], [[mod_runner.gui.profile_editor]], [[mod_runner.gui.report_panel]], [[mod_runner.gui.runs_panel]], [[mod_runner.overlays]], [[mod_runner.play_in]], [[mod_runner.plotting.compare]], [[mod_runner.plotting.plots]], [[mod_runner.prc.report]], [[settings]]
+**Imports:** [[engine.diagram]], [[engine.legend]], [[engine.mqt.case_store]], [[engine.mqt.plan]], [[engine.mqt.plots]], [[engine.mqt.suite]], [[engine.plot_bus]], [[engine.prc.plots]], [[engine.prc.suite]], [[engine.psse_session]], [[engine.registry]], [[gui.channel_panel]], [[gui.log_panel]], [[gui.mqt_case_window]], [[gui.mqt_panel]], [[gui.overlay_window]], [[gui.prc_panel]], [[gui.settings_dialog]], [[gui.test_form]], [[gui.theme]], [[mod_runner.gui.calculator]], [[mod_runner.gui.compare_bar]], [[mod_runner.gui.icons]], [[mod_runner.gui.plot_panel]], [[mod_runner.gui.popout]], [[mod_runner.gui.proc_guard]], [[mod_runner.gui.profile_editor]], [[mod_runner.gui.report_panel]], [[mod_runner.gui.runs_panel]], [[mod_runner.overlays]], [[mod_runner.play_in]], [[mod_runner.plotting.compare]], [[mod_runner.plotting.plots]], [[mod_runner.prc.report]], [[settings]]
 **Imported by:** [[run_gui]]
 
 | | Name | Line | First docstring line |
 |---|---|---|---|
-| class | `App` | 69 |  |
-| def | `main` | 1175 |  |
+| class | `App` | 70 |  |
+| def | `main` | 1213 |  |
 <!-- auto:end -->
 
 ## In context

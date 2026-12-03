@@ -3,14 +3,14 @@ type: module
 module: engine.mqt.runner
 area: app
 source: MOD_PSSE\04_GUI_V1\engine\mqt\runner.py
-source_sha: 495537173bee
-updated: 2026-12-02
+source_sha: a9be060c1506
+updated: 2026-12-04
 tags: [module, app]
 ---
 # engine.mqt.runner
 
 <!-- auto:start -->
-**Source:** [MOD_PSSE\04_GUI_V1\engine\mqt\runner.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/engine/mqt/runner.py)  ·  299 lines  ·  v1
+**Source:** [MOD_PSSE\04_GUI_V1\engine\mqt\runner.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/engine/mqt/runner.py)  ·  302 lines  ·  v1
 
 > **Purpose:** MQT suite: the selected tests, one subfolder each, each on its own solved case (MISO) or the loaded SAV;
 > and Build Cases (build: the ticked tests' missing cases, MISO)
@@ -42,24 +42,25 @@ tags: [module, app]
 > POI (MQT v2 plan section 6.3): v["poi_bus"] / ["poi_to"] / ["poi_ck"] go to every step (blank bus = the
 > slack's bus and its one line, suite.poi_branch); one not in the loaded SAV stops the run at 00_case, naming
 > it. v["overlays_file"] (optional; default settings.MQT_OVERLAYS_FILE) and v["mqt_overlay"] (the sources
-> ticked on the form; none = no overlay) go to every step for its plot.png.
+> ticked on the form; none = no overlay) go to every step for its plot.png, with v["plot_start"] (the form's
+> Start: every plot from that time, engineer 2026-12-03).
 
 **Imports:** [[engine.mqt.case_store]], [[engine.mqt.match]], [[engine.mqt.plan]], [[engine.mqt.suite]], [[engine.prc.runner]], [[engine.psse_session]], [[engine.registry]], [[engine.run_test]], [[settings]]
 **Imported by:** [[engine.run_test]]
 
 | | Name | Line | First docstring line |
 |---|---|---|---|
-| def | `_selected` | 48 | Test ids from the form: a list, or comma-separated text. |
-| def | `_mfo` | 56 |  |
-| def | `_poi` | 60 | The form's POI (MQT v2 plan section 6.3; blank bus = the slack's, engine/mqt/suite.poi_branch). |
-| def | `_step_config` | 65 |  |
-| def | `_se_config` | 86 | A State Estimation step for one P / Q at all its SCRs (engine/se_cases.py: one SAV per SCR, flat run each). |
-| def | `_build_cases` | 98 | The missing cases: one State Estimation per P / Q / V (all its SCRs) into _se_cases. Each case gets its "sav", |
-| def | `_read_case` | 134 | 00_case: the loaded SAV's slack ZSORCE and POM P / Q / V ("Find POM buses", read only), kept in the |
-| def | `_inputs` | 153 |  |
-| def | `_pom` | 180 | (from, to, ck, regulated bus) for the State Estimation: Advanced's POM, else the loaded SAV's. |
-| def | `build` | 189 | Build Cases: the ticked tests' cases not in _se_cases yet (engineer, 2026-11-07). |
-| def | `run` | 214 |  |
+| def | `_selected` | 49 | Test ids from the form: a list, or comma-separated text. |
+| def | `_mfo` | 57 |  |
+| def | `_poi` | 61 | The form's POI (MQT v2 plan section 6.3; blank bus = the slack's, engine/mqt/suite.poi_branch). |
+| def | `_step_config` | 66 |  |
+| def | `_se_config` | 89 | A State Estimation step for one P / Q at all its SCRs (engine/se_cases.py: one SAV per SCR, flat run each). |
+| def | `_build_cases` | 101 | The missing cases: one State Estimation per P / Q / V (all its SCRs) into _se_cases. Each case gets its "sav", |
+| def | `_read_case` | 137 | 00_case: the loaded SAV's slack ZSORCE and POM P / Q / V ("Find POM buses", read only), kept in the |
+| def | `_inputs` | 156 |  |
+| def | `_pom` | 183 | (from, to, ck, regulated bus) for the State Estimation: Advanced's POM, else the loaded SAV's. |
+| def | `build` | 192 | Build Cases: the ticked tests' cases not in _se_cases yet (engineer, 2026-11-07). |
+| def | `run` | 217 |  |
 <!-- auto:end -->
 
 ## In context

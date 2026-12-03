@@ -3,16 +3,16 @@ type: module
 module: engine.prc.plots
 area: app
 source: MOD_PSSE\04_GUI_V1\engine\prc\plots.py
-source_sha: 8d06fea324c5
-updated: 2026-12-02
+source_sha: 8f4ec39da127
+updated: 2026-12-04
 tags: [module, app]
 ---
 # engine.prc.plots
 
 <!-- auto:start -->
-**Source:** [MOD_PSSE\04_GUI_V1\engine\prc\plots.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/engine/prc/plots.py)  ·  149 lines  ·  v1
+**Source:** [MOD_PSSE\04_GUI_V1\engine\prc\plots.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/engine/prc/plots.py)  ·  150 lines  ·  v1
 
-> **Purpose:** PRC-029-1 test step figures: POC V/Q/P/f (VRT) or f/P/Q/V (FRT) and a trip marker;
+> **Purpose:** PRC-029-1 test step figures: POC V/Q/P/f (VRT and FRT alike since 2026-12-03) and a trip marker;
 > plus one report PNG per quantity.
 >
 > **Notes:** Plan: `06_MARKDOWN\PRC029_Tests_Plan.md` section 7.1. matplotlib Figure only (no pyplot), as mod_runner's
@@ -32,9 +32,9 @@ tags: [module, app]
 | def | `find_trip` | 54 | {"t", "units", "source": "relay" / "P"} for the first trip, or None. |
 | def | `possible_trip` | 63 | {"t": first time a unit's P fell to 0 for good, "units": [names], "source": "P"} or None. Units at P = 0 at |
 | def | `_draw` | 85 |  |
-| def | `full_length_hvrt` | 108 | True for an HVRT that ran past the default settings.PRC_T_STOP["HVRT"] (full length): plotted on log time. |
-| def | `step_figure` | 113 | The step's figure: four panels, or one (quantity "V"/"Q"/"P"/"F") for a report PNG. log_x None = log time for a |
-| def | `save_report_pngs` | 138 | One PNG per quantity: `PRC_<TEST>[_<LEAD/LAG>]_<V/Q/P/F>.png`. Returns the file names. |
+| def | `full_length_hvrt` | 109 | True for an HVRT that ran past the default settings.PRC_T_STOP["HVRT"] (full length): plotted on log time. |
+| def | `step_figure` | 114 | The step's figure: four panels, or one (quantity "V"/"Q"/"P"/"F") for a report PNG. log_x None = log time for a |
+| def | `save_report_pngs` | 139 | One PNG per quantity: `PRC_<TEST>[_<LEAD/LAG>]_<V/Q/P/F>.png`. Returns the file names. |
 <!-- auto:end -->
 
 ## In context

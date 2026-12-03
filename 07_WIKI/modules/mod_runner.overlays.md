@@ -3,8 +3,8 @@ type: module
 module: mod_runner.overlays
 area: shared
 source: MOD_COMMON\mod_runner\overlays.py
-source_sha: bb24cf9b1081
-updated: 2026-12-02
+source_sha: 6b5e4c42b7e8
+updated: 2026-12-04
 tags: [module, shared]
 ---
 # mod_runner.overlays
@@ -31,7 +31,8 @@ tags: [module, shared]
 > for drawing (1 ms PSCAD data: 100,000 points), in memory only.
 > overlays.json (in the play-in's MQT folder): `{"<region>/<test` id>": {"pscad": {...}, "tsat": {...}}}, each
 > {"file" (relative to its folder, PSCAD or TSAT beside overlays.json), "size", "mtime" (when assigned),
-> "start" (s of file time; not drawn before), "offset" (s added to the file's time), "channels"}.
+> "offset" (s added to the file's time), "channels"}. No per-file start since 2026-12-03 (the app's one plot
+> start cuts every trace; an older file's "start" is dropped when the window saves).
 
 **Imports:** nothing in the wiki
 **Imported by:** [[engine.mqt.plots]], [[gui.app]], [[gui.overlay_window]]

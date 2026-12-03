@@ -3,8 +3,8 @@ type: module
 module: engine.mqt.suite
 area: app
 source: MOD_PSSE\04_GUI_V1\engine\mqt\suite.py
-source_sha: 634f78ddae72
-updated: 2026-12-02
+source_sha: 06e083faa04a
+updated: 2026-12-04
 tags: [module, app]
 ---
 # engine.mqt.suite

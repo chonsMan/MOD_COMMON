@@ -91,3 +91,8 @@ New test page report-tab and source-report-tab-plan; module pages for mod_runner
 and gui.report_panel; decision added; index updated. Also caught up on modules nobody had ingested (compare_bar,
 icons, overlays, plotting.compare, gui.overlay_window, engine.plot_bus: one-line contexts from their headers) and
 dropped gui.bus_panel (deleted in the MOD_PSSE working tree; pom-branch and state-estimation-test say so).
+
+## [2026-12-04] ingest | MQT 2026-12-03 plot / form rework, v2 step 5 (SCR faults), L10
+MOD_PSSE 7dbd963, aa125e2 (master, mqt-updates). Updated mqt, scr-and-zsorce, source-mqt-v2-plan,
+source-training-guide, decisions; new module page mod_runner.gui.popout (indexed); module pages synced (21).
+Step 3 (plan editor) left out for now (engineer).

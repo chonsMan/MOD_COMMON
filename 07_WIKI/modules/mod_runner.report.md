@@ -3,8 +3,8 @@ type: module
 module: mod_runner.report
 area: shared
 source: MOD_COMMON\mod_runner\report\__init__.py
-source_sha: 3e41ce2d6b59
-updated: 2026-12-02
+source_sha: 7299e7764c4a
+updated: 2026-12-04
 tags: [module, shared]
 ---
 # mod_runner.report

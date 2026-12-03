@@ -3,8 +3,8 @@ type: module
 module: settings
 area: app
 source: MOD_PSSE\04_GUI_V1\settings.py
-source_sha: 165f6ef37d6a
-updated: 2026-12-02
+source_sha: c80837b6e775
+updated: 2026-12-04
 tags: [module, app]
 ---
 # settings

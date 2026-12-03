@@ -3,18 +3,19 @@ type: module
 module: gui.overlay_window
 area: app
 source: MOD_PSSE\04_GUI_V1\gui\overlay_window.py
-source_sha: d302eb490ce7
-updated: 2026-12-02
+source_sha: 0b2cb866a84c
+updated: 2026-12-04
 tags: [module, app]
 ---
 # gui.overlay_window
 
 <!-- auto:start -->
-**Source:** [MOD_PSSE\04_GUI_V1\gui\overlay_window.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/gui/overlay_window.py)  ·  398 lines  ·  v1
+**Source:** [MOD_PSSE\04_GUI_V1\gui\overlay_window.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/gui/overlay_window.py)  ·  393 lines  ·  v1
 
 > **Purpose:** The Overlays window (MQT form's Overlay Files…, MQT v2 plan section 6.5): which PSCAD and TSAT file goes
-> with each test of a region, with each file's start time and offset, assigned by hand and kept per project
-> in `02_PLAY_IN\MQT\overlays.json` (mod_runner/overlays.py).
+> with each test of a region, with each file's offset, assigned by hand and kept per project in
+> `02_PLAY_IN\MQT\overlays.json` (mod_runner/overlays.py). Where plots start is the MQT form's Start, for every
+> trace (engineer, 2026-12-03: the per-file start is gone).
 >
 > **Notes:** One row per test of the region (run or not; engine/mqt/plan.tests). A file's list is its folder's files
 > (`02_PLAY_IN\MQT\PSCAD`, `\TSAT`), the ones another row uses marked ●, and last "Add a file…" (one from anywhere,
@@ -30,9 +31,9 @@ tags: [module, app]
 
 | | Name | Line | First docstring line |
 |---|---|---|---|
-| def | `_num` | 33 |  |
-| class | `OverlayWindow` | 38 |  |
-| class | `ChannelDialog` | 348 | Modal: for the POC and the POI, the channel of each quantity (by name, none, or any channel of the file). |
+| def | `_num` | 34 |  |
+| class | `OverlayWindow` | 39 |  |
+| class | `ChannelDialog` | 343 | Modal: for the POC and the POI, the channel of each quantity (by name, none, or any channel of the file). |
 <!-- auto:end -->
 
 ## In context

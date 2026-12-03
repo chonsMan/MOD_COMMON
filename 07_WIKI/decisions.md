@@ -4,7 +4,7 @@ sources:
   - MOD_PSSE/06_MARKDOWN/*
   - MOD_PSSE/CLAUDE.md
   - memory notes
-updated: 2026-11-06
+updated: 2026-12-04
 tags: [hub, decisions]
 ---
 # Decisions
@@ -18,6 +18,8 @@ Newest first. Who / when / why, and the page it shapes. Open items at the top.
 
 ## Made
 
+- 2026-12-04, engineer: MQT v2 step 3 (plan editor) left out for now; step 5 built as BPM-015 I-5.1.10 (6-cycle POM fault before each SCR change); the packaged-build check comes at the end. The weak-SCR stability check for the REEC auto-tune is not adopted (SCR 1 too strict). [[mqt]]
+- 2026-12-03, engineer: MQT plots: one Start on the form for every trace (no per-file start; the offset stays per file), PSCAD black / TSAT brown, axes fit every trace with an overlay, panels V, Q, P, f for every test with lined-up titles, frequency blue, the SCR test's SCR dashed orange on a right axis; form: POI on the Region row, Tests rows on two lines; Pop out (Plots, Tests) and a Legend tick in both apps. [[mqt]]
 - 2026-12-02, engineer ("go with your recommendations"; REPCC is the same model): the PSLF Report tab is ported as one shared copy (`mod_runner\report\`, PSLF re-verified identical); catalogue covers every wind model, PLNTB1, HPLNTDU, REPCC; Provided / OEM columns never checked, one column per unit read in DYR order; Table 4-1 Qmax / Qmin pass on either √(Mbase² − Pmax²) or the SAV's own limits; Add plots tiebreaks Vreg / Vref and PV / BESS; tab hidden without MOD; all four buttons; relay tables later. [[report-tab]]
 - 2026-11-21, engineer: the same standalone scripts for PSLF in `MOD_PSLF\V3_SCRIPTS` (V2 PSLF layout), MQT on the PSLF spike findings. [[standalone-v2-scripts]]
 - 2026-11-21, engineer: standalone V2 scripts in `MOD_PSSE\V2_SCRIPTS` for every built MQT and PRC-029-1 test, written like the V1 scripts (MOD_026_Vref_v1 skeleton) on 36.6 / PSSPY314; they read the MQT workbooks read only, run the case the engineer gives (no SE in the scripts), and write to `_runs\_v2_scripts`. [[standalone-v2-scripts]]

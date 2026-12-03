@@ -4,7 +4,7 @@ sources:
   - MOD_PSSE/04_GUI_V1/engine/mqt/suite.py (header)
   - MOD_PSSE/CLAUDE.md (Verified facts)
   - MOD_PSSE/06_MARKDOWN/MQT_V2_Plan.md §12
-updated: 2026-11-06
+updated: 2026-12-04
 tags: [concept, mqt, psse]
 ---
 # SCR and the slack's ZSORCE
@@ -23,6 +23,10 @@ the slack bus is SCR x MFO. MFO = the form's **SCR: MFO**, blank = Plant Pmax.
   That is how the MQT SCR test steps SCR at each profile time ([[run-pipeline]]).
 - **SCR doesn't change the load flow** (ZSORCE is dynamics only): SCR 3 and SCR 20 Pmax / Q0 solved identically on
   Robin. So an MQT run does one state estimation per P / Q / V and only sets ZSORCE per SCR ([[mqt-kept-cases]]).
+- MISO's SCR test (BPM-015 r32 I-5.1.10) faults the POM before each SCR change: a bolted 3-phase fault
+  `fault_cycles` long (6, the plan test's field, [[engine.mqt.plan]]), cleared as the SCR changes
+  (`run_test._run_steps`, [[engine.run_test]]; MQT v2 step 5, 2026-12-04). Robin's PSCAD / TSAT do the same with 4
+  cycles at 15 … 85 s, so its overlay needs a −5 s offset.
 - Robin ES's own SCR 3 / 20 / 1000 SAVs follow the same rule (SCR 1000 matched to 5 digits, 2026-11-05).
 - Per-SCR "ready case" fields were built and then removed at the engineer's request (2026-11-06): every SCR comes
   from MFO / X/R.

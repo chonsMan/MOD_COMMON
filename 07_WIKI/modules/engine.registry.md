@@ -3,8 +3,8 @@ type: module
 module: engine.registry
 area: app
 source: MOD_PSSE\04_GUI_V1\engine\registry.py
-source_sha: f8ef78c239fe
-updated: 2026-12-02
+source_sha: 748ebf4dea50
+updated: 2026-12-04
 tags: [module, app]
 ---
 # engine.registry

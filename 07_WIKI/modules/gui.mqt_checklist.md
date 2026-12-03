@@ -3,14 +3,14 @@ type: module
 module: gui.mqt_checklist
 area: app
 source: MOD_PSSE\04_GUI_V1\gui\mqt_checklist.py
-source_sha: c36d3cd6b7d0
-updated: 2026-12-02
+source_sha: f3bcadcdbd8a
+updated: 2026-12-04
 tags: [module, app]
 ---
 # gui.mqt_checklist
 
 <!-- auto:start -->
-**Source:** [MOD_PSSE\04_GUI_V1\gui\mqt_checklist.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/gui/mqt_checklist.py)  ·  356 lines  ·  v1
+**Source:** [MOD_PSSE\04_GUI_V1\gui\mqt_checklist.py](file:///C:/Users/JesseHarris/PycharmProjects/MOD_PSSE/04_GUI_V1/gui/mqt_checklist.py)  ·  370 lines  ·  v1
 
 > **Purpose:** The MQT form's test list (Field kind "tests"): the region's tests in order, each with its number, name,
 > operating point (if any) and simulated length, ticked to run, in test-number order (plan.builtin). Tests
@@ -29,7 +29,8 @@ tags: [module, app]
 > Cases (MISO, engineer 2026-11-07 / -08; engine/mqt/case_store.py): each test row has an SCR box (default the
 > BPM's: 3, the SCR test's 20, X where the BPM says N/A; BASE = the loaded SAV as it is, X = the Build Cases
 > window's SCR X; 3, 1000 and any SCR with a case listed, or type another) and the case in
-> `01_MODELS\_se_cases` it lines up with at that SCR, or "no case". The rows' SCRs are kept in the value JSON
+> `01_MODELS\_se_cases` it lines up with at that SCR, or "no case", on a second line under the test's name (the
+> case names need the width; engineer, 2026-12-03). The rows' SCRs are kept in the value JSON
 > under "_scr" ({region: {test id: SCR}}) and go to the run as test_scrs. Build Cases (on_build, the app's)
 > makes the ticked tests' missing cases; Run is blocked while one is missing.
 > A test for one kind of plant only (plan "plant": "bess", e.g. MISO's Pmin tests) is greyed with the reason while
@@ -40,8 +41,8 @@ tags: [module, app]
 
 | | Name | Line | First docstring line |
 |---|---|---|---|
-| def | `_parse` | 39 |  |
-| class | `TestChecklist` | 47 |  |
+| def | `_parse` | 40 |  |
+| class | `TestChecklist` | 48 |  |
 <!-- auto:end -->
 
 ## In context

@@ -3,8 +3,8 @@ type: module
 module: run_worker
 area: app
 source: MOD_PSSE\04_GUI_V1\run_worker.py
-source_sha: 9485e1378233
-updated: 2026-12-02
+source_sha: f97573105f74
+updated: 2026-12-04
 tags: [module, app]
 ---
 # run_worker
@@ -19,7 +19,7 @@ tags: [module, app]
 > leaves the GUI's run_dir / done events to the suite.
 > config.json = {"test": "mod026_vref", "values": {"sav": "...", "dyr": "...", ...}}
 > (see engine/registry.py for test keys and value names; any run folder's config.json can be re-run)
-> or {"tool": "report_tables" | "steady_state_check" | "report_plots", "args": [...]} (Report tab, no run
+> or {"tool": "report_tables" | "steady_state_check" | "report_plots", "args": [...]} (MOD tab, no run
 > folder; run_tool)
 
 **Imports:** [[engine.run_test]]

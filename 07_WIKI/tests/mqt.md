@@ -4,7 +4,7 @@ sources:
   - MOD_PSSE/04_GUI_V1/engine/mqt/runner.py
   - MOD_PSSE/06_MARKDOWN/MQT_V2_Plan.md
   - MOD_PSSE/06_MARKDOWN/completed/MQT_Tests_Plan.md
-updated: 2026-11-06
+updated: 2026-12-04
 tags: [test, mqt]
 ---
 # MQT: Model Quality Tests (category MQT)
@@ -28,16 +28,24 @@ them ([[registry-driven-tests]]).
 **Kinds** ([[engine.mqt.suite]]): `flat`; `fault` (3-phase) and `fault1ph` (true L-G via `dist_scmu_fault_3`, needs
 sequence data; Training L07); `playback` (V or f at the grid, [[plbvf1-playback]]; every GENCLS but the slack's
 out, relays kept: some tests are meant to trip); `pref` (Plant_ref = VAR 4 at each profile time); `scr` (ZSORCE at
-each profile time, [[scr-and-zsorce]]); `paj` not built.
+each profile time, [[scr-and-zsorce]]; MISO's with a bolted fault at the POM before each change, the plan test's
+`fault_cycles`, since 2026-12-04); `paj` not built.
 
 **Regions built:** PJM (9 tests), SRP (18), MISO (20, with operating points), ERCOT (24, since 2026-11-11; no
 operating points yet). Tests and points:
 [[mqt-plans-and-operating-points]]; profiles: [[mqt-profile-workbooks]]; MISO vs its standard: [[miso-bpm-015]].
 
 **Results:** MQT tab ([[gui.mqt_panel]], [[gui.step_panel]]); figures [[engine.mqt.plots]]; [[trip-detection]].
+Plots (2026-12-03, engineer): panels V, Q, P, f for every test, titles Voltage [p.u.] / Q [MVAr] / P [MW] /
+Freq. [Hz] lined up ([[mod_runner.plotting.plots]] `fixed_ylabel`), frequency blue; PSCAD black dashed and TSAT
+brown dotted ([[mod_runner.overlays]], files and offsets in [[gui.overlay_window]], no per-file start); one **Start**
+on the form (`plot_start`) cuts every trace; with an overlay the axes take every trace; the SCR test's SCR dashed
+orange on a right-hand axis; faults shaded. **⧉ Pop out** for the Plots panel and the Tests list
+([[mod_runner.gui.popout]]), **Legend** tick on the Plots bar ([[mod_runner.gui.plot_panel]]).
 
-**Status (2026-11-06, branch `mqt-tests`, not on master):** v2 steps 1-2 and §12 done; next: plan editor (step 3),
-PSCAD / TSAT overlays (step 4), SCR test with faults (step 5). Open: Qmax / Qmin definition, SCR for MISO SVD /
-HVRT / LVRT ([[decisions]]). Check with [[check-mqt]].
+**Status (2026-12-04, `master`; work goes on in `mqt-updates`):** v2 steps 1, 2, 4 (overlays, POI), 5 (SCR faults)
+and the docs of 6 done; step 3 (plan editor) left out for now (engineer). Open: SCR for MISO SVD / HVRT / LVRT, the
+packaged-build check ([[decisions]]). Check with [[check-mqt]]. Tuning REEC against these results: Training L10
+([[source-training-guide]]).
 
 Standalone (no GUI) versions of these tests: [[standalone-v2-scripts]].
