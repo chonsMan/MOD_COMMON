@@ -4,7 +4,7 @@
 # Version: v1 (shared)
 # Purpose: The Plot's Compare bar: 📌 Pin (the run shown), 📂 Pin folder… (any run folder, e.g. one saved under
 #          01_CLIENTS or the other app's), Compare tick, "Ref: <name>", ✕ (unpin).
-# Notes:   Plan: MOD_PSLF 06_MARKDOWN\completed\Plot_Compare_Plan.md. The app keeps the pin in user_settings.json
+# Notes:   Plan: MOD_PSLF markdowns\completed\Plot_Compare_Plan.md. The app keeps the pin in user_settings.json
 #          (on_save) and redraws the figure shown when anything changes (on_change); plotting/compare.py draws the
 #          reference.
 #          A suite step pins its whole suite (compare.pin_target). A pinned folder that is gone is dropped when used.

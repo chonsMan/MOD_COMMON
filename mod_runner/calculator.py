@@ -4,7 +4,7 @@
 # Version: v1 (shared; from MOD_PSSE 04_GUI_V1 engine/calculator.py)
 # Purpose: The Calculator window's math: droop bands, plant Q limits, Kc, ddn/dup, step-test conditions, tie-line X,
 #          Vref and the state estimation operating points. Formulas from the IBR Test Tool's MOD tab
-#          (MOD_PSSE\06_MARKDOWN\completed\Calculator.md).
+#          (MOD_PSSE\markdowns\completed\Calculator.md).
 # Notes:   Simulator-free, no tkinter. compute() takes the window's inputs and returns every variable and output; a value
 #          that can't be worked out yet (missing input, division by zero) is None.
 #          Every MVA base is the plant controller's (each app's PpcInfo.mva).

@@ -4,7 +4,7 @@
 # Version: v3 (shared; from MOD_PSSE 04_GUI_V1 engine/prc/report.py)
 # Purpose: PRC-029-1 Evidence Summary: put a PRC run's figures into the engineer's draft Word report, one above each
 #          "Simulation Results" figure caption (Figure 8-1 ... 8-16).
-# Notes:   Plan: MOD_PSSE\06_MARKDOWN\PRC029_Tests_Plan.md section 9. Simulator-free and tkinter-free; python-docx is
+# Notes:   Plan: MOD_PSSE\markdowns\PRC029_Tests_Plan.md section 9. Simulator-free and tkinter-free; python-docx is
 #          imported in fill() only, so the app runs without it until a report is made. Uses the app's engine.prc.plots
 #          and engine.prc.suite (each app has its own), as calculator.py uses the app's settings.
 #          The draft is never changed: the filled copy is "<draft> - filled.docx" beside it (re-filling the filled copy

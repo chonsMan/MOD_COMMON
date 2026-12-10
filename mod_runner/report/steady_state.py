@@ -19,7 +19,7 @@
 #            the machine the record is on.
 #          SAV dict: {"sbase", "buses": [{bus, name, kv, type (0 = slack)}], "gens": [{bus, id, st, mbase, pmax, pmin,
 #          qmax, qmin}], "secs": [{from, to, ck, st, r, x, b}], "xfmrs": [{from, to, ck, st, tbase, r, x, tert}]}.
-#          Design notes: MOD_PSLF\06_MARKDOWN\Steady_State_Report_Tables.md
+#          Design notes: MOD_PSLF\markdowns\Steady_State_Report_Tables.md
 #######################################################################################################################
 import argparse
 import json

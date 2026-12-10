@@ -5,7 +5,7 @@
 # Purpose: Find the tie-lines between the POC and the slack bus (Vreg Step sets them so the route totals the form's
 #          R/X/B: tie_line_shares)
 # Notes:   Simulator-free (shared by the PSLF and PSS(R)E Test Runners): each app reads its in-service lines (no
-#          transformers) and changes the ones returned here. Plan: MOD_PSLF\06_MARKDOWN\completed\Grid_Playback_Plan.md.
+#          transformers) and changes the ones returned here. Plan: MOD_PSLF\markdowns\completed\Grid_Playback_Plan.md.
 #######################################################################################################################
 from collections import deque
 

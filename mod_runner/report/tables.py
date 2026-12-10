@@ -16,7 +16,7 @@
 #          - update is surgical: rewrites only value cells whose text changes, fixes labels that differ from the
 #            catalogue, inserts rows for parameters missing from a table. Never deletes rows (reports them instead).
 #          - Writes a new file; refuses to write over the input or a file that is open in Word.
-#          Design notes: MOD_PSLF\06_MARKDOWN\completed\Report_Table_Generator.md, MOD_PSSE\06_MARKDOWN\Report_Tab_Plan.md
+#          Design notes: MOD_PSLF\markdowns\completed\Report_Table_Generator.md, MOD_PSSE\markdowns\Report_Tab_Plan.md
 #######################################################################################################################
 import argparse
 import copy

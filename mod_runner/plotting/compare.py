@@ -3,7 +3,7 @@
 # Author:  Jesse Harris
 # Version: v1 (shared)
 # Purpose: Compare (Pin as reference): draw a pinned reference run over a figure already built.
-# Notes:   Plan: MOD_PSLF 06_MARKDOWN\completed\Plot_Compare_Plan.md (idea: the IBR Test Tool's Pin as Reference).
+# Notes:   Plan: MOD_PSLF markdowns\completed\Plot_Compare_Plan.md (idea: the IBR Test Tool's Pin as Reference).
 #          The figure builders tag each model line with gid = its results.csv column ("poc_q", "g1001_1_q") or
 #          "raw:<column>" for a raw channel; measured play-in, PSCAD / TSAT and markers carry no gid and get no twin.
 #          The twin is the reference's same column: the line's colour and width, dotted, alpha 0.8, "<label> (ref)".

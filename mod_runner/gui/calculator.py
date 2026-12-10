@@ -7,7 +7,7 @@
 #            AVR Calculator  voltage droop band, Kc, volt step tests (Vreg / Qbr, tie-line X, Vref), SE operating points
 #            PFR Calculator  frequency droop band, ddn / dup
 #            Equations       every formula, typeset with matplotlib mathtext (rendered the first time the tab opens)
-#          Math in mod_runner/calculator.py; plan and decisions in MOD_PSSE\06_MARKDOWN\completed\Calculator.md.
+#          Math in mod_runner/calculator.py; plan and decisions in MOD_PSSE\markdowns\completed\Calculator.md.
 # Notes:   Read-only: nothing here changes the form, the SAV or the dynamics file, and nothing touches the simulator.
 #          The MVA base is always the plant controller's, read from the last Inspect Case (meta.json "ppc": its
 #          "instances", or the PPC's own "mva"); so is F Base. V Base starts at the PPC's base kV and can be edited.
