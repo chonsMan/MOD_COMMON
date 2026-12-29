@@ -63,7 +63,9 @@ def fixed_ylabel(ax):
 
 
 def _pad_ylim(ax, y, min_span):
-    """Centre the data with at least min_span of range, so a flat trace doesn't fill the axis with noise."""
+    """Centre the data with at least min_span of range, so a flat trace doesn't fill the axis with noise. The axes
+    keeps min_span (the PSLF app's Stop at re-fits y to a cut trace with it)."""
+    ax.min_span = min_span
     if np.isnan(y).all():
         return
     lo, hi = float(np.nanmin(y)), float(np.nanmax(y))
@@ -89,6 +91,19 @@ def plot_flat_run(df, play=None, v_base=None, report=False, title=None, ctx=None
 
 MEASURED_STYLE = "--"   # play-in (measured) traces are dashed in every plot; model traces stay solid
 
+# Legend names of the model and measured traces: None = "<quantity> (model)" / "<quantity> (measured)" (the PSS(R)E
+# app); the PSLF app sets "PSLF" / "Measured" (engineer 2026-12-21) with set_trace_names, in its GUI and its worker.
+TRACE_NAMES = {"model": None, "measured": None}
+
+
+def set_trace_names(model, measured):
+    TRACE_NAMES.update(model=model, measured=measured)
+
+
+def _label(name, kind):
+    """A trace's legend name: kind "model" / "measured"."""
+    return TRACE_NAMES[kind] or f"{name} ({kind})"
+
 
 # ---------------------------------------------- Play-in context -------------------------------------------------------#
 # ctx (from meta.json "plot_ctx"): {"shift": s, ...}
@@ -107,21 +122,21 @@ def plot_mod026_vref(df, play, v_base, report=False, title=None, ctx=None):
     t_max = _a(df["time"]).max() - 1
 
     ax = fig.add_subplot(2, 1, 1)
-    ax.plot(_a(df["time"]), _a(df["poc_v"]), linewidth=s["line"], color=COLORS[2], label="Voltage (model)",
+    ax.plot(_a(df["time"]), _a(df["poc_v"]), linewidth=s["line"], color=COLORS[2], label=_label("Voltage", "model"),
             gid="poc_v")
     if play is not None:
         ax.plot(_play_time(play, ctx), _play_voltage_pu(play, v_base), linewidth=s["line"], color=COLORS[1],
                 linestyle=MEASURED_STYLE,
-                label="Voltage (measured)")
+                label=_label("Voltage", "measured"))
     _finish(ax, s, "POI Voltage [p.u.]", t_max)
 
     ax = fig.add_subplot(2, 1, 2)
-    ax.plot(_a(df["time"]), _a(df["poc_q"]), linewidth=s["line"], color=COLORS[3], label="Reactive Power (model)",
-            gid="poc_q")
+    ax.plot(_a(df["time"]), _a(df["poc_q"]), linewidth=s["line"], color=COLORS[3],
+            label=_label("Reactive Power", "model"), gid="poc_q")
     if play is not None:
         ax.plot(_play_time(play, ctx), _a(play["Reactive Power"]), linewidth=s["line"], color=COLORS[4],
                 linestyle=MEASURED_STYLE,
-                label="Reactive Power (measured)")
+                label=_label("Reactive Power", "measured"))
     _finish(ax, s, "POI Reactive Power [MVAr]", t_max)
     return fig
 
@@ -129,11 +144,11 @@ def plot_mod026_vref(df, play, v_base, report=False, title=None, ctx=None):
 def _single(df, play, report, title, col, play_col, name, ylabel, ctx):
     fig, s = _new_fig(report, title)
     ax = fig.add_subplot(1, 1, 1)
-    ax.plot(_a(df["time"]), _a(df[col]), linewidth=s["line"], color=COLORS[2], label=f"{name} (model)", gid=col)
+    ax.plot(_a(df["time"]), _a(df[col]), linewidth=s["line"], color=COLORS[2], label=_label(name, "model"), gid=col)
     if play is not None:
         ax.plot(_play_time(play, ctx), _a(play[play_col]), linewidth=s["line"], color=COLORS[1],
                 linestyle=MEASURED_STYLE,
-                label=f"{name} (measured)")
+                label=_label(name, "measured"))
     _finish(ax, s, ylabel, _a(df["time"]).max() - 1)
     return fig
 

@@ -9,7 +9,9 @@
 #          Initial conditions (V0/P0/Q0) = average of the first ic_window seconds (default 3 s):
 #            a. window t0 <= t < t0 + ic_window     (t0 = first time in the file, may be negative)
 #            b. fewer than min_samples inside?     use the first min_samples rows instead (coarse data), and say so
-#            c. V/P/Q moves past a fixed threshold inside the window?  end the window just before it
+#            c. V/P/Q moves past a fixed threshold inside the window?  end the window just before it (cut_at_step;
+#               the PSLF app's "Cut IC window at a step", off for a play-in whose real oscillations cross the
+#               threshold before the step, 2026-12-16)
 #            d. nothing left?                      error (never average across a step)
 #            e. Voltage median < 2                 -> p.u., otherwise kV
 #######################################################################################################################
@@ -283,8 +285,9 @@ def find_step_time(df, signals):
 
 
 def compute_initial_conditions(df, window=IC_WINDOW, min_samples=IC_MIN_SAMPLES, method="mean",
-                               plant_mva=None) -> InitialConditions:
-    """V0/P0/Q0 from the start of a play-in, following rules a-e at the top of this file."""
+                               plant_mva=None, cut_at_step=True) -> InitialConditions:
+    """V0/P0/Q0 from the start of a play-in, following rules a-e at the top of this file. cut_at_step False: rule c off
+    (the whole window is averaged; the step found is still reported)."""
     ic = InitialConditions(method="median" if str(method).lower() == "median" else "mean")
     missing = [c for c in ("Time", "Voltage", "Real Power", "Reactive Power") if c not in df.columns]
     if missing:
@@ -308,8 +311,11 @@ def compute_initial_conditions(df, window=IC_WINDOW, min_samples=IC_MIN_SAMPLES,
         ic.notes.append(f"{ic.dt:g} s data: window extended to the first {len(idx)} samples")
     # c. disturbance inside the window
     if ic.step_time is not None and ic.step_time <= t[idx[-1]]:
-        idx = idx[t[idx] < ic.step_time]
-        ic.notes.append(f"window cut at {ic.step_time:.3g} s ({ic.step_channel} moved)")
+        if cut_at_step:
+            idx = idx[t[idx] < ic.step_time]
+            ic.notes.append(f"window cut at {ic.step_time:.3g} s ({ic.step_channel} moved)")
+        else:
+            ic.notes.append(f"{ic.step_channel} moves at {ic.step_time:.3g} s; the window isn't cut there (turned off)")
     # d. nothing left
     if len(idx) == 0:
         ic.errors.append(f"{ic.step_channel} moves at the first sample; set the IC window by hand")

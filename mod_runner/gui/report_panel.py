@@ -19,9 +19,10 @@ import settings
 
 
 class ReportPanel(ttk.Frame):
-    def __init__(self, master, on_tool, on_message, sim="PSLF", model=("dyd", "DYD", "PSLF dynamics")):
+    def __init__(self, master, on_tool, on_message, sim="PSLF", model=("dyd", "DYD", "PSLF dynamics"), standard=None):
         """on_tool(tool, args, label) starts a worker; on_message(text) writes to the log.
-        model = (key, label, file-type name): ("dyd", "DYD", "PSLF dynamics") or ("dyr", "DYR", "PSS®E dynamics")."""
+        model = (key, label, file-type name): ("dyd", "DYD", "PSLF dynamics") or ("dyr", "DYR", "PSS®E dynamics").
+        standard: a standard's PDF, opened by a button named after the file (PSLF MOD tab: MOD-026-2); None = none."""
         super().__init__(master, padding=8)
         self.on_tool, self.on_message = on_tool, on_message
         self.model = model[0]
@@ -56,6 +57,17 @@ class ReportPanel(ttk.Frame):
         ttk.Label(self, text="Checks change nothing. Update and Add plots write a new .docx; close the report in Word "
                              "first.",
                   style="Hint.TLabel").grid(row=2 * len(files) + 1, column=0, columnspan=3, sticky="w", pady=(6, 0))
+        if standard:                    # a row of its own: beside the tools it would widen the app's left pane
+            ttk.Button(self, text="📄 " + os.path.splitext(os.path.basename(standard))[0],
+                       command=lambda: self._standard(standard)).grid(row=2 * len(files) + 2, column=0, columnspan=3,
+                                                                      sticky="w", pady=(12, 0))
+
+    def _standard(self, path):
+        """The standard in the PC's PDF viewer."""
+        if not os.path.isfile(path):
+            self.on_message(f"Standard not found: {path}")
+            return
+        os.startfile(path)
 
     def set_busy(self, busy):
         for b in self.buttons:
